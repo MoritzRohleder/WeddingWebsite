@@ -83,8 +83,17 @@ Commit messages follow the [Conventional Commits](https://www.conventionalcommit
 
 [optional body]
 
-[optional footer, e.g. Closes #12]
+[optional footer(s), e.g. Closes #12]
 ```
+
+- The **type** is mandatory and followed by the optional scope, an optional `!` and a colon and space.
+- The **scope** is a noun describing the affected part of the codebase, e.g. `rsvp`, `upload` or `admin`.
+- The **description** is written in lowercase, in the imperative mood and without a period at the end
+  (e.g. `add`, not `added` or `adds`).
+- The **body** is optional, free-form and begins one blank line after the description.
+- **Footers** are optional and begin one blank line after the body. Each footer consists of a token
+  followed by `: ` or ` #` and a value, e.g. `Closes #12` or `Co-Authored-By: Name <mail>`.
+  Whitespace in tokens is replaced by `-`, except for `BREAKING CHANGE`.
 
 | Type | Used for |
 |------|----------|
@@ -97,14 +106,42 @@ Commit messages follow the [Conventional Commits](https://www.conventionalcommit
 | `ci` | CI configuration |
 | `chore` | Other maintenance tasks |
 
-A breaking change is marked with `!` after the type or scope, e.g. `feat(api)!: rename response endpoint`.
-
 Examples:
 
 ```
 feat(rsvp): add configurable questions
 fix(upload): resume interrupted video uploads
 docs: add contributing guidelines
+```
+
+### Breaking Changes
+
+As frontend and backend are always released together, changes of the internal API between them are
+**not** breaking changes. A change is breaking if it requires an action from users or administrators of
+the website or breaks something that was working before, for example:
+
+| Area | Example |
+|------|---------|
+| Public URLs | The format of upload links changes and printed QR codes no longer work |
+| Configuration | An environment variable is renamed or a new mandatory variable is added |
+| Data | A migration requires a manual step or changes or deletes existing data |
+| Features | A feature is removed or behaves fundamentally differently |
+| Operation | A new container or service is required, or a volume changes |
+
+Breaking changes are marked in two ways:
+
+1. A `!` directly before the colon in the type/scope prefix (mandatory), so the breaking change is
+   visible in every commit list.
+2. A `BREAKING CHANGE:` footer (mandatory), describing what users or administrators have to do.
+   The token has to be written in uppercase. `BREAKING-CHANGE:` is a synonym.
+
+```
+feat(upload)!: change upload link format
+
+Upload links now use /u/{token} instead of /upload/{token}.
+
+BREAKING CHANGE: Printed QR codes with the old link format no longer work.
+Regenerate and reprint all upload QR codes.
 ```
 
 ---
@@ -159,6 +196,8 @@ so the type of each entry is also visible in the raw file:
 | `### Removed` | `-` | Removed features |
 
 New entries are always added to the `## [Unreleased]` section. Empty categories are omitted.
+Entries of [breaking changes](#breaking-changes) are prefixed with `**BREAKING:**`, e.g.
+`* **BREAKING:** Upload links now use the format /u/{token}`.
 Besides changes of the application, changes of the project documents (e.g. the README, these Contributing
 Guidelines, the Code of Conduct or the Security Policy) are documented as well.
 
@@ -169,14 +208,30 @@ Guidelines, the Code of Conduct or the Security Policy) are documented as well.
 Releases are planned and executed by the maintainer only. Each release is tracked as a GitHub milestone.
 
 1. A `release/<version>` branch is created from `develop`. The version follows
-   [Semantic Versioning](https://semver.org/).
+   [Semantic Versioning](https://semver.org/) (see [Versioning](#versioning)).
 2. The `[Unreleased]` section of the changelog is renamed to the new version with the release date.
    A new, empty `## [Unreleased]` section is added above it and the comparison links at the end of the
    changelog are updated.
 3. The release branch is merged into `master` and back into `develop`.
-4. The merge commit on `master` is tagged (e.g. `v1.0.0`) and a GitHub release is created with the
-   changelog entries of the version.
+4. A GitHub release is created as a **draft** with the changelog entries of the version. The tag is set
+   to the merge commit on `master` and created when the release is published. Publishing the draft only
+   after reviewing it avoids wrong tags, as release tags are protected and cannot be changed afterwards.
 5. The milestone of the release is closed.
+
+### Versioning
+
+Versions follow [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
+
+| Change | Before `1.0.0` | From `1.0.0` on |
+|--------|----------------|-----------------|
+| Breaking change | `MINOR` | `MAJOR` |
+| New feature (`feat`) | `MINOR` | `MINOR` |
+| Bug fix (`fix`) | `PATCH` | `PATCH` |
+
+Version `1.0.0` marks the first productive state of the website. Until then, anything may change at any time.
+
+Release tags have the format `v<version>`, e.g. `v1.0.0`, and pre-releases `v1.0.0-rc.1`.
+Other tags starting with `v` must not be created.
 
 ---
 
