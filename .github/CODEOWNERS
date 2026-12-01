@@ -1,0 +1,14 @@
+# Code owners of this repository.
+# A code owner is the person responsible for a part of the repository, not necessarily its author.
+# Code owners are automatically requested for review on pull requests that change their files.
+# Later patterns take precedence over earlier ones.
+# See https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owner for everything
+*                       @MoritzRohleder
+
+# Sensitive areas: repository configuration, CI and agent instructions
+/.github/               @MoritzRohleder
+/.claude/               @MoritzRohleder
+/AGENTS.md              @MoritzRohleder
+/SECURITY.md            @MoritzRohleder
