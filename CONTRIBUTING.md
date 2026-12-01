@@ -1,0 +1,177 @@
+# Contributing
+
+Thank you for your interest in contributing! This project is mainly developed by its maintainer, but
+contributions from others are welcome.
+
+Before contributing, please read the [Code of Conduct](CODE_OF_CONDUCT.md) and make sure you understand it.
+
+| Table of Contents |
+|:------------------|
+| [Roles](#roles) |
+| [Bug Reports and Feature Ideas](#bug-reports-and-feature-ideas) |
+| [Branching](#branching) |
+| [Commit Messages](#commit-messages) |
+| [Pull Requests](#pull-requests) |
+| [Changelog](#changelog) |
+| [Releases](#releases) |
+| [Code Conventions](#code-conventions) |
+| [AI Agents](#ai-agents) |
+
+---
+
+## Roles
+
+- **Maintainer**: Responsible for the direction of the project, reviews and merges pull requests and
+  plans and executes releases. Current maintainer: [@MoritzRohleder](https://github.com/MoritzRohleder)
+- **Contributors**: Everyone who contributes to the project through issues or pull requests.
+
+---
+
+## Bug Reports and Feature Ideas
+
+Bugs and feature ideas are tracked as [GitHub Issues](https://github.com/MoritzRohleder/WeddingWebsite/issues).
+Before creating a new issue, please check whether a similar issue already exists.
+
+- **Bug reports**: Describe the problem as detailed as possible. Include the steps to reproduce it,
+  the expected and the actual behavior, and screenshots or logs if available.
+- **Feature ideas**: Describe what you would like to achieve and why. Context helps to understand your idea
+  without many follow-up questions.
+
+> [!IMPORTANT]
+> Never include personal data of wedding guests or of the couple in issues, screenshots or logs.
+> Security vulnerabilities must **not** be reported as public issues. See the [Security Policy](SECURITY.md).
+
+---
+
+## Branching
+
+We use a branching model based on [Git Flow](https://nvie.com/posts/a-successful-git-branching-model/).
+
+| Branch | Purpose | Created from | Merged into |
+|--------|---------|--------------|-------------|
+| `master` | Released versions only. Every merge is tagged with a version. | – | – |
+| `develop` | Integration branch for the next release. | `master` | – |
+| `feature/*` | New features | `develop` | `develop` |
+| `bugfix/*` | Fixes for bugs that are not yet released | `develop` | `develop` |
+| `docs/*` | Documentation changes | `develop` | `develop` |
+| `release/*` | Preparation of a release | `develop` | `master` **and** `develop` |
+| `hotfix/*` | Urgent fixes for a released version | `master` | `master` **and** `develop` |
+
+In most cases you will only work with `feature/*`, `bugfix/*` or `docs/*` branches.
+
+### Branch Names
+
+Branches are named after the issue they belong to, in lowercase with hyphens:
+
+- `feature/<issue-number>-<short-name>`, e.g. `feature/12-configurable-rsvp-questions`
+- `bugfix/<issue-number>-<short-name>`
+- `docs/<issue-number>-<short-name>`
+- `hotfix/<issue-number>-<short-name>`
+- `release/<version>`, e.g. `release/1.0.0`
+
+Branches created by AI agents follow their own convention, see [AI Agents](#ai-agents).
+
+---
+
+## Commit Messages
+
+Commit messages follow the [Conventional Commits](https://www.conventionalcommits.org/) specification:
+
+```
+<type>(<optional scope>): <short description>
+
+[optional body]
+
+[optional footer, e.g. Closes #12]
+```
+
+| Type | Used for |
+|------|----------|
+| `feat` | A new feature |
+| `fix` | A bug fix |
+| `docs` | Documentation only |
+| `refactor` | Code changes that neither fix a bug nor add a feature |
+| `test` | Adding or changing tests |
+| `build` | Build system or dependencies |
+| `ci` | CI configuration |
+| `chore` | Other maintenance tasks |
+
+A breaking change is marked with `!` after the type or scope, e.g. `feat(api)!: rename response endpoint`.
+
+Examples:
+
+```
+feat(rsvp): add configurable questions
+fix(upload): resume interrupted video uploads
+docs: add contributing guidelines
+```
+
+---
+
+## Pull Requests
+
+1. Create a branch following the [branch names](#branch-names) convention.
+2. Make your changes and add an entry to the [Changelog](#changelog) if the change is noticeable for users
+   or administrators of the website.
+3. Open a pull request into the base branch of your branch type (usually `develop`).
+   - The **title** follows the [Conventional Commits](#commit-messages) format, as it becomes the commit
+     message when the pull request is squashed.
+   - The **description** explains what was changed and why, and links the related issue
+     (e.g. `Closes #12`).
+4. All automated checks have to pass.
+5. The maintainer reviews the pull request and either merges it or requests changes.
+
+### Merge Strategy
+
+| Pull request | Strategy | Reason |
+|--------------|----------|--------|
+| `feature/*`, `bugfix/*`, `docs/*` → `develop` | **Squash and merge** | One commit per change keeps the history of `develop` clean. |
+| `release/*`, `hotfix/*` → `master` / `develop` | **Merge commit** | Keeps `master` and `develop` in a shared history. Squashing would cause conflicts on every following release. |
+
+---
+
+## Changelog
+
+All notable changes are documented in the [Changelog](CHANGELOG.md). It is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and extended by a fixed list marker per category,
+so the type of each entry is also visible in the raw file:
+
+| Category | Marker | Used for |
+|----------|--------|----------|
+| `### Added` | `+` | New features |
+| `### Changed` | `*` | Changes in existing functionality |
+| `### Deprecated` | `*` | Features that will be removed soon |
+| `### Fixed` | `*` | Bug fixes |
+| `### Security` | `*` | Fixed vulnerabilities |
+| `### Removed` | `-` | Removed features |
+
+New entries are always added to the `## [Unreleased]` section. Empty categories are omitted.
+
+---
+
+## Releases
+
+Releases are planned and executed by the maintainer only. Each release is tracked as a GitHub milestone.
+
+1. A `release/<version>` branch is created from `develop`. The version follows
+   [Semantic Versioning](https://semver.org/).
+2. The `[Unreleased]` section of the changelog is renamed to the new version with the release date.
+3. The release branch is merged into `master` and back into `develop`.
+4. The merge commit on `master` is tagged (e.g. `v1.0.0`) and a GitHub release is created with the
+   changelog entries of the version.
+5. The milestone of the release is closed.
+
+---
+
+## Code Conventions
+
+Rules for code, tests and project structure are documented in the
+[Code Conventions](docs/conventions/code-conventions.md).
+
+---
+
+## AI Agents
+
+This repository is also worked on with AI coding agents. Their rules are defined in [AGENTS.md](AGENTS.md).
+In short: agents only change code when explicitly asked, work on `ai/<agent>/<name>` branches and never
+merge their own pull requests. Every change made by an agent is reviewed by the maintainer.
