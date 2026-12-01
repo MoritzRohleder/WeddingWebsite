@@ -15,6 +15,11 @@ indent_size = 4
 max_line_length = 120
 # IntelliJ IDEA specific: indentation of wrapped lines
 ij_continuation_indent_size = 8
+# IntelliJ IDEA specific: never collapse imports into wildcard imports
+ij_java_class_count_to_use_import_on_demand = 999
+ij_java_names_count_to_use_import_on_demand = 999
+# IntelliJ IDEA specific: import order (| = blank line, $ = static imports)
+ij_java_imports_layout = java.**, javax.**, jakarta.**, |, org.**, |, com.**, |, *, |, io.github.moritzrohleder.**, |, $*
 
 [*.md]
 max_line_length = 120

@@ -40,6 +40,11 @@ Conventions for branches, commit messages, pull requests and the changelog are d
 Formatting is defined by configuration files in the repository and applied automatically. You may configure your
 IDE as you like, the tools ensure a consistent format in the repository.
 
+> [!NOTE]
+> The formatter configurations, the pre-commit hook and the CI checks are set up together with the project skeletons
+> (release `v0.1.0`). Until then, this section describes the target state. The [`.editorconfig`](../../.editorconfig)
+> is already available.
+
 | Files | Tool | Configuration |
 |-------|------|---------------|
 | Java | [Spotless](https://github.com/diffplug/spotless) with the Eclipse formatter | `config/formatter/eclipse-java.xml` |
@@ -73,7 +78,16 @@ IDE as you like, the tools ensure a consistent format in the repository.
 ### Imports
 
 - Always import single classes. Wildcard imports (`*`) are not used.
-- Unused imports are removed. The order of the imports is defined by the formatter.
+- Unused imports are removed.
+- Imports are ordered in the following groups, separated by a blank line:
+  1. `java.*`, `javax.*`, `jakarta.*`
+  2. `org.*`
+  3. `com.*`
+  4. all other imports
+  5. imports of this project (`io.github.moritzrohleder.*`)
+  6. static imports
+- The order is configured for IntelliJ IDEA in the [`.editorconfig`](../../.editorconfig) and checked by Spotless
+  with the same order.
 
 ---
 
@@ -432,6 +446,9 @@ cases that cannot reasonably be tested automatically are excluded. The exception
 
 The test coverage is measured and shown in every pull request. It is a target, not a requirement that blocks a
 merge.
+
+> [!NOTE]
+> The coverage measurement is set up together with the CI pipeline (release `v0.1.0`).
 
 | Area | Target (line coverage) |
 |------|------------------------|
