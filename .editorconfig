@@ -1,0 +1,26 @@
+# EditorConfig defines basic editor settings for all files of the repository.
+# See https://editorconfig.org and docs/conventions/code-conventions.md#formatting
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.java]
+indent_size = 4
+max_line_length = 120
+# IntelliJ IDEA specific: indentation of wrapped lines
+ij_continuation_indent_size = 8
+
+[*.md]
+max_line_length = 120
+# Two trailing spaces create a line break in Markdown
+trim_trailing_whitespace = false
+
+[*.{cmd,bat}]
+# Windows scripts (e.g. mvnw.cmd) require Windows line endings
+end_of_line = crlf
