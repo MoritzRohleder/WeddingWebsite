@@ -1,0 +1,276 @@
+# Contributing
+
+Thank you for your interest in contributing! This project is mainly developed by its maintainer, but
+contributions from others are welcome.
+
+Before contributing, please read the [Code of Conduct](CODE_OF_CONDUCT.md) and make sure you understand it.
+
+| Table of Contents |
+|:------------------|
+| [Roles](#roles) |
+| [Bug Reports and Feature Ideas](#bug-reports-and-feature-ideas) |
+| [Branching](#branching) |
+| [Commit Messages](#commit-messages) |
+| [Pull Requests](#pull-requests) |
+| [Changelog](#changelog) |
+| [Releases](#releases) |
+| [Code Conventions](#code-conventions) |
+| [AI Agents](#ai-agents) |
+
+---
+
+## Roles
+
+- **Maintainer**: Responsible for the direction of the project, reviews and merges pull requests and
+  plans and executes releases. Current maintainer: [@MoritzRohleder](https://github.com/MoritzRohleder)
+- **Contributors**: Everyone who contributes to the project through issues or pull requests.
+
+---
+
+## Bug Reports and Feature Ideas
+
+Bugs and feature ideas are tracked as [GitHub Issues](https://github.com/MoritzRohleder/WeddingWebsite/issues).
+Before creating a new issue, please check whether a similar issue already exists.
+
+- **Bug reports**: Describe the problem as detailed as possible. Include the steps to reproduce it,
+  the expected and the actual behavior, and screenshots or logs if available.
+- **Feature ideas**: Describe what you would like to achieve and why. Context helps to understand your idea
+  without many follow-up questions.
+
+> [!IMPORTANT]
+> Never include personal data of wedding guests or of the couple in issues, screenshots or logs.
+> If such information is required to solve the issue, the maintainer may contact you and ask for it.
+> Security vulnerabilities must **not** be reported as public issues. See the [Security Policy](SECURITY.md).
+
+---
+
+## Branching
+
+We use a branching model based on [Git Flow](https://nvie.com/posts/a-successful-git-branching-model/).
+
+| Branch | Purpose | Created from | Merged into |
+|--------|---------|--------------|-------------|
+| `master` | Released versions only. Every merge is tagged with a version. | – | – |
+| `develop` | Integration branch for the next release. | `master` | – |
+| `feature/*` | New features | `develop` | `develop` |
+| `bugfix/*` | Fixes for bugs that are not yet released | `develop` | `develop` |
+| `docs/*` | Documentation changes | `develop` | `develop` |
+| `release/*` | Preparation of a release | `develop` | `master` **and** `develop` |
+| `hotfix/*` | Urgent fixes for a released version | `master` | `master` **and** `develop` |
+
+In most cases you will only work with `feature/*`, `bugfix/*` or `docs/*` branches.
+
+### Branch Names
+
+Branches are named after the issue they belong to, in lowercase with hyphens:
+
+- `feature/<issue-number>-<short-name>`, e.g. `feature/12-configurable-rsvp-questions`
+- `bugfix/<issue-number>-<short-name>`
+- `docs/<issue-number>-<short-name>`
+- `hotfix/<issue-number>-<short-name>`
+- `release/<version>`, e.g. `release/1.0.0`
+
+Branches created by AI agents follow their own convention, see [AI Agents](#ai-agents).
+
+---
+
+## Commit Messages
+
+Commit messages follow the [Conventional Commits](https://www.conventionalcommits.org/) specification:
+
+```
+<type>(<optional scope>): <short description>
+
+[optional body]
+
+[optional footer(s), e.g. Closes #12]
+```
+
+- The **type** is mandatory and followed by the optional scope, an optional `!` and a colon and space.
+- The **scope** is a noun describing the affected part of the codebase, e.g. `rsvp`, `upload` or `admin`.
+- The **description** is written in lowercase, in the imperative mood and without a period at the end
+  (e.g. `add`, not `added` or `adds`).
+- The **body** is optional, free-form and begins one blank line after the description.
+- **Footers** are optional and begin one blank line after the body. Each footer consists of a token
+  followed by `: ` or ` #` and a value, e.g. `Closes #12` or `Co-Authored-By: Name <mail>`.
+  Whitespace in tokens is replaced by `-`, except for `BREAKING CHANGE`.
+
+| Type | Used for |
+|------|----------|
+| `feat` | A new feature |
+| `fix` | A bug fix |
+| `docs` | Documentation only |
+| `refactor` | Code changes that neither fix a bug nor add a feature |
+| `test` | Adding or changing tests |
+| `build` | Build system or dependencies |
+| `ci` | CI configuration |
+| `chore` | Other maintenance tasks |
+
+Examples:
+
+```
+feat(rsvp): add configurable questions
+fix(upload): resume interrupted video uploads
+docs: add contributing guidelines
+```
+
+### Changes of Multiple Types
+
+Each commit has exactly one type. If a change consists of several types of work, e.g. a refactoring,
+documentation and a new feature, split it into multiple commits in a logical order:
+
+```
+refactor(rsvp): extract form validation into service
+docs(adr): add decision record on storing answers as JSON
+feat(rsvp): add configurable questions
+```
+
+`git add -p` or the commit dialog of your IDE help to commit only parts of your changes.
+
+### Breaking Changes
+
+As frontend and backend are always released together, changes of the internal API between them are
+**not** breaking changes. A change is breaking if it requires an action from users or administrators of
+the website or breaks something that was working before, for example:
+
+| Area | Example |
+|------|---------|
+| Public URLs | The format of upload links changes and printed QR codes no longer work |
+| Configuration | An environment variable is renamed or a new mandatory variable is added |
+| Data | A migration requires a manual step or changes or deletes existing data |
+| Features | A feature is removed or behaves fundamentally differently |
+| Operation | A new container or service is required, or a volume changes |
+
+Breaking changes are marked in two ways:
+
+1. A `!` directly before the colon in the type/scope prefix (mandatory), so the breaking change is
+   visible in every commit list.
+2. A `BREAKING CHANGE:` footer (mandatory), describing what users or administrators have to do.
+   The token has to be written in uppercase. `BREAKING-CHANGE:` is a synonym.
+
+```
+feat(upload)!: change upload link format
+
+Upload links now use /u/{token} instead of /upload/{token}.
+
+BREAKING CHANGE: Printed QR codes with the old link format no longer work.
+Regenerate and reprint all upload QR codes.
+```
+
+---
+
+## Pull Requests
+
+1. Create a branch following the [branch names](#branch-names) convention.
+2. Make your changes and add an entry to the [Changelog](#changelog) if the change is noticeable for users
+   or administrators of the website, or if it changes one of the project documents (e.g. the README,
+   these Contributing Guidelines, the Code of Conduct or the Security Policy).
+3. Open a pull request into the base branch of your branch type (usually `develop`).
+   - The **title** follows the [Conventional Commits](#commit-messages) format, as it becomes the commit
+     message when the pull request is squashed.
+   - The **description** explains what was changed and why, and links the related issue
+     (e.g. `Closes #12`).
+
+   Example:
+
+   ```
+   Title:        feat(rsvp): add configurable questions
+
+   Description:  Adds the possibility for the administrator to define the questions of the RSVP form.
+                 Supported question types are text, yes/no, single choice, multiple choice and number.
+
+                 Closes #12
+   ```
+4. All automated checks have to pass.
+5. The maintainer reviews the pull request and either merges it or requests changes.
+
+### Scope of a Pull Request
+
+As a pull request is squashed into a single commit, it also has a single type. Cut pull requests as follows:
+
+| Situation | Approach |
+|-----------|----------|
+| A small refactoring or documentation (e.g. a decision record) that is only needed for the change | One pull request with separate commits. The title uses the most significant type (`feat` or `fix` before all other types). |
+| A larger refactoring or a refactoring that affects more than the change | A separate `refactor` pull request that is merged first |
+| Changes unrelated to each other (e.g. a typo in the documentation) | Separate pull requests |
+
+The individual commit messages are kept in the body of the squashed commit.
+
+### Merge Strategy
+
+| Pull request | Strategy | Reason |
+|--------------|----------|--------|
+| `feature/*`, `bugfix/*`, `docs/*` → `develop` | **Squash and merge** | One commit per change keeps the history of `develop` clean. |
+| `release/*`, `hotfix/*` → `master` / `develop` | **Merge commit** | Keeps `master` and `develop` in a shared history. Squashing would cause conflicts on every following release. |
+
+---
+
+## Changelog
+
+All notable changes are documented in the [Changelog](CHANGELOG.md). It is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and extended by a fixed list marker per category,
+so the type of each entry is also visible in the raw file:
+
+| Category | Marker | Used for |
+|----------|--------|----------|
+| `### Added` | `+` | New features |
+| `### Changed` | `*` | Changes in existing functionality |
+| `### Deprecated` | `*` | Features that will be removed soon |
+| `### Fixed` | `*` | Bug fixes |
+| `### Security` | `*` | Fixed vulnerabilities |
+| `### Removed` | `-` | Removed features |
+
+New entries are always added to the `## [Unreleased]` section. Empty categories are omitted.
+Entries of [breaking changes](#breaking-changes) are prefixed with `**BREAKING:**`, e.g.
+`* **BREAKING:** Upload links now use the format /u/{token}`.
+Besides changes of the application, changes of the project documents (e.g. the README, these Contributing
+Guidelines, the Code of Conduct or the Security Policy) are documented as well.
+Architecture decision records (ADRs) do not require a changelog entry.
+
+---
+
+## Releases
+
+Releases are planned and executed by the maintainer only. Each release is tracked as a GitHub milestone.
+
+1. A `release/<version>` branch is created from `develop`. The version follows
+   [Semantic Versioning](https://semver.org/) (see [Versioning](#versioning)).
+2. The `[Unreleased]` section of the changelog is renamed to the new version with the release date.
+   A new, empty `## [Unreleased]` section is added above it and the comparison links at the end of the
+   changelog are updated.
+3. The release branch is merged into `master` and back into `develop`.
+4. A GitHub release is created as a **draft** with the changelog entries of the version. The tag is set
+   to the merge commit on `master` and created when the release is published. Publishing the draft only
+   after reviewing it avoids wrong tags, as release tags are protected and cannot be changed afterwards.
+5. The milestone of the release is closed.
+
+### Versioning
+
+Versions follow [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
+
+| Change | Before `1.0.0` | From `1.0.0` on |
+|--------|----------------|-----------------|
+| Breaking change | `MINOR` | `MAJOR` |
+| New feature (`feat`) | `MINOR` | `MINOR` |
+| Bug fix (`fix`) | `PATCH` | `PATCH` |
+
+Version `1.0.0` marks the first productive state of the website. Until then, anything may change at any time.
+
+Release tags have the format `v<version>`, e.g. `v1.0.0`, and pre-releases `v1.0.0-rc.1`.
+Other tags starting with `v` must not be created.
+
+---
+
+## Code Conventions
+
+Rules for code, tests and project structure are documented in the
+[Code Conventions](docs/conventions/code-conventions.md).
+
+---
+
+## AI Agents
+
+This repository is also worked on with AI coding agents. The rules for all agents are defined in
+[AGENTS.md](AGENTS.md). Agent-specific files may add details and take precedence in case of a contradiction.
+In short: agents only change code when explicitly asked, work on `ai/<agent>/<name>` branches and never
+merge their own pull requests. Every change made by an agent is reviewed by the maintainer.
