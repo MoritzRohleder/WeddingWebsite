@@ -114,6 +114,19 @@ fix(upload): resume interrupted video uploads
 docs: add contributing guidelines
 ```
 
+### Changes of Multiple Types
+
+Each commit has exactly one type. If a change consists of several types of work, e.g. a refactoring,
+documentation and a new feature, split it into multiple commits in a logical order:
+
+```
+refactor(rsvp): extract form validation into service
+docs(adr): add decision record on storing answers as JSON
+feat(rsvp): add configurable questions
+```
+
+`git add -p` or the commit dialog of your IDE help to commit only parts of your changes.
+
 ### Breaking Changes
 
 As frontend and backend are always released together, changes of the internal API between them are
@@ -170,6 +183,18 @@ Regenerate and reprint all upload QR codes.
    ```
 4. All automated checks have to pass.
 5. The maintainer reviews the pull request and either merges it or requests changes.
+
+### Scope of a Pull Request
+
+As a pull request is squashed into a single commit, it also has a single type. Cut pull requests as follows:
+
+| Situation | Approach |
+|-----------|----------|
+| A small refactoring or documentation (e.g. a decision record) that is only needed for the change | One pull request with separate commits. The title uses the most significant type (`feat` or `fix` before all other types). |
+| A larger refactoring or a refactoring that affects more than the change | A separate `refactor` pull request that is merged first |
+| Changes unrelated to each other (e.g. a typo in the documentation) | Separate pull requests |
+
+The individual commit messages are kept in the body of the squashed commit.
 
 ### Merge Strategy
 
