@@ -14,5 +14,6 @@ See [Contributing](CONTRIBUTING.md#changelog) for details.
 + Context files for AI coding agents (`AGENTS.md`, Copilot and Claude instructions)
 + Skeleton for the code conventions
 + Code owners file
++ Exported repository rulesets for `develop` and `master`
 
 [Unreleased]: https://github.com/MoritzRohleder/WeddingWebsite/commits/develop
