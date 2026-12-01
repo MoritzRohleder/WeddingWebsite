@@ -1,8 +1,10 @@
 # AGENTS.md
 
-This file contains the instructions for all AI coding agents working on this repository.
-It is the single source of truth: agent-specific files (`.github/copilot-instructions.md`,
-`.claude/CLAUDE.md`) only reference this file.
+This file contains the instructions that all AI coding agents working on this repository follow.
+
+Agent-specific files (`.github/copilot-instructions.md`, `.claude/CLAUDE.md`) reference this file and may
+add details depending on how the respective agent is used. If an agent-specific file contradicts this file,
+the agent-specific file takes precedence for that agent.
 
 ## Project Overview
 

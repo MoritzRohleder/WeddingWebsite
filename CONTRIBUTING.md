@@ -244,6 +244,7 @@ Rules for code, tests and project structure are documented in the
 
 ## AI Agents
 
-This repository is also worked on with AI coding agents. Their rules are defined in [AGENTS.md](AGENTS.md).
+This repository is also worked on with AI coding agents. The rules for all agents are defined in
+[AGENTS.md](AGENTS.md). Agent-specific files may add details and take precedence in case of a contradiction.
 In short: agents only change code when explicitly asked, work on `ai/<agent>/<name>` branches and never
 merge their own pull requests. Every change made by an agent is reviewed by the maintainer.
