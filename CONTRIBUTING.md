@@ -225,6 +225,7 @@ Entries of [breaking changes](#breaking-changes) are prefixed with `**BREAKING:*
 `* **BREAKING:** Upload links now use the format /u/{token}`.
 Besides changes of the application, changes of the project documents (e.g. the README, these Contributing
 Guidelines, the Code of Conduct or the Security Policy) are documented as well.
+Architecture decision records (ADRs) do not require a changelog entry.
 
 ---
 
