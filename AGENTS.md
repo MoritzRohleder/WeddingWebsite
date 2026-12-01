@@ -20,6 +20,8 @@ See the [README](README.md) for features, tech stack and architecture.
    - If the work belongs to an issue, suggest `ai/<agent>/<issue-number>-<short-name>`.
    - **Always ask the maintainer for the branch name before creating a branch.** The maintainer may override
      the suggested name, even if an issue exists.
+   - Exceptions for agents that cannot ask questions while working are defined in their agent-specific
+     instruction file (e.g. `.github/copilot-instructions.md`).
 3. **Create branches from `develop`**, unless the maintainer names a different base branch.
 4. **Push changes to the agent branch and open a pull request** into the base branch.
    - Never push directly to `develop` or `master`.

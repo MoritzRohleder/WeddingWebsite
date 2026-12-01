@@ -39,6 +39,7 @@ Before creating a new issue, please check whether a similar issue already exists
 
 > [!IMPORTANT]
 > Never include personal data of wedding guests or of the couple in issues, screenshots or logs.
+> If such information is required to solve the issue, the maintainer may contact you and ask for it.
 > Security vulnerabilities must **not** be reported as public issues. See the [Security Policy](SECURITY.md).
 
 ---
@@ -112,12 +113,24 @@ docs: add contributing guidelines
 
 1. Create a branch following the [branch names](#branch-names) convention.
 2. Make your changes and add an entry to the [Changelog](#changelog) if the change is noticeable for users
-   or administrators of the website.
+   or administrators of the website, or if it changes one of the project documents (e.g. the README,
+   these Contributing Guidelines, the Code of Conduct or the Security Policy).
 3. Open a pull request into the base branch of your branch type (usually `develop`).
    - The **title** follows the [Conventional Commits](#commit-messages) format, as it becomes the commit
      message when the pull request is squashed.
    - The **description** explains what was changed and why, and links the related issue
      (e.g. `Closes #12`).
+
+   Example:
+
+   ```
+   Title:        feat(rsvp): add configurable questions
+
+   Description:  Adds the possibility for the administrator to define the questions of the RSVP form.
+                 Supported question types are text, yes/no, single choice, multiple choice and number.
+
+                 Closes #12
+   ```
 4. All automated checks have to pass.
 5. The maintainer reviews the pull request and either merges it or requests changes.
 
@@ -146,6 +159,8 @@ so the type of each entry is also visible in the raw file:
 | `### Removed` | `-` | Removed features |
 
 New entries are always added to the `## [Unreleased]` section. Empty categories are omitted.
+Besides changes of the application, changes of the project documents (e.g. the README, these Contributing
+Guidelines, the Code of Conduct or the Security Policy) are documented as well.
 
 ---
 
@@ -156,6 +171,8 @@ Releases are planned and executed by the maintainer only. Each release is tracke
 1. A `release/<version>` branch is created from `develop`. The version follows
    [Semantic Versioning](https://semver.org/).
 2. The `[Unreleased]` section of the changelog is renamed to the new version with the release date.
+   A new, empty `## [Unreleased]` section is added above it and the comparison links at the end of the
+   changelog are updated.
 3. The release branch is merged into `master` and back into `develop`.
 4. The merge commit on `master` is tagged (e.g. `v1.0.0`) and a GitHub release is created with the
    changelog entries of the version.

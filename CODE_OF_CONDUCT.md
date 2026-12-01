@@ -97,7 +97,9 @@ for moderation decisions when appropriate.
 
 ## Reporting
 
-The maintainer monitors the activity in this repository and handles violations of this Code of Conduct.
+The maintainer tries to monitor the activity in this repository and handles violations of this Code of
+Conduct. If you think a violation has happened, you can contact the maintainer by mentioning
+[@MoritzRohleder](https://github.com/MoritzRohleder) in the respective issue or pull request.
 Content that violates [GitHub's Community Guidelines](https://docs.github.com/en/site-policy/github-terms/github-community-guidelines)
 can additionally be reported to GitHub using GitHub's **"Report content"** function.
 
