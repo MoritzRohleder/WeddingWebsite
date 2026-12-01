@@ -97,12 +97,9 @@ for moderation decisions when appropriate.
 
 ## Reporting
 
-Instances of abusive, harassing, or otherwise unacceptable behavior can be reported to the maintainer using
-GitHub's **"Report content"** function and choosing to report the content to the repository maintainers.
-Please provide evidence such as links or screenshots, so the report can be investigated.
-
-All reports will be reviewed and investigated promptly and fairly. The maintainer is obligated to respect
-the privacy and security of the reporter of any incident.
+The maintainer monitors the activity in this repository and handles violations of this Code of Conduct.
+Content that violates [GitHub's Community Guidelines](https://docs.github.com/en/site-policy/github-terms/github-community-guidelines)
+can additionally be reported to GitHub using GitHub's **"Report content"** function.
 
 ## Enforcement Guidelines
 
