@@ -12,7 +12,9 @@ See [Contributing](CONTRIBUTING.md#changelog) for details.
 ### Added
 + Project documentation: README, contributing guidelines, code of conduct, security policy and changelog
 + Context files for AI coding agents (`AGENTS.md`, Copilot and Claude instructions)
-+ Skeleton for the code conventions
++ Code conventions for formatting, license headers, naming, documentation, error handling, backend, frontend,
+  database, API, testing, logging and security
++ EditorConfig with the basic editor settings
 + Code owners file
 + Exported repository rulesets for `develop`, `master` and release tags
 
