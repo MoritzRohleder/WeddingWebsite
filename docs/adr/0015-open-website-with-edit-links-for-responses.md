@@ -6,6 +6,16 @@ decision-makers: MoritzRohleder
 
 # Open website without guest accounts, with edit links for responses
 
+## Changes Compared to ADR-0007
+
+- **Responses can be edited:** Every response gets an edit link, which allows editing it until the response
+  deadline. In ADR-0007, a submitted response could not be changed, because guests are not identified. As plans of
+  guests change, guests should be able to update their response themselves instead of submitting a new one.
+- **Optional e-mail address:** The edit link is sent to an optional e-mail address of the response and can also be
+  retrieved by the administrator, so that no account is needed to receive it.
+- All other parts of ADR-0007 (open website, no guest accounts, login only for the administrator, secret links for
+  media) remain unchanged.
+
 ## Context and Problem Statement
 
 About 50 guests use the website to read information, respond to the invitation and upload photos and videos. Many

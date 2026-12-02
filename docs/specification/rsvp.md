@@ -1,97 +1,135 @@
 # RSVP
 
-Guests respond to the invitation with the RSVP form. A response names all persons it covers and states for each
-person whether they attend. Guests who provide an e-mail address can edit their response until the response
-deadline. The administrator defines additional questions and reviews the responses in the administration area.
+Users respond to the invitation with the RSVP form. A response names all guests it covers and states for each guest
+whether they attend. Users who provide an e-mail address receive an edit link and can edit their response until the
+response deadline. The administrator defines additional questions and reviews the responses in the administration
+area.
 
 ---
 
 ### WW-RSVP-001: RSVP Form
 
-*Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions), [WW-RSVP-006](#ww-rsvp-006-response-deadline)*
+*Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions), [WW-RSVP-007](#ww-rsvp-007-response-deadline)*
 
-The RSVP form is part of the public website and can be used by every guest without login.
+The RSVP form is part of the public website and can be used by every user without login.
 
 **Fields:**
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| Persons | Yes | All persons the response covers, at least one. For each person, the name is entered and it is marked whether the person attends. |
-| E-mail address | No | If provided, the guest receives a confirmation with an edit link → [WW-RSVP-004](#ww-rsvp-004-submitting-a-response) |
+| Guests | Yes | All guests the response covers, at least one. For each guest, the name is entered and it is marked whether the guest attends. |
+| E-mail address | No | One e-mail address for the whole response. If provided, a confirmation with the edit link is sent to it → [WW-RSVP-005](#ww-rsvp-005-submitting-a-response) |
 
-There is no maximum number of persons per response.
+There is no maximum number of guests per response.
 
 **Additional Questions:** Below the fields, the form shows the active questions that apply to the current
-attendance of the persons, in the order defined by the administrator →
-[WW-RSVP-002](#ww-rsvp-002-configurable-questions). The shown questions are updated immediately when a person is
-added or removed or the attendance of a person changes.
+attendance of the guests and to the answers given so far, in the order defined by the administrator →
+[WW-RSVP-002](#ww-rsvp-002-configurable-questions), [WW-RSVP-004](#ww-rsvp-004-dependent-questions). The shown
+questions are updated immediately when a guest is added or removed, the attendance of a guest changes or an answer
+changes.
 
-**Response Deadline:** The response deadline is shown in the form → [WW-RSVP-006](#ww-rsvp-006-response-deadline).
+**Response Deadline:** The response deadline is shown in the form → [WW-RSVP-007](#ww-rsvp-007-response-deadline).
 
-> **Example:** A family responds for three persons. The parents are marked as attending, the son is marked as not
-> attending. The question "Which menu do you choose?" is asked per person for attending persons and is therefore shown
+> **Example:** A family responds for three guests. The parents are marked as attending, the son is marked as not
+> attending. The question "Which menu do you choose?" is asked per guest for attending guests and is therefore shown
 > for both parents, but not for the son.
 
 ---
 
 ### WW-RSVP-002: Configurable Questions
 
-*Dependencies: [WW-RSVP-003](#ww-rsvp-003-question-types)*
+*Dependencies: [WW-RSVP-003](#ww-rsvp-003-question-types), [WW-RSVP-004](#ww-rsvp-004-dependent-questions)*
 
 The administrator defines additional questions for the RSVP form. A question has the following properties:
 
 | Property | Description |
 |----------|-------------|
 | Text | The question as shown in the form |
-| Question Type | The kind of answer → [WW-RSVP-003](#ww-rsvp-003-question-types) |
+| Question Type | The kind of answer and its limits → [WW-RSVP-003](#ww-rsvp-003-question-types) |
 | Options | The predefined answers in a defined order, only for the types single choice and multiple choice |
-| Scope | Whether the question is answered once per person or once per response |
-| Asked for | Whether the question is asked for attending persons, for persons not attending, or for both |
+| Scope | Whether the question is answered once per guest or once per response |
+| Asked for | Whether the question is asked for attending guests, for guests not attending, or for both |
+| Condition | Optionally, the answer of another question the question depends on → [WW-RSVP-004](#ww-rsvp-004-dependent-questions) |
 | Required | Whether the question has to be answered when it is shown |
 | Order | The position of the question in the form |
 | Active | Whether the question is shown in the form |
 
 **Display Rules:**
 
-- A question with the scope **per person** is shown once for every person whose attendance matches "Asked for".
-- A question with the scope **per response** is shown once if at least one person of the response matches "Asked
+- A question with the scope **per guest** is shown once for every guest whose attendance matches "Asked for".
+- A question with the scope **per response** is shown once if at least one guest of the response matches "Asked
   for".
+- A question with a condition is only shown if its condition is met → [WW-RSVP-004](#ww-rsvp-004-dependent-questions).
 - A required question is only required where it is shown.
 
 > **Example:** The question "Do you need a parking space?" has the scope per response and is asked for attending
-> persons. It is shown once as soon as at least one person of the response attends.
+> guests. It is shown once as soon as at least one guest of the response attends.
 
 ---
 
 ### WW-RSVP-003: Question Types
 
-| Question Type | Answer |
-|---------------|--------|
-| Text | Free text |
-| Yes/No | Yes or no |
-| Single Choice | Exactly one of the options |
-| Multiple Choice | Any number of the options. If the question is required, at least one option |
-| Number | A whole number of at least 0 |
+| Question Type | Answer | Limits defined by the administrator |
+|---------------|--------|-------------------------------------|
+| Text | Free text | Optional maximum length |
+| Yes/No | Yes or no | – |
+| Single Choice | Exactly one of the options | – |
+| Multiple Choice | Any number of the options. If the question is required, at least one option | – |
+| Number | A whole number of at least 0 | Optional minimum and maximum |
+
+An answer outside the defined limits is rejected with a message stating the limits.
 
 ---
 
-### WW-RSVP-004: Submitting a Response
+### WW-RSVP-004: Dependent Questions
 
-*Dependencies: [WW-RSVP-001](#ww-rsvp-001-rsvp-form), [WW-RSVP-006](#ww-rsvp-006-response-deadline),
-[WW-RSVP-007](#ww-rsvp-007-spam-protection)*
+*Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions), [WW-RSVP-003](#ww-rsvp-003-question-types)*
 
-**Validation:** A response can only be submitted if at least one person is entered, every person has a name and an
-attendance, all shown required questions are answered and all answers match their question type. Invalid fields are
-marked in the form with a message describing the problem.
+A question can depend on the answer of another question. It is then only shown if the other question has a defined
+answer.
+
+**Conditions:**
+
+- A question of the type yes/no can be used as condition. The condition is met for the answer "yes" or for the
+  answer "no", as defined by the administrator.
+- A question of the type single choice or multiple choice can be used as condition. The administrator defines for
+  which options the condition is met. The condition is met if at least one of these options is selected.
+- Questions of the types text and number cannot be used as condition.
+
+**Scope:** A question with the scope per guest can only depend on a question with the scope per guest and is then
+evaluated for the same guest. A question with the scope per response can only depend on a question with the scope
+per response.
+
+**Chains:** A question that depends on another question can itself be a condition for further questions. A question
+can never depend on itself, directly or via other questions.
+
+**Order:** A dependent question is always placed after the question it depends on.
+
+**Hidden Answers:** If a dependent question is hidden because its condition is no longer met, its answer is
+discarded when the response is submitted.
+
+> **Example:** The question "Would you like to contribute to the dinner?" is answered with "no". The dependent
+> question "What would you like to contribute?" is therefore not shown.
+
+---
+
+### WW-RSVP-005: Submitting a Response
+
+*Dependencies: [WW-RSVP-001](#ww-rsvp-001-rsvp-form), [WW-RSVP-007](#ww-rsvp-007-response-deadline),
+[WW-RSVP-008](#ww-rsvp-008-spam-protection)*
+
+**Validation:** A response can only be submitted if at least one guest is entered, every guest has a name and an
+attendance, all shown required questions are answered and all answers match their question type and limits. Invalid
+fields are marked in the form with a message describing the problem.
 
 **Storage:** Every submitted response is stored before anyone is notified. A response is never lost because a
 notification fails.
 
 **Edit Link:** Every response is assigned an edit link that refers uniquely to this response.
 
-**Confirmation:** After the response has been stored, the guest sees a confirmation that the response was received.
-If an e-mail address was provided, the guest additionally receives a confirmation e-mail containing a summary of the
-response and the edit link. The e-mail is written in the language the guest used when submitting the response.
+**Confirmation:** After the response has been stored, the user sees a confirmation that the response was received.
+If an e-mail address was provided, a confirmation e-mail containing a summary of the response and the edit link is
+sent to it. The e-mail is written in the language the user used when submitting the response.
 
 **Notification:** The couple is notified about every new response → WW-NOTIFY.
 
@@ -100,32 +138,33 @@ that later changes of a question do not change the meaning of existing answers.
 
 ---
 
-### WW-RSVP-005: Editing a Response
+### WW-RSVP-006: Editing a Response
 
-*Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions), [WW-RSVP-004](#ww-rsvp-004-submitting-a-response),
-[WW-RSVP-006](#ww-rsvp-006-response-deadline)*
+*Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions),
+[WW-RSVP-005](#ww-rsvp-005-submitting-a-response), [WW-RSVP-007](#ww-rsvp-007-response-deadline)*
 
-A guest who knows the edit link of a response can edit it until the response deadline has passed.
+A user who knows the edit link of a response can edit it until the response deadline has passed.
 
-**Editable:** All fields of the response can be changed: persons can be added and removed, the attendance of each
-person can be changed and the answers and the e-mail address can be changed. A response cannot be deleted via the
+**Editable:** All fields of the response can be changed: guests can be added and removed, the attendance of each
+guest can be changed and the answers and the e-mail address can be changed. A response cannot be deleted via the
 edit link.
 
 **Questions:** The form shows the currently active questions. Existing answers are prefilled. Answers to questions
 that have been deactivated since are shown read-only and remain unchanged.
 
 **Validation:** The same validation as for submitting a response applies →
-[WW-RSVP-004](#ww-rsvp-004-submitting-a-response).
+[WW-RSVP-005](#ww-rsvp-005-submitting-a-response).
 
 **After a Change:** The couple is notified about every change of a response → WW-NOTIFY. If the response has an
-e-mail address, the guest receives a new confirmation e-mail.
+e-mail address, a new confirmation e-mail with the same content as the first confirmation (summary of the response
+and edit link) is sent to it → [WW-RSVP-005](#ww-rsvp-005-submitting-a-response).
 
 **After the Deadline:** When the response deadline has passed, the edit link shows the response read-only, together
 with a notice that changes can only be made by contacting the couple.
 
 ---
 
-### WW-RSVP-006: Response Deadline
+### WW-RSVP-007: Response Deadline
 
 *Dependencies: WW-ADMIN*
 
@@ -133,73 +172,77 @@ with a notice that changes can only be made by contacting the couple.
 wedding date is the response deadline. The wedding date is maintained by the administrator → WW-ADMIN.
 
 **Validity:** The response deadline must not be after the wedding date. Responses can be submitted and edited until
-the end of the deadline day.
+the end of the deadline day in the time zone of the wedding → WW-ADMIN.
 
-**After the Deadline:** The RSVP form is no longer shown. Instead, guests see a notice that the deadline has passed
+**After the Deadline:** The RSVP form is no longer shown. Instead, users see a notice that the deadline has passed
 and that changes can only be made by contacting the couple.
 
 ---
 
-### WW-RSVP-007: Spam Protection
+### WW-RSVP-008: Spam Protection
 
 As the RSVP form is public, it is protected against automated submissions:
 
-- The form contains a field that is invisible to guests. A submission that fills this field is rejected without
+- The form contains a field that is invisible to users. A submission that fills this field is rejected without
   notice to the sender.
 - The number of submissions from the same origin within a period of time is limited. Submissions beyond the limit
-  are rejected with a notice to try again later. The limit and the period of time are configured by the operator of
-  the website.
+  are rejected with a notice to try again later. The limit and the period of time are configured by the operator.
 
 ---
 
-### WW-RSVP-008: Managing Questions
+### WW-RSVP-009: Managing Questions
 
-*Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions)*
+*Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions), [WW-RSVP-004](#ww-rsvp-004-dependent-questions)*
 
 The administrator can create, change, reorder, activate and deactivate questions in the administration area.
 
 **Deletion:** A question without answers can be deleted. A question with answers cannot be deleted, it can only be
-deactivated, so that existing answers remain readable.
+deactivated, so that existing answers remain readable. A question that is the condition of another question can
+only be deleted or deactivated after the condition has been removed from the dependent question.
 
 **Changes:** Changes of a question only affect answers given afterwards →
-[WW-RSVP-004](#ww-rsvp-004-submitting-a-response) (Question Texts).
+[WW-RSVP-005](#ww-rsvp-005-submitting-a-response) (Question Texts).
 
 ---
 
-### WW-RSVP-009: Reviewing Responses
+### WW-RSVP-010: Reviewing Responses
 
-*Dependencies: [WW-RSVP-004](#ww-rsvp-004-submitting-a-response)*
+*Dependencies: [WW-RSVP-005](#ww-rsvp-005-submitting-a-response)*
 
 The administrator can review all responses in the administration area.
 
-**Overview:** All responses are listed with the date of submission, the date of the last change and their persons
-with their attendance. Each response can be opened to see all answers.
+**Overview:** All responses are listed with the date of submission, the date of the last change, the name of the
+first guest and the attendance of all guests as symbols. Each response can be opened to see all guests and answers.
 
-**Edit Link:** The administrator can retrieve the edit link of every response, e.g. to send it to a guest who has
+> **Example:** A response of three guests, of whom two attend, is shown with the name of the first guest and two
+> green and one red symbol.
+
+**Edit Link:** The administrator can retrieve the edit link of every response, e.g. to send it to a user who has
 lost it or did not provide an e-mail address.
 
-**Deletion:** The administrator can delete a response, e.g. if a guest submitted a response twice.
+**Deletion:** The administrator can delete a response, e.g. if a response was submitted twice.
 
-**Export:** All responses with all persons and answers can be exported as a CSV file.
+**Export:** All responses with all guests and answers can be exported as a CSV file.
 
 ---
 
-### WW-RSVP-010: Response Statistics
+### WW-RSVP-011: Response Statistics
 
-*Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions), [WW-RSVP-009](#ww-rsvp-009-reviewing-responses)*
+*Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions),
+[WW-RSVP-010](#ww-rsvp-010-reviewing-responses)*
 
-The administration area shows statistics of all responses, separated into attending persons and persons not
+The administration area shows statistics of all responses, separated into attending guests and guests not
 attending:
 
 - the number of responses,
-- the number of attending persons and of persons not attending,
+- the number of attending guests and of guests not attending,
 - for each question of the types yes/no, single choice and multiple choice, how often each answer was given,
 - for each question of the type number, the sum of all answers,
 - for each question of the type text, the list of all answers.
 
-Answers to questions with the scope per person are counted per person, answers to questions with the scope per
+Answers to questions with the scope per guest are counted per guest, answers to questions with the scope per
 response are counted per response.
 
-> **Example:** Two responses with 2 and 3 attending persons and one response with 1 person not attending result in
-> 5 attending persons and 1 person not attending. If all attending persons answered the per-person question "Which
+> **Example:** Two responses with 2 and 3 attending guests and one response with 1 guest not attending result in
+> 5 attending guests and 1 guest not attending. If all attending guests answered the per-guest question "Which
 > menu do you choose?", its answers add up to 5.
