@@ -295,7 +295,7 @@ Texts of the user interface are translated with [Transloco](https://jsverse.gith
   not used, so that a later switch to Angular i18n remains possible.
 - Texts are not concatenated. Variable parts are passed as parameters, e.g. `"greeting": "Hallo {{name}}"`.
 - Content maintained in the administration area (e.g. FAQ entries, texts of the landing page, RSVP questions) is
-  only maintained in German.
+  not translated and is shown in the language it was written in.
 
 ---
 
@@ -331,6 +331,7 @@ Migrations are managed with [Flyway](https://documentation.red-gate.com/flyway).
 
 ### Content
 
+- PostgreSQL specific features (e.g. `jsonb`) are only used where they are needed and kept to a minimum.
 - The database ensures data integrity itself with `NOT NULL`, foreign keys, `UNIQUE` and `CHECK` constraints.
 - `jsonb` is only used for data whose structure varies between entries (e.g. RSVP answers, content blocks).
   All other data is stored in regular columns and tables.
@@ -489,6 +490,9 @@ are excluded from the coverage.
   rendered.
 - Uploaded files are checked by their content, not only by their file extension or the provided MIME type. They are
   stored under random names, file names of guests are never used as paths. Size limits apply.
+- Uploaded files are scanned for malware. They are only processed (e.g. to generate thumbnails), shown in the gallery
+  and downloaded by guests after the scan marked them as clean (see
+  [ADR-0014](../adr/0014-scan-uploaded-media-for-malware.md)).
 - Tokens for share links are generated with `SecureRandom` and have at least 128 bits.
 - Passwords are only stored as hashes (BCrypt or Argon2). Session cookies are `HttpOnly`, `Secure` and `SameSite`.
   CSRF protection is enabled and the login is rate limited.
