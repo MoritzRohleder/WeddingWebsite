@@ -35,7 +35,8 @@ commits by the CI.
 
 - Java is formatted by Spotless with the Eclipse formatter, whose configuration is stored in the repository and can be
   adjusted.
-- All other files are formatted by Prettier and checked by ESLint.
+- All other files (TypeScript, HTML, SCSS, JSON, YAML, Markdown) are formatted by Prettier. TypeScript is
+  additionally checked by ESLint.
 - An EditorConfig provides the basic settings for the IDE.
 - A pre-commit hook formats the changed files. The CI checks the formatting and fails if a file is not formatted.
 

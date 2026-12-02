@@ -73,4 +73,6 @@ tests cover the upload of media.
 ## More Information
 
 - [tus protocol](https://tus.io/protocols/resumable-upload)
-- Presigned URLs may still be used later for downloads from the gallery.
+- Downloads from the gallery are also served through the backend. Presigned URLs only authorize a request, they do
+  not make the internal object storage reachable. Direct downloads with presigned URLs would therefore require a new
+  record that supersedes [ADR-0005](0005-use-garage-as-object-storage.md).

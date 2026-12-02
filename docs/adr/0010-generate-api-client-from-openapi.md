@@ -45,8 +45,10 @@ from this specification with openapi-generator.
 
 ### Confirmation
 
-Components and services of the frontend access the API only through the generated client. The CI builds the
-frontend with a client generated from the current backend.
+Components and services of the frontend access the API only through the generated client. The only exceptions are
+the resumable upload endpoints, which are accessed by Uppy with the tus protocol (see
+[ADR-0006](0006-upload-guest-media-via-tus-through-backend.md)). The CI builds the frontend with a client generated
+from the current backend.
 
 ## Pros and Cons of the Options
 
