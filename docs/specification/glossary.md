@@ -27,5 +27,5 @@
 | Hidden File | A file the hosts excluded from all galleries and downloads for users. |
 | Notification Channel | A way to notify the hosts, either e-mail or Discord, with a list of recipients. |
 | Summary | A notification that combines all events of a period (day, week or month). |
-| Malware Channel | The recipients that are always notified immediately about malware findings, independent of other settings. |
+| Alert Channel | The recipients that are always notified immediately about alerts, e.g. malware findings or storage warnings, independent of other settings. |
 | Failed Notification | A notification that could not be sent after the last retry and is listed in the host area. |

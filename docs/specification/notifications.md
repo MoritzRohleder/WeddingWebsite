@@ -52,7 +52,7 @@ Notifications are written in the language configured by the host →
 
 ### WW-NOTIFY-003: Events and Frequency
 
-*Dependencies: [WW-NOTIFY-004](#ww-notify-004-summaries), [WW-NOTIFY-005](#ww-notify-005-malware-channel)*
+*Dependencies: [WW-NOTIFY-004](#ww-notify-004-summaries), [WW-NOTIFY-005](#ww-notify-005-alert-channel)*
 
 For each channel, the host defines how often the following events are notified:
 
@@ -65,8 +65,8 @@ For each channel, the host defines how often the following events are notified:
 - **Daily, weekly, monthly:** A summary of all events of the period is sent →
   [WW-NOTIFY-004](#ww-notify-004-summaries).
 
-Malware findings are not part of these settings and are always notified via the malware channel →
-[WW-NOTIFY-005](#ww-notify-005-malware-channel).
+Alerts (e.g. malware findings) are not part of these settings and are always notified via the alert channel →
+[WW-NOTIFY-005](#ww-notify-005-alert-channel).
 
 > **Example:** Discord receives a notification immediately for every new or changed response, while the e-mail
 > recipients receive a weekly summary of responses and uploads.
@@ -95,23 +95,28 @@ happened, so that it is clear that the notifications are working.
 
 ---
 
-### WW-NOTIFY-005: Malware Channel
+### WW-NOTIFY-005: Alert Channel
 
 *Dependencies: [WW-NOTIFY-001](#ww-notify-001-notification-channels),
 [WW-MEDIA-001](media.md#ww-media-001-upload-links)*
 
-Malware findings are notified via a separate malware channel, independent of the other recipients and settings. The
-malware channel is also used for storage warnings → [WW-MEDIA-011](media.md#ww-media-011-storage).
+Alerts are events that require the attention of the hosts. They are notified via a separate alert channel,
+independent of the other recipients and settings.
 
-**Recipients:** The malware channel consists of a list of e-mail addresses and a list of Discord webhooks. Together,
+**Alerts:**
+
+- malware findings → [WW-MEDIA-006](media.md#ww-media-006-malware-scan-and-quarantine),
+- storage warnings and rejected uploads due to full storage → [WW-MEDIA-011](media.md#ww-media-011-storage).
+
+**Recipients:** The alert channel consists of a list of e-mail addresses and a list of Discord webhooks. Together,
 the lists must contain at least one entry, before an upload link can be created or activated →
 [WW-MEDIA-001](media.md#ww-media-001-upload-links).
 
-**Notification:** A malware finding is always notified immediately to all recipients of the malware channel. It
-cannot be turned off. The notification contains a link to the quarantine in the host area and no personal
+**Notification:** Alerts are always notified immediately to all recipients of the alert channel. They cannot be
+turned off. An alert contains a link to the affected page of the host area (e.g. the quarantine) and no personal
 data → [WW-NOTIFY-002](#ww-notify-002-notification-content).
 
-**Removing Recipients:** The last recipient of the malware channel cannot be removed while an upload link is active.
+**Removing Recipients:** The last recipient of the alert channel cannot be removed while an upload link is active.
 The attempt fails with an error message, which offers to deactivate the active upload links directly.
 
 ---

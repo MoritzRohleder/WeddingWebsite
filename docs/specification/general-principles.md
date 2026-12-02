@@ -41,7 +41,7 @@ the page before any input is lost.
 - A question with answers is never deleted.
 - A question never depends on itself, directly or via other questions.
 - Notifications never contain personal data of users or guests.
-- An upload link can only be active if the malware channel has at least one recipient.
+- An upload link can only be active if the alert channel has at least one recipient.
 - Only files with the scan status clean are processed, shown in galleries or included in downloads for users.
 - Hidden files are never shown in galleries or included in downloads for users.
 - Location data of uploaded files is never stored or delivered.

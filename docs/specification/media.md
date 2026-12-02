@@ -10,15 +10,15 @@ functions and not media in the sense of this file.
 
 ### WW-MEDIA-001: Upload Links
 
-*Dependencies: [WW-NOTIFY-005](notifications.md#ww-notify-005-malware-channel)*
+*Dependencies: [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel)*
 
 Users upload media via upload links. The hosts manage the upload links in the host area.
 
 **Multiple Links:** The hosts can create any number of upload links. Each upload link has a name, e.g. "Ceremony" or
 "Party". Every uploaded file is assigned to the upload link it was uploaded with.
 
-**Prerequisite:** An upload link can only be created or activated if the malware channel has at least one recipient
-→ [WW-NOTIFY-005](notifications.md#ww-notify-005-malware-channel).
+**Prerequisite:** An upload link can only be created or activated if the alert channel has at least one recipient
+→ [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel).
 
 **Activation:** An upload link is active or inactive. Only the hosts activate and deactivate upload links. An
 inactive upload link shows a notice that uploads are currently not possible.
@@ -86,20 +86,22 @@ where it stopped, instead of starting again, as long as the upload page is open.
 
 ### WW-MEDIA-005: Duplicate Files
 
-*Dependencies: [WW-MEDIA-002](#ww-media-002-upload-page)*
+*Dependencies: [WW-MEDIA-002](#ww-media-002-upload-page), [WW-MEDIA-006](#ww-media-006-malware-scan-and-quarantine)*
 
 Before a file is uploaded, it is checked whether a file with identical content already exists, regardless of who
 uploaded it.
 
-**Duplicate Found:** The user sees a notice that the file already exists, together with a preview of the file, and
-can choose to skip the file or to upload it anyway. Information about the existing file beyond its content (e.g. the
-name of the uploader) is never shown.
+**Duplicate Found:** The user sees a notice that the file already exists, together with the preview of the selected
+file and the preview of the existing file side by side, so that both can be compared. The user can choose to skip
+the file or to upload it anyway. The preview of the existing file is only shown if the existing file has the scan
+status clean → [WW-MEDIA-006](#ww-media-006-malware-scan-and-quarantine). Information about the existing file beyond
+its preview (e.g. the name of the uploader) is never shown.
 
 ---
 
 ### WW-MEDIA-006: Malware Scan and Quarantine
 
-*Dependencies: [WW-NOTIFY-005](notifications.md#ww-notify-005-malware-channel)*
+*Dependencies: [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel)*
 
 Every uploaded file is scanned for malware after the upload has been completed. The user does not wait for the scan.
 
@@ -114,8 +116,8 @@ Every uploaded file is scanned for malware after the upload has been completed. 
 **Processing:** Only files with the status clean are processed (e.g. previews are generated), shown in galleries and
 included in downloads for users. Files with the status pending are scanned again later.
 
-**Quarantine:** If a file is quarantined, the hosts are notified immediately via the malware channel →
-[WW-NOTIFY-005](notifications.md#ww-notify-005-malware-channel). In the host area, the hosts can review a quarantined
+**Quarantine:** If a file is quarantined, the hosts are notified immediately via the alert channel →
+[WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel). In the host area, the hosts can review a quarantined
 file and
 
 - download it, together with a warning that it may contain malware and should only be opened with care,
@@ -196,7 +198,7 @@ link.
 
 ### WW-MEDIA-011: Storage
 
-*Dependencies: [WW-NOTIFY-005](notifications.md#ww-notify-005-malware-channel)*
+*Dependencies: [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel)*
 
 **Usage:** The host area shows the storage used by media.
 
@@ -204,5 +206,5 @@ link.
 storage are rejected with a message that no more files can be uploaded at the moment.
 
 **Warning:** The hosts define a threshold as a percentage of the limit or the available storage. When it is reached,
-the hosts are notified immediately via the malware channel. When uploads are rejected because the storage is full,
+the hosts are notified immediately via the alert channel. When uploads are rejected because the storage is full,
 the hosts are notified as well.
