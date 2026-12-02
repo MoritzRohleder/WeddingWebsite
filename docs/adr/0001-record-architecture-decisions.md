@@ -60,7 +60,16 @@ The following rules apply:
   3. The code owners set the status to `accepted` or `rejected`.
   4. After a rejection, the author can set the status back to `draft`, revise the record and start the workflow
      again.
+- Only the following status transitions are allowed:
 
+  | From | To | By |
+  |------|----|----|
+  | `draft` | `proposed` | Author |
+  | `proposed` | `accepted` or `rejected` | Code owners of the affected areas |
+  | `rejected` | `draft` | Author |
+  | `accepted` | `superseded by ADR-NNNN` | Author of the superseding record, once that record is accepted |
+
+  `superseded by ADR-NNNN` is a final status.
 - A decision is never dropped without a new record. If a decision is no longer valid, e.g. because the affected
   feature is removed, a new record documents this and supersedes the old one.
 - The decision makers are listed with their GitHub usernames, so it is clear who made a decision.
