@@ -35,3 +35,4 @@ The complete workflow is described in [ADR-0001](0001-record-architecture-decisi
 | [0012](0012-use-git-flow-branching-model.md) | Use the Git Flow branching model | Accepted | 2026-12-02 |
 | [0013](0013-enforce-formatting-with-tools.md) | Enforce formatting with tools, a pre-commit hook and CI checks | Accepted | 2026-12-02 |
 | [0014](0014-scan-uploaded-media-for-malware.md) | Scan uploaded media for malware | Accepted | 2026-12-02 |
+| [0015](0015-open-website-with-edit-links-for-responses.md) | Open website without guest accounts, with edit links for responses | Draft | 2026-12-02 |
