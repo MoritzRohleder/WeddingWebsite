@@ -12,14 +12,14 @@ decision-makers: MoritzRohleder
   deadline. In ADR-0007, a submitted response could not be changed, because guests are not identified. As plans of
   guests change, guests should be able to update their response themselves instead of submitting a new one.
 - **Optional e-mail address:** The edit link is sent to an optional e-mail address of the response and can also be
-  retrieved by the administrator, so that no account is needed to receive it.
-- All other parts of ADR-0007 (open website, no guest accounts, login only for the administrator, secret links for
+  retrieved by the host, so that no account is needed to receive it.
+- All other parts of ADR-0007 (open website, no guest accounts, login only for the host, secret links for
   media) remain unchanged.
 
 ## Context and Problem Statement
 
 About 50 guests use the website to read information, respond to the invitation and upload photos and videos. Many
-guests are not experienced with technology. The administrator maintains the content in a protected administration
+guests are not experienced with technology. The host maintains the content in a protected host
 area. A guest list is not to be maintained on the website.
 
 [ADR-0007](0007-open-website-without-guest-accounts.md) decided for an open website without guest accounts, with the
@@ -27,7 +27,7 @@ consequence that guests cannot change a submitted response. However, plans of gu
 after accepting the invitation, and guests should be able to update their response themselves until the response
 deadline.
 
-How do guests access the website, how can they change their response, and how is the administration area protected?
+How do guests access the website, how can they change their response, and how is the host area protected?
 
 ## Decision Drivers
 
@@ -35,7 +35,7 @@ How do guests access the website, how can they change their response, and how is
 - Guests should be able to change their response until the response deadline.
 - No guest list should have to be maintained on the website.
 - As little personal data as possible should be stored.
-- The administration area must be protected reliably.
+- The host area must be protected reliably.
 
 ## Considered Options
 
@@ -53,10 +53,10 @@ barriers and guest lists, while guests can change their response without an acco
 - Every response is assigned an edit link that refers uniquely to this response and allows editing it until the
   response deadline.
 - Providing an e-mail address is optional. If it is provided, the guest receives the edit link with the confirmation
-  e-mail. The administrator can retrieve the edit link of every response in the administration area.
-- The administration area is not linked on the website and is protected by a login. Its URL is not considered a
+  e-mail. The host can retrieve the edit link of every response in the host area.
+- The host area is not linked on the website and is protected by a login. Its URL is not considered a
   security measure.
-- Uploading and viewing media is possible via separate secret links (e.g. as QR code) that the administrator can
+- Uploading and viewing media is possible via separate secret links (e.g. as QR code) that the host can
   regenerate and deactivate.
 
 ### Consequences
@@ -67,7 +67,7 @@ barriers and guest lists, while guests can change their response without an acco
 - Bad, because anyone who knows the URL can submit a response, so spam protection is required.
 - Bad, because anyone who knows the edit link of a response can change it, so edit links must not be guessable.
 - Bad, because guests without an e-mail address can only edit their response via a link received from the
-  administrator.
+  host.
 - Bad, because e-mails have to be sent to guests, which requires storing their e-mail address if provided.
 - Bad, because it is not visible which guests have not responded yet.
 - Bad, because wish list items cannot be reserved by a specific guest (see
@@ -75,7 +75,7 @@ barriers and guest lists, while guests can change their response without an acco
 
 ### Confirmation
 
-Only the endpoints under `/api/admin` require a login. Tests verify that an edit link only allows access to its own
+Only the endpoints under `/api/host` require a login. Tests verify that an edit link only allows access to its own
 response and only until the response deadline.
 
 ## Pros and Cons of the Options
@@ -83,7 +83,7 @@ response and only until the response deadline.
 ### Open website without the possibility to change responses
 
 - Good, because it is the simplest solution and stores no e-mail addresses.
-- Bad, because guests have to submit a new response and the administrator has to delete the old one, which leads to
+- Bad, because guests have to submit a new response and the host has to delete the old one, which leads to
   duplicates and additional effort.
 
 ### Open website with an edit link per response, sent by e-mail

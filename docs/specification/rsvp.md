@@ -2,7 +2,7 @@
 
 Users respond to the invitation with the RSVP form. A response names all guests it covers and states for each guest
 whether they attend. Users who provide an e-mail address receive an edit link and can edit their response until the
-response deadline. The administrator defines additional questions and reviews the responses in the administration
+response deadline. The host defines additional questions and reviews the responses in the host
 area.
 
 ---
@@ -23,7 +23,7 @@ The RSVP form is part of the public website and can be used by every user withou
 There is no maximum number of guests per response.
 
 **Additional Questions:** Below the fields, the form shows the active questions that apply to the current
-attendance of the guests and to the answers given so far, in the order defined by the administrator →
+attendance of the guests and to the answers given so far, in the order defined by the host →
 [WW-RSVP-002](#ww-rsvp-002-configurable-questions), [WW-RSVP-004](#ww-rsvp-004-dependent-questions). The shown
 questions are updated immediately when a guest is added or removed, the attendance of a guest changes or an answer
 changes.
@@ -40,7 +40,7 @@ changes.
 
 *Dependencies: [WW-RSVP-003](#ww-rsvp-003-question-types), [WW-RSVP-004](#ww-rsvp-004-dependent-questions)*
 
-The administrator defines additional questions for the RSVP form. A question has the following properties:
+The host defines additional questions for the RSVP form. A question has the following properties:
 
 | Property | Description |
 |----------|-------------|
@@ -69,7 +69,7 @@ The administrator defines additional questions for the RSVP form. A question has
 
 ### WW-RSVP-003: Question Types
 
-| Question Type | Answer | Limits defined by the administrator |
+| Question Type | Answer | Limits defined by the host |
 |---------------|--------|-------------------------------------|
 | Text | Free text | Optional maximum length |
 | Yes/No | Yes or no | – |
@@ -91,8 +91,8 @@ answer.
 **Conditions:**
 
 - A question of the type yes/no can be used as condition. The condition is met for the answer "yes" or for the
-  answer "no", as defined by the administrator.
-- A question of the type single choice or multiple choice can be used as condition. The administrator defines for
+  answer "no", as defined by the host.
+- A question of the type single choice or multiple choice can be used as condition. The host defines for
   which options the condition is met. The condition is met if at least one of these options is selected.
 - Questions of the types text and number cannot be used as condition.
 
@@ -131,7 +131,7 @@ notification fails.
 If an e-mail address was provided, a confirmation e-mail containing a summary of the response and the edit link is
 sent to it. The e-mail is written in the language the user used when submitting the response.
 
-**Notification:** The administrator is notified about every new response according to the notification settings →
+**Notification:** The host is notified about every new response according to the notification settings →
 [WW-NOTIFY-003](notifications.md#ww-notify-003-events-and-frequency).
 
 **Question Texts:** A response keeps the text of each question as it was shown when the question was answered, so
@@ -156,28 +156,28 @@ that have been deactivated since are shown read-only and remain unchanged.
 **Validation:** The same validation as for submitting a response applies →
 [WW-RSVP-005](#ww-rsvp-005-submitting-a-response).
 
-**After a Change:** The administrator is notified about every change of a response according to the notification
+**After a Change:** The host is notified about every change of a response according to the notification
 settings → [WW-NOTIFY-003](notifications.md#ww-notify-003-events-and-frequency). If the response has an
 e-mail address, a new confirmation e-mail with the same content as the first confirmation (summary of the response
 and edit link) is sent to it → [WW-RSVP-005](#ww-rsvp-005-submitting-a-response).
 
 **After the Deadline:** When the response deadline has passed, the edit link shows the response read-only, together
-with a notice that changes can only be made by contacting the couple.
+with a notice that changes can only be made by contacting the hosts.
 
 ---
 
 ### WW-RSVP-007: Response Deadline
 
-*Dependencies: WW-ADMIN*
+*Dependencies: WW-HOST*
 
-**Deadline:** The administrator can define a response deadline as a date. If no response deadline is defined, the
-wedding date is the response deadline. The wedding date is maintained by the administrator → WW-ADMIN.
+**Deadline:** The host can define a response deadline as a date. If no response deadline is defined, the
+wedding date is the response deadline. The wedding date is maintained by the host → WW-HOST.
 
 **Validity:** The response deadline must not be after the wedding date. Responses can be submitted and edited until
-the end of the deadline day in the time zone of the wedding → WW-ADMIN.
+the end of the deadline day in the time zone of the wedding → WW-HOST.
 
 **After the Deadline:** The RSVP form is no longer shown. Instead, users see a notice that the deadline has passed
-and that changes can only be made by contacting the couple.
+and that changes can only be made by contacting the hosts.
 
 ---
 
@@ -196,7 +196,7 @@ As the RSVP form is public, it is protected against automated submissions:
 
 *Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions), [WW-RSVP-004](#ww-rsvp-004-dependent-questions)*
 
-The administrator can create, change, reorder, activate and deactivate questions in the administration area.
+The host can create, change, reorder, activate and deactivate questions in the host area.
 
 **Deletion:** A question without answers can be deleted. A question with answers cannot be deleted, it can only be
 deactivated, so that existing answers remain readable. A question that is the condition of another question can
@@ -211,7 +211,7 @@ only be deleted or deactivated after the condition has been removed from the dep
 
 *Dependencies: [WW-RSVP-005](#ww-rsvp-005-submitting-a-response)*
 
-The administrator can review all responses in the administration area.
+The host can review all responses in the host area.
 
 **Overview:** All responses are listed with the date of submission, the date of the last change, the name of the
 first guest and the attendance of all guests as symbols. Each response can be opened to see all guests and answers.
@@ -219,10 +219,10 @@ first guest and the attendance of all guests as symbols. Each response can be op
 > **Example:** A response of three guests, of whom two attend, is shown with the name of the first guest and two
 > green and one red symbol.
 
-**Edit Link:** The administrator can retrieve the edit link of every response, e.g. to send it to a user who has
+**Edit Link:** The host can retrieve the edit link of every response, e.g. to send it to a user who has
 lost it or did not provide an e-mail address.
 
-**Deletion:** The administrator can delete a response, e.g. if a response was submitted twice.
+**Deletion:** The host can delete a response, e.g. if a response was submitted twice.
 
 **Export:** All responses with all guests and answers can be exported as a CSV file.
 
@@ -233,7 +233,7 @@ lost it or did not provide an e-mail address.
 *Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions),
 [WW-RSVP-010](#ww-rsvp-010-reviewing-responses)*
 
-The administration area shows statistics of all responses, separated into attending guests and guests not
+The host area shows statistics of all responses, separated into attending guests and guests not
 attending:
 
 - the number of responses,

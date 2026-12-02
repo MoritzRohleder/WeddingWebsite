@@ -17,7 +17,7 @@ architecture looks the way it does is documented in the [architecture decision r
 | [Glossary](glossary.md) | Definitions of the terms used in this specification | – |
 | [General Principles](general-principles.md) | Rules that apply to the whole application, reference flows, open points and extension potential | – |
 | [RSVP](rsvp.md) | Responding to the invitation and managing the questions and responses | `WW-RSVP-NNN` |
-| [Notifications](notifications.md) | Notifying the couple about events via e-mail and Discord | `WW-NOTIFY-NNN` |
+| [Notifications](notifications.md) | Notifying the hosts about events via e-mail and Discord | `WW-NOTIFY-NNN` |
 
 ## Reading the Specification
 

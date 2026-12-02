@@ -3,19 +3,19 @@
 A small, self-hosted web application for a wedding. It gives guests all relevant information at a glance,
 lets them respond to the invitation and makes it easy to share photos and videos of the day.
 
-Guests never need an account. Only the administration area is protected by a login and it is not linked
+Guests never need an account. Only the host area is protected by a login and it is not linked
 anywhere on the public website.
 
 ## Features
 
 | Area | Description |
 |------|-------------|
-| **Landing page** | Welcomes guests and shows the most important information at a glance. Texts and images are maintained by the administrator. |
-| **Response (RSVP)** | Guests accept or decline the invitation using a form. The questions are configurable by the administrator. New responses are stored and the couple is notified by e-mail and/or Discord webhook. |
-| **Wish list** | A list of gift ideas for inspiration, maintained by the administrator. |
-| **FAQ** | Frequently asked questions and their answers, maintained by the administrator. |
-| **Photo & video sharing** | Guests upload photos and videos via a QR code or link. Access to the media is restricted to the administrator, who can share read access via a separate link or QR code. |
-| **Administration** | A protected area to manage all content and settings. |
+| **Landing page** | Welcomes guests and shows the most important information at a glance. Texts and images are maintained by the host. |
+| **Response (RSVP)** | Guests accept or decline the invitation using a form. The questions are configurable by the host. New responses are stored and the couple is notified by e-mail and/or Discord webhook. |
+| **Wish list** | A list of gift ideas for inspiration, maintained by the host. |
+| **FAQ** | Frequently asked questions and their answers, maintained by the host. |
+| **Photo & video sharing** | Guests upload photos and videos via a QR code or link. Access to the media is restricted to the host, who can share read access via a separate link or QR code. |
+| **Host area** | A protected area to manage all content and settings. |
 
 ## Tech Stack
 

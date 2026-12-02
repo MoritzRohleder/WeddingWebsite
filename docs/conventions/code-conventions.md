@@ -269,7 +269,7 @@ The members of a class are ordered as follows:
 - Code is organized by feature:
   - `core/`: application-wide services, interceptors and guards
   - `shared/`: reusable UI components
-  - `features/public/…` and `features/admin/…`: one folder per feature, loaded lazily via the routes
+  - `features/public/…` and `features/host/…`: one folder per feature, loaded lazily via the routes
 - **Page components** are bound to a route, load data via services and compose UI components.
 - **UI components** receive data via `input()`, emit events via `output()` and do not access services.
 - The backend is only accessed through the **API client generated from the OpenAPI specification** of the backend.
@@ -294,7 +294,7 @@ Texts of the user interface are translated with [Transloco](https://jsverse.gith
 - Translations are only used via the `transloco` pipe or `translate()`. Other Transloco features (e.g. scopes) are
   not used, so that a later switch to Angular i18n remains possible.
 - Texts are not concatenated. Variable parts are passed as parameters, e.g. `"greeting": "Hallo {{name}}"`.
-- Content maintained in the administration area (e.g. FAQ entries, texts of the landing page, RSVP questions) is
+- Content maintained in the host area (e.g. FAQ entries, texts of the landing page, RSVP questions) is
   not translated and is shown in the language it was written in.
 
 ---
@@ -343,10 +343,10 @@ Migrations are managed with [Flyway](https://documentation.red-gate.com/flyway).
 
 ### URLs
 
-- All endpoints are located under `/api`. Endpoints of the administration area are located under `/api/admin`.
+- All endpoints are located under `/api`. Endpoints of the host area are located under `/api/host`.
 - Resources are named as nouns in plural and `kebab-case`, e.g. `/api/wishlist-items`. URLs contain no verbs.
 - Actions that do not fit the resource model are modeled as a sub-resource with `POST`, e.g.
-  `POST /api/admin/share-links/{id}/regenerate`.
+  `POST /api/host/share-links/{id}/regenerate`.
 - The API is not versioned, as frontend and backend are always released together.
 
 ### Methods and Status Codes
@@ -414,7 +414,7 @@ require Docker.
 | Integration tests | Several layers with a real database and storage | `@SpringBootTest`, Testcontainers, GreenMail, WireMock, Awaitility |
 | Architecture tests | Structure rules of the [backend](#structure) | ArchUnit |
 | Frontend unit tests | Components and services | Test runner of the Angular CLI |
-| End-to-end tests | Central user flows in the browser (submitting a response, administration login, uploading media) | Playwright |
+| End-to-end tests | Central user flows in the browser (submitting a response, host login, uploading media) | Playwright |
 
 ### Naming of Tests
 
@@ -471,7 +471,7 @@ are excluded from the coverage.
   |-------|----------|
   | `ERROR` | Someone has to take action |
   | `WARN` | Unexpected, but handled |
-  | `INFO` | Important business events, e.g. a response was received, an upload completed, an administrator logged in |
+  | `INFO` | Important business events, e.g. a response was received, an upload completed, a host logged in |
   | `DEBUG` | Details for development |
 
 - **Logs never contain personal data** such as names, e-mail addresses, answers or file names of guests. Log IDs
@@ -486,7 +486,7 @@ are excluded from the coverage.
 - Every input is validated in the backend. Validation in the frontend is for usability only.
 - Database queries use JPA or parameters. SQL is never built by string concatenation.
 - User input is never rendered as HTML without sanitizing. `innerHTML` with user content and Angular's
-  `bypassSecurityTrust…` functions are not used. Markdown maintained in the administration area is sanitized when
+  `bypassSecurityTrust…` functions are not used. Markdown maintained in the host area is sanitized when
   rendered.
 - Uploaded files are checked by their content, not only by their file extension or the provided MIME type. They are
   stored under random names, file names of guests are never used as paths. Size limits apply.

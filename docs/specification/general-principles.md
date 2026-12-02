@@ -9,19 +9,19 @@ The following principles apply to the whole application, unless a requirement de
 | Role | Description |
 |------|-------------|
 | User | Uses the public part of the website without an account. Users are not identified. |
-| Administrator | Logs in to the administration area and maintains the content and settings of the website. |
-| Operator | Runs the website on a server and configures it outside of the administration area. |
+| Host | Organizes the event, e.g. the couple, logs in to the host area and maintains the content and settings of the website. |
+| Operator | Runs the website on a server and configures it outside of the host area. |
 
 **No User Accounts:** Users never need an account or a personal code. Functions that would require identifying a
 user (e.g. reserving a wish list item) are not offered. Access to a specific response is only possible via its
 edit link.
 
 **Languages:** The user interface is available in German and English. German is the default language. Users can
-switch the language at any time without losing their input. Content maintained by the administrator is not
+switch the language at any time without losing their input. Content maintained by the host is not
 translated and is shown in the language it was written in.
 
 **Time Zone:** All dates and times are shown and evaluated in the time zone of the wedding, which is maintained by
-the administrator → WW-ADMIN.
+the host → WW-HOST.
 
 **Devices:** All functions of the website can be used on smartphones, tablets and computers.
 
@@ -52,7 +52,7 @@ backups of the server are outside the scope of the application.
 
 ### RSVP Submission Flow
 
-Illustrates the submission of a response, from opening the RSVP form to the notification of the administrator.
+Illustrates the submission of a response, from opening the RSVP form to the notification of the host.
 
 > **Reference Flow: RSVP Submission Flow**
 >
@@ -72,14 +72,14 @@ Illustrates the submission of a response, from opening the RSVP form to the noti
 > **Branch D — Validation fails:** D.1. Invalid fields are marked and the user can correct them → WW-RSVP-005
 >
 > **Branch E — Validation succeeds:** E.1. The response is stored and assigned an edit link → WW-RSVP-005
-> E.2. The user sees a confirmation → WW-RSVP-005 E.3. The administrator is notified according to the
+> E.2. The user sees a confirmation → WW-RSVP-005 E.3. The host is notified according to the
 > notification settings → WW-NOTIFY-003
 >
 > **Branch E.3.a — E-mail address provided:** A confirmation e-mail with a summary and the edit link is sent →
 > WW-RSVP-005
 >
 > **Branch E.3.b — No e-mail address provided:** No e-mail is sent. The edit link can be retrieved by the
-> administrator → WW-RSVP-010
+> host → WW-RSVP-010
 
 ### RSVP Edit Flow
 
@@ -87,11 +87,11 @@ Illustrates the editing of a response via its edit link.
 
 > **Reference Flow: RSVP Edit Flow**
 >
-> 1. A user opens the edit link of a response, received by e-mail or from the administrator → WW-RSVP-005,
+> 1. A user opens the edit link of a response, received by e-mail or from the host → WW-RSVP-005,
 >    WW-RSVP-010
 >
 > **Branch A — Response deadline has passed:** A.1. The response is shown read-only with a notice to contact the
-> couple → WW-RSVP-006
+> hosts → WW-RSVP-006
 >
 > **Branch B — Response deadline has not passed:** B.1. The response is shown in the form with the currently active
 > questions. Answers to deactivated questions are shown read-only → WW-RSVP-006
@@ -100,7 +100,7 @@ Illustrates the editing of a response via its edit link.
 >
 > **Branch C — Validation fails:** C.1. Invalid fields are marked and the user can correct them → WW-RSVP-005
 >
-> **Branch D — Validation succeeds:** D.1. The changes are stored → WW-RSVP-006 D.2. The administrator is notified
+> **Branch D — Validation succeeds:** D.1. The changes are stored → WW-RSVP-006 D.2. The host is notified
 > about the change according to the notification settings → WW-NOTIFY-003
 >
 > **Branch D.2.a — E-mail address present:** A new confirmation e-mail with a summary and the edit link is sent →
@@ -131,7 +131,7 @@ Illustrates how an event is notified, from its occurrence to a delivered or fail
 >
 > **Branch C — Retries left:** C.1. Sending is retried after the configured interval → WW-NOTIFY-006
 >
-> **Branch D — No retries left:** D.1. The notification is listed as failed in the administration area, where it
+> **Branch D — No retries left:** D.1. The notification is listed as failed in the host area, where it
 > can be sent again or acknowledged → WW-NOTIFY-006
 
 ---
@@ -160,4 +160,4 @@ Ideas that may be specified and implemented later. They are not part of the curr
 
 | Idea | Description |
 |------|-------------|
-| Regular expressions for text questions | The administrator defines a regular expression and an error message that the answer to a text question has to match (WW-RSVP-003). |
+| Regular expressions for text questions | The host defines a regular expression and an error message that the answer to a text question has to match (WW-RSVP-003). |
