@@ -144,6 +144,16 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
+| Host area (WW-HOST): login, general settings (e.g. wedding date, time zone), structure of the host area, generation and deactivation of share links with QR codes | To be defined |
+| Media (WW-MEDIA): upload link and QR code, resumable upload, file type check, malware scan and quarantine, gallery link and release, hiding files, ZIP download, media management in the host area | To be defined |
+| Landing page (WW-LAND): content blocks such as welcome text, key facts, schedule, images and countdown | To be defined |
+| Wish list (WW-WISH): gift ideas for inspiration without reservations | To be defined |
+| FAQ (WW-FAQ): questions and answers maintained by the hosts | To be defined |
+| Contact (WW-CONTACT): contact and help page for problems with the website, `security.txt` | To be defined |
+| Privacy policy: page describing the processing of personal data of users and guests | To be defined |
+| Legal notice: whether a legal notice (Impressum) is required and how it is provided | To be defined |
+| Navigation and page structure: header with menu and language switcher, footer with links (e.g. contact, privacy policy) | To be defined |
+| Consent and information on upload: informing users that uploaded media are shown to all guests in the gallery, and whether a consent is required | To be defined |
 | Shared UI texts that appear in several places (e.g. error messages) | To be defined |
 
 ### External To Dos
