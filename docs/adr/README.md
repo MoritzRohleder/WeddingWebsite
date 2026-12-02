@@ -16,4 +16,15 @@ consequences. The format and the rules are defined in [ADR-0001](0001-record-arc
 | Number | Title | Status | Date |
 |--------|-------|--------|------|
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions in MADR format | Accepted | 2026-12-01 |
+| [0002](0002-deliver-spring-boot-and-angular-as-single-image.md) | Deliver Spring Boot and Angular as a single container image | Accepted | 2026-12-02 |
+| [0003](0003-use-postgresql-as-database.md) | Use PostgreSQL as database | Accepted | 2026-12-02 |
+| [0004](0004-use-flyway-for-database-migrations.md) | Use Flyway for database migrations | Accepted | 2026-12-02 |
 | [0005](0005-use-garage-as-object-storage.md) | Use Garage as S3-compatible object storage | Accepted | 2026-12-01 |
+| [0006](0006-upload-guest-media-via-tus-through-backend.md) | Upload guest media via tus through the backend | Accepted | 2026-12-02 |
+| [0007](0007-open-website-without-guest-accounts.md) | Open website without guest accounts | Accepted | 2026-12-02 |
+| [0008](0008-store-responses-and-notify-via-mail-and-webhook.md) | Store responses and notify via e-mail and Discord webhook | Accepted | 2026-12-02 |
+| [0009](0009-wish-list-without-reservations.md) | Wish list without reservations | Accepted | 2026-12-02 |
+| [0010](0010-generate-api-client-from-openapi.md) | Generate the API client from the OpenAPI specification | Accepted | 2026-12-02 |
+| [0011](0011-use-transloco-for-internationalization.md) | Use Transloco for internationalization | Accepted | 2026-12-02 |
+| [0012](0012-use-git-flow-branching-model.md) | Use the Git Flow branching model | Accepted | 2026-12-02 |
+| [0013](0013-enforce-formatting-with-tools.md) | Enforce formatting with tools, a pre-commit hook and CI checks | Accepted | 2026-12-02 |
