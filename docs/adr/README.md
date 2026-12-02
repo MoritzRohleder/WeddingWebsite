@@ -7,11 +7,15 @@ consequences. The format and the rules are defined in [ADR-0001](0001-record-arc
 ## Creating a New Record
 
 1. Copy the [template](0000-adr-template.md) to `NNNN-title-in-kebab-case.md`, using the next free number.
-2. Fill in all sections and remove the hints of the template.
+2. Fill in the sections while researching the options and remove the hints of the template. The record keeps the
+   status `draft` and can already be merged.
 3. Add the record to the overview below.
-4. Open a pull request. A record can already be merged with the status `draft`, e.g. while the options are still
-   researched.
-5. Once the decision is made, set the status to `accepted` (or `rejected`) in a pull request.
+4. Once the record is complete, set the status to `proposed` in a pull request and request a review from the code
+   owners of the affected areas. The record is not changed anymore from then on.
+5. The code owners set the status to `accepted` or `rejected`. After a rejection, the status can be set back to
+   `draft` to revise the record.
+
+The complete workflow is described in [ADR-0001](0001-record-architecture-decisions.md).
 
 ## Overview
 
@@ -30,3 +34,4 @@ consequences. The format and the rules are defined in [ADR-0001](0001-record-arc
 | [0011](0011-use-transloco-for-internationalization.md) | Use Transloco for internationalization | Accepted | 2026-12-02 |
 | [0012](0012-use-git-flow-branching-model.md) | Use the Git Flow branching model | Accepted | 2026-12-02 |
 | [0013](0013-enforce-formatting-with-tools.md) | Enforce formatting with tools, a pre-commit hook and CI checks | Accepted | 2026-12-02 |
+| [0014](0014-scan-uploaded-media-for-malware.md) | Scan uploaded media for malware | Draft | 2026-12-02 |
