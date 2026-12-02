@@ -38,7 +38,10 @@ the Spring Boot application.
 
 - Good, because a release consists of exactly one image, so frontend and backend versions always match.
 - Good, because frontend and API share the same origin, so no CORS configuration is needed.
-- Good, because the API does not need to be versioned, as there are no clients of older versions.
+- Good, because the API does not need to be versioned, as frontend and backend are always released together.
+- Bad, because a frontend that is already loaded in a browser keeps running after a deployment. The frontend has to
+  detect a new version and ask the user to reload the page, so that incompatible API changes do not break e.g. a
+  partially filled form.
 - Bad, because the backend has to forward all routes of the Angular application to its `index.html`.
 - Bad, because every change of the frontend requires building the complete image.
 - Neutral, because frontend and backend cannot be scaled independently, which is not needed for this project.
