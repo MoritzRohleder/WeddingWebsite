@@ -117,8 +117,8 @@ Illustrates how an event is notified, from its occurrence to a delivered or fail
 >
 > 1. An event occurs and is stored, e.g. a new response or a malware finding → WW-NOTIFY-006
 >
-> **Branch A — Malware finding:** A.1. A notification is sent immediately to all recipients of the malware
-> channel → WW-NOTIFY-005
+> **Branch A — Alert (e.g. malware finding):** A.1. A notification is sent immediately to all recipients of the
+> alert channel → WW-NOTIFY-005
 >
 > **Branch B — Other event:** B.1. For each channel, the frequency configured for the event is evaluated →
 > WW-NOTIFY-003
