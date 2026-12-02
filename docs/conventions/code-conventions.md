@@ -490,6 +490,9 @@ are excluded from the coverage.
   rendered.
 - Uploaded files are checked by their content, not only by their file extension or the provided MIME type. They are
   stored under random names, file names of guests are never used as paths. Size limits apply.
+- Uploaded files are scanned for malware. They are only processed (e.g. to generate thumbnails), shown in the gallery
+  and downloaded by guests after the scan marked them as clean (see
+  [ADR-0014](../adr/0014-scan-uploaded-media-for-malware.md)).
 - Tokens for share links are generated with `SecureRandom` and have at least 128 bits.
 - Passwords are only stored as hashes (BCrypt or Argon2). Session cookies are `HttpOnly`, `Secure` and `SameSite`.
   CSRF protection is enabled and the login is rate limited.
