@@ -34,4 +34,4 @@ The complete workflow is described in [ADR-0001](0001-record-architecture-decisi
 | [0011](0011-use-transloco-for-internationalization.md) | Use Transloco for internationalization | Accepted | 2026-12-02 |
 | [0012](0012-use-git-flow-branching-model.md) | Use the Git Flow branching model | Accepted | 2026-12-02 |
 | [0013](0013-enforce-formatting-with-tools.md) | Enforce formatting with tools, a pre-commit hook and CI checks | Accepted | 2026-12-02 |
-| [0014](0014-scan-uploaded-media-for-malware.md) | Scan uploaded media for malware | Draft | 2026-12-02 |
+| [0014](0014-scan-uploaded-media-for-malware.md) | Scan uploaded media for malware | Proposed | 2026-12-02 |
