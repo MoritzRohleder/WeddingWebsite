@@ -45,7 +45,8 @@ The following rules apply:
 
   | Status | Meaning |
   |--------|---------|
-  | `proposed` | The decision is suggested, but not yet accepted |
+  | `draft` | The decision is being worked out, e.g. while the options are researched. The record can be changed freely |
+  | `proposed` | The decision is complete and waits for acceptance |
   | `accepted` | The decision is valid |
   | `rejected` | The decision was suggested, but not accepted |
   | `superseded by ADR-NNNN` | The decision was replaced by the decision of the referenced record |
@@ -53,6 +54,7 @@ The following rules apply:
 - A decision is never dropped without a new record. If a decision is no longer valid, e.g. because the affected
   feature is removed, a new record documents this and supersedes the old one.
 - The decision makers are listed with their GitHub usernames, so it is clear who made a decision.
+- Records with the status `draft` or `proposed` can be changed freely, also after they have been merged.
 - An accepted record is not changed anymore, except for its status and for corrections that do not change its
   meaning (e.g. typos or broken links). If a decision changes, a new record is created that supersedes the old one.
 - A record is written for decisions that shape the architecture or the way of working, are hard to reverse or were

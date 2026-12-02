@@ -73,4 +73,8 @@ image per build.
 
 ## More Information
 
+- As frontend and backend are separated in the code, they can be split into separate containers later with
+  moderate effort: the frontend is served by its own web server, and the reverse proxy routes `/api` to the backend
+  and all other requests to the frontend, which keeps a single origin. This would require a new record that
+  supersedes this one.
 - The structure of frontend and backend is defined in the [code conventions](../conventions/code-conventions.md).

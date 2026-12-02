@@ -10,7 +10,7 @@ decision-makers: MoritzRohleder
 
 The website is only required in German. Nevertheless, the maintainer wants to learn how to internationalize an
 Angular application, so the user interface is additionally provided in English. Content maintained in the
-administration area (e.g. FAQ entries) stays in German only.
+administration area (e.g. FAQ entries) is not translated and is shown in the language it was written in.
 
 How are the texts of the user interface translated?
 

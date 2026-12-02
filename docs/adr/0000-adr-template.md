@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: draft
 date: YYYY-MM-DD
 decision-makers: {GitHub usernames of the decision makers, separated by commas}
 ---

@@ -295,7 +295,7 @@ Texts of the user interface are translated with [Transloco](https://jsverse.gith
   not used, so that a later switch to Angular i18n remains possible.
 - Texts are not concatenated. Variable parts are passed as parameters, e.g. `"greeting": "Hallo {{name}}"`.
 - Content maintained in the administration area (e.g. FAQ entries, texts of the landing page, RSVP questions) is
-  only maintained in German.
+  not translated and is shown in the language it was written in.
 
 ---
 
@@ -331,6 +331,7 @@ Migrations are managed with [Flyway](https://documentation.red-gate.com/flyway).
 
 ### Content
 
+- PostgreSQL specific features (e.g. `jsonb`) are only used where they are needed and kept to a minimum.
 - The database ensures data integrity itself with `NOT NULL`, foreign keys, `UNIQUE` and `CHECK` constraints.
 - `jsonb` is only used for data whose structure varies between entries (e.g. RSVP answers, content blocks).
   All other data is stored in regular columns and tables.

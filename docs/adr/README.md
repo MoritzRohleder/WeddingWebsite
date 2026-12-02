@@ -9,7 +9,9 @@ consequences. The format and the rules are defined in [ADR-0001](0001-record-arc
 1. Copy the [template](0000-adr-template.md) to `NNNN-title-in-kebab-case.md`, using the next free number.
 2. Fill in all sections and remove the hints of the template.
 3. Add the record to the overview below.
-4. Open a pull request. The record is accepted when the pull request is merged.
+4. Open a pull request. A record can already be merged with the status `draft`, e.g. while the options are still
+   researched.
+5. Once the decision is made, set the status to `accepted` (or `rejected`) in a pull request.
 
 ## Overview
 
