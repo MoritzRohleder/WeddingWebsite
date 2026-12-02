@@ -48,9 +48,10 @@ The following rules apply:
   | `proposed` | The decision is suggested, but not yet accepted |
   | `accepted` | The decision is valid |
   | `rejected` | The decision was suggested, but not accepted |
-  | `deprecated` | The decision is no longer valid and has not been replaced by another decision, e.g. because the affected feature was removed |
   | `superseded by ADR-NNNN` | The decision was replaced by the decision of the referenced record |
 
+- A decision is never dropped without a new record. If a decision is no longer valid, e.g. because the affected
+  feature is removed, a new record documents this and supersedes the old one.
 - The decision makers are listed with their GitHub usernames, so it is clear who made a decision.
 - An accepted record is not changed anymore, except for its status and for corrections that do not change its
   meaning (e.g. typos or broken links). If a decision changes, a new record is created that supersedes the old one.
