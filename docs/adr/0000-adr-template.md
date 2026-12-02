@@ -1,7 +1,7 @@
 ---
 status: proposed
 date: YYYY-MM-DD
-decision-makers: MoritzRohleder
+decision-makers: {GitHub usernames of the decision makers, separated by commas}
 ---
 
 <!--

@@ -41,8 +41,17 @@ The following rules apply:
 - Each record documents exactly one decision and is stored as `docs/adr/NNNN-title-in-kebab-case.md` with a
   consecutive four-digit number, starting at `0001`. New records are created from the
   [template](0000-adr-template.md).
-- A record has one of the statuses `proposed`, `accepted`, `rejected`, `deprecated` or
-  `superseded by ADR-NNNN`.
+- A record has one of the following statuses:
+
+  | Status | Meaning |
+  |--------|---------|
+  | `proposed` | The decision is suggested, but not yet accepted |
+  | `accepted` | The decision is valid |
+  | `rejected` | The decision was suggested, but not accepted |
+  | `deprecated` | The decision is no longer valid and has not been replaced by another decision, e.g. because the affected feature was removed |
+  | `superseded by ADR-NNNN` | The decision was replaced by the decision of the referenced record |
+
+- The decision makers are listed with their GitHub usernames, so it is clear who made a decision.
 - An accepted record is not changed anymore, except for its status and for corrections that do not change its
   meaning (e.g. typos or broken links). If a decision changes, a new record is created that supersedes the old one.
 - A record is written for decisions that shape the architecture or the way of working, are hard to reverse or were
