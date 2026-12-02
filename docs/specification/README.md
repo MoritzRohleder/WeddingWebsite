@@ -26,13 +26,17 @@ architecture looks the way it does is documented in the [architecture decision r
 
 ## Changing the Specification
 
-- The specification is changed via pull requests, usually together with the implementation of a feature, e.g. if a
-  feature has to be implemented differently than specified.
-- Changes of the specification do not require a changelog entry.
+- The specification is changed via pull requests and can be changed at any time, also in advance for planned
+  changes. Changes of the specification do not require a changelog entry.
+- A requirement that is added or changed in advance and not implemented yet is marked with a status line
+  `Status: Planned (#<issue>)`, referencing the issue that implements it. The issue references the requirement. The
+  status line is removed by the pull request that implements the requirement.
+- The specification is released in its current state, so a release may contain requirements marked as planned.
 - As long as a requirement is not referenced (e.g. by an issue), it can be changed, deleted or renumbered freely.
-- Once a requirement is referenced, it can be changed as long as its topic stays the same. A requirement that is no
-  longer valid is not deleted, but marked as removed with the reason, and its ID is not reused. If the topic of a
-  requirement changes, it is marked as removed and a new requirement with a new ID is created.
+- Once a requirement is referenced, it is not deleted when it is no longer valid, but marked as removed with the
+  reason, and its ID is not reused. If the topic of a referenced requirement changes fundamentally, it should be
+  marked as removed and a new requirement with a new ID should be created, so that existing references keep their
+  meaning.
 - Open points have to be resolved before the affected requirements are implemented. Extension potential lists ideas
   that may be specified later.
 - Acceptance criteria are not part of the specification. They are defined in the issues that implement the
