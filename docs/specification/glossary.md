@@ -17,3 +17,7 @@
 | Answer | The value a response contains for a question, either for the whole response or for one guest. |
 | Response Deadline | The date until which responses can be submitted and edited. |
 | Active Question | A question that is shown in the RSVP form. Questions that are not active are kept with their answers, but no longer shown in the form. |
+| Notification Channel | A way to notify the couple, either e-mail or Discord, with a list of recipients. |
+| Summary | A notification that combines all events of a period (day, week or month). |
+| Malware Channel | The recipients that are always notified immediately about malware findings, independent of other settings. |
+| Failed Notification | A notification that could not be sent after the last retry and is listed in the administration area. |

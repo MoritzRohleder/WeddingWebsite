@@ -40,6 +40,8 @@ the page before any input is lost.
 - An inactive question is never shown as an editable question in the RSVP form.
 - A question with answers is never deleted.
 - A question never depends on itself, directly or via other questions.
+- Notifications never contain personal data of users or guests.
+- An upload link can only be active if the malware channel has at least one recipient.
 
 **Scope:** This specification describes the intended target state of the WeddingWebsite. Hosting, operation and
 backups of the server are outside the scope of the application.
@@ -50,7 +52,7 @@ backups of the server are outside the scope of the application.
 
 ### RSVP Submission Flow
 
-Illustrates the submission of a response, from opening the RSVP form to the notification of the couple.
+Illustrates the submission of a response, from opening the RSVP form to the notification of the administrator.
 
 > **Reference Flow: RSVP Submission Flow**
 >
@@ -70,7 +72,8 @@ Illustrates the submission of a response, from opening the RSVP form to the noti
 > **Branch D — Validation fails:** D.1. Invalid fields are marked and the user can correct them → WW-RSVP-005
 >
 > **Branch E — Validation succeeds:** E.1. The response is stored and assigned an edit link → WW-RSVP-005
-> E.2. The user sees a confirmation → WW-RSVP-005 E.3. The couple is notified → WW-NOTIFY
+> E.2. The user sees a confirmation → WW-RSVP-005 E.3. The administrator is notified according to the
+> notification settings → WW-NOTIFY-003
 >
 > **Branch E.3.a — E-mail address provided:** A confirmation e-mail with a summary and the edit link is sent →
 > WW-RSVP-005
@@ -97,11 +100,39 @@ Illustrates the editing of a response via its edit link.
 >
 > **Branch C — Validation fails:** C.1. Invalid fields are marked and the user can correct them → WW-RSVP-005
 >
-> **Branch D — Validation succeeds:** D.1. The changes are stored → WW-RSVP-006 D.2. The couple is notified about
-> the change → WW-NOTIFY
+> **Branch D — Validation succeeds:** D.1. The changes are stored → WW-RSVP-006 D.2. The administrator is notified
+> about the change according to the notification settings → WW-NOTIFY-003
 >
 > **Branch D.2.a — E-mail address present:** A new confirmation e-mail with a summary and the edit link is sent →
 > WW-RSVP-006
+
+### Notification Flow
+
+Illustrates how an event is notified, from its occurrence to a delivered or failed notification.
+
+> **Reference Flow: Notification Flow**
+>
+> 1. An event occurs and is stored, e.g. a new response or a malware finding → WW-NOTIFY-006
+>
+> **Branch A — Malware finding:** A.1. A notification is sent immediately to all recipients of the malware
+> channel → WW-NOTIFY-005
+>
+> **Branch B — Other event:** B.1. For each channel, the frequency configured for the event is evaluated →
+> WW-NOTIFY-003
+>
+> **Branch B.1.a — Off:** No notification is sent via this channel.
+>
+> **Branch B.1.b — Immediately:** A notification is sent via this channel → WW-NOTIFY-002
+>
+> **Branch B.1.c — Daily, weekly or monthly:** The event is included in the next summary of this channel →
+> WW-NOTIFY-004
+>
+> 2. Sending a notification fails.
+>
+> **Branch C — Retries left:** C.1. Sending is retried after the configured interval → WW-NOTIFY-006
+>
+> **Branch D — No retries left:** D.1. The notification is listed as failed in the administration area, where it
+> can be sent again or acknowledged → WW-NOTIFY-006
 
 ---
 

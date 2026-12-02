@@ -131,7 +131,8 @@ notification fails.
 If an e-mail address was provided, a confirmation e-mail containing a summary of the response and the edit link is
 sent to it. The e-mail is written in the language the user used when submitting the response.
 
-**Notification:** The couple is notified about every new response → WW-NOTIFY.
+**Notification:** The administrator is notified about every new response according to the notification settings →
+[WW-NOTIFY-003](notifications.md#ww-notify-003-events-and-frequency).
 
 **Question Texts:** A response keeps the text of each question as it was shown when the question was answered, so
 that later changes of a question do not change the meaning of existing answers.
@@ -155,7 +156,8 @@ that have been deactivated since are shown read-only and remain unchanged.
 **Validation:** The same validation as for submitting a response applies →
 [WW-RSVP-005](#ww-rsvp-005-submitting-a-response).
 
-**After a Change:** The couple is notified about every change of a response → WW-NOTIFY. If the response has an
+**After a Change:** The administrator is notified about every change of a response according to the notification
+settings → [WW-NOTIFY-003](notifications.md#ww-notify-003-events-and-frequency). If the response has an
 e-mail address, a new confirmation e-mail with the same content as the first confirmation (summary of the response
 and edit link) is sent to it → [WW-RSVP-005](#ww-rsvp-005-submitting-a-response).
 
