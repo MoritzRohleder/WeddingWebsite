@@ -4,7 +4,8 @@ This specification defines **what** the WeddingWebsite does and **how it behaves
 It describes the intended target state of the application, not a current implementation.
 
 > [!NOTE]
-> No requirement is implemented yet. The whole specification currently has the status planned.
+> No issues have been created for the requirements yet, so the whole specification currently has the status
+> planned. This note is removed when the issues are created.
 
 How code is written in this project is defined in the [code conventions](../conventions/code-conventions.md). Why the
 architecture looks the way it does is documented in the [architecture decision records](../adr/README.md).
@@ -31,11 +32,9 @@ architecture looks the way it does is documented in the [architecture decision r
 
 - The specification is changed via pull requests and can be changed at any time, also in advance for planned
   changes. Changes of the specification do not require a changelog entry.
-- A requirement that is added or changed in advance and not implemented yet is marked with a status line
-  `Status: Planned (#<issue>)`, referencing the issue that implements it. The issue references the requirement. The
-  status line is removed by the pull request that implements the requirement.
-- Until the issues for the requirements are created, the whole specification has the status planned. When an issue
-  is created, the requirements it implements are marked with `Status: Planned (#<issue>)`.
+- When a requirement is added or changed, it is marked with the status line `Status: Planned (#<issue>)`, linking
+  the issue that implements it. The issue references the requirement. The status line is removed by the pull request
+  that implements the requirement.
 - The specification is released in its current state, so a release may contain requirements marked as planned.
 - As long as a requirement is not referenced (e.g. by an issue), it can be changed, deleted or renumbered freely.
 - Once a requirement is referenced, it is not deleted when it is no longer valid, but marked as removed with the
