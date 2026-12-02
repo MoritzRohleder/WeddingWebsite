@@ -59,7 +59,7 @@ For each channel, the host defines how often the following events are notified:
 | Event | Available frequencies |
 |-------|-----------------------|
 | New and changed responses → [WW-RSVP-005](rsvp.md#ww-rsvp-005-submitting-a-response), [WW-RSVP-006](rsvp.md#ww-rsvp-006-editing-a-response) | Off, immediately, daily, weekly, monthly |
-| Uploaded media → WW-MEDIA | Off, daily, weekly, monthly |
+| Uploaded media → [WW-MEDIA-002](media.md#ww-media-002-upload-page) | Off, daily, weekly, monthly |
 
 - **Immediately:** A notification is sent for every single event.
 - **Daily, weekly, monthly:** A summary of all events of the period is sent →
@@ -97,20 +97,22 @@ happened, so that it is clear that the notifications are working.
 
 ### WW-NOTIFY-005: Malware Channel
 
-*Dependencies: [WW-NOTIFY-001](#ww-notify-001-notification-channels), WW-MEDIA*
+*Dependencies: [WW-NOTIFY-001](#ww-notify-001-notification-channels),
+[WW-MEDIA-001](media.md#ww-media-001-upload-links)*
 
-Malware findings are notified via a separate malware channel, independent of the other recipients and settings.
+Malware findings are notified via a separate malware channel, independent of the other recipients and settings. The
+malware channel is also used for storage warnings → [WW-MEDIA-011](media.md#ww-media-011-storage).
 
 **Recipients:** The malware channel consists of a list of e-mail addresses and a list of Discord webhooks. Together,
-the lists must contain at least one entry, before the upload link for guests can be generated or activated →
-WW-MEDIA.
+the lists must contain at least one entry, before an upload link can be created or activated →
+[WW-MEDIA-001](media.md#ww-media-001-upload-links).
 
 **Notification:** A malware finding is always notified immediately to all recipients of the malware channel. It
 cannot be turned off. The notification contains a link to the quarantine in the host area and no personal
 data → [WW-NOTIFY-002](#ww-notify-002-notification-content).
 
 **Removing Recipients:** The last recipient of the malware channel cannot be removed while an upload link is active.
-The attempt fails with an error message, which offers to deactivate the upload link directly.
+The attempt fails with an error message, which offers to deactivate the active upload links directly.
 
 ---
 

@@ -42,6 +42,9 @@ the page before any input is lost.
 - A question never depends on itself, directly or via other questions.
 - Notifications never contain personal data of users or guests.
 - An upload link can only be active if the malware channel has at least one recipient.
+- Only files with the scan status clean are processed, shown in galleries or included in downloads for users.
+- Hidden files are never shown in galleries or included in downloads for users.
+- Location data of uploaded files is never stored or delivered.
 
 **Scope:** This specification describes the intended target state of the WeddingWebsite. Hosting, operation and
 backups of the server are outside the scope of the application.
@@ -134,6 +137,37 @@ Illustrates how an event is notified, from its occurrence to a delivered or fail
 > **Branch D — No retries left:** D.1. The notification is listed as failed in the host area, where it
 > can be sent again or acknowledged → WW-NOTIFY-006
 
+### Media Upload Flow
+
+Illustrates the upload of a file, from opening an upload link to the file being shown in a gallery.
+
+> **Reference Flow: Media Upload Flow**
+>
+> 1. A user opens an upload link → WW-MEDIA-001
+>
+> **Branch A — Upload link inactive or invalid:** A.1. A notice is shown that uploads are not possible →
+> WW-MEDIA-001
+>
+> **Branch B — Upload link active:** B.1. The information text and the consent checkbox are shown → WW-MEDIA-002
+>
+> 2. The user confirms the consent, optionally enters a name and selects files → WW-MEDIA-002
+> 3. Each file is checked for its format and size → WW-MEDIA-003
+>
+> **Branch C — Format or size not allowed:** C.1. The file is rejected with a message → WW-MEDIA-003
+>
+> **Branch D — File already exists:** D.1. The user decides to skip the file or to upload it anyway → WW-MEDIA-005
+>
+> 4. The file is uploaded. An interrupted upload is resumed → WW-MEDIA-004
+> 5. The file is scanned for malware in the background → WW-MEDIA-006
+>
+> **Branch E — Malware found:** E.1. The file is quarantined and the hosts are notified → WW-MEDIA-006,
+> WW-NOTIFY-005
+>
+> **Branch F — File is clean:** F.1. Location data is removed and previews are generated → WW-MEDIA-006,
+> WW-MEDIA-007
+> F.2. The file is shown in every active gallery link that contains its upload link and in which it is not
+> hidden → WW-MEDIA-009, WW-MEDIA-010
+
 ---
 
 ## Open Points
@@ -144,8 +178,7 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Host area (WW-HOST): login, general settings (e.g. wedding date, time zone), structure of the host area, generation and deactivation of share links with QR codes | To be defined |
-| Media (WW-MEDIA): upload link and QR code, resumable upload, file type check, malware scan and quarantine, gallery link and release, hiding files, ZIP download, media management in the host area | To be defined |
+| Host area (WW-HOST): login, general settings (e.g. wedding date, time zone), structure of the host area | To be defined |
 | Landing page (WW-LAND): content blocks such as welcome text, key facts, schedule, images and countdown | To be defined |
 | Wish list (WW-WISH): gift ideas for inspiration without reservations | To be defined |
 | FAQ (WW-FAQ): questions and answers maintained by the hosts | To be defined |
@@ -153,7 +186,6 @@ Open points have to be resolved before the affected requirements are implemented
 | Privacy policy: page describing the processing of personal data of users and guests | To be defined |
 | Legal notice: whether a legal notice (Impressum) is required and how it is provided | To be defined |
 | Navigation and page structure: header with menu and language switcher, footer with links (e.g. contact, privacy policy) | To be defined |
-| Consent and information on upload: informing users that uploaded media are shown to all guests in the gallery, and whether a consent is required | To be defined |
 | Shared UI texts that appear in several places (e.g. error messages) | To be defined |
 
 ### External To Dos

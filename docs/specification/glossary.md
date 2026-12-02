@@ -17,6 +17,14 @@
 | Answer | The value a response contains for a question, either for the whole response or for one guest. |
 | Response Deadline | The date until which responses can be submitted and edited. |
 | Active Question | A question that is shown in the RSVP form. Questions that are not active are kept with their answers, but no longer shown in the form. |
+| Media | Photos and videos uploaded by users via upload links. |
+| Asset | An image the hosts upload for a function, e.g. for the landing page or the wish list. Assets are not media. |
+| Upload Link | A named link via which users upload media. Every uploaded file is assigned to its upload link. |
+| Gallery Link | A named link via which users view the released media of selected upload links. |
+| Uploader Name | An optional name a user enters when uploading media. |
+| Scan Status | The result of the malware scan of a file: pending, clean or quarantined. |
+| Quarantine | The area in which files with malware findings are kept until the hosts delete or release them. |
+| Hidden File | A file the hosts excluded from all galleries and downloads for users. |
 | Notification Channel | A way to notify the hosts, either e-mail or Discord, with a list of recipients. |
 | Summary | A notification that combines all events of a period (day, week or month). |
 | Malware Channel | The recipients that are always notified immediately about malware findings, independent of other settings. |
