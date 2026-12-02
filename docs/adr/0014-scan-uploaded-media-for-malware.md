@@ -1,5 +1,5 @@
 ---
-status: draft
+status: proposed
 date: 2026-12-02
 decision-makers: MoritzRohleder
 ---
