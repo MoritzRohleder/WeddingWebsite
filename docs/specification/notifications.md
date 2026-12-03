@@ -82,7 +82,7 @@ does not exist in a month, the summary is sent on the last day of that month.
 **Content of a Response Summary:**
 
 - the number of new and of changed responses within the period,
-- the current number of attending guests and of guests not attending,
+- the current number of attending guests and of guests not attending of the current event,
 - a link to the responses in the host area.
 
 **Content of an Upload Summary:**

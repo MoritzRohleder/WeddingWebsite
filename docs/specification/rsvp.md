@@ -1,9 +1,11 @@
 # RSVP
 
-Users respond to the invitation with the RSVP form. A response names all guests it covers and states for each guest
-whether they attend. Users who provide an e-mail address receive an edit link and can edit their response until the
-response deadline. The host defines additional questions and reviews the responses in the host
-area.
+Users respond to the invitation of the current event with the RSVP form. A response names all guests it covers and
+states for each guest whether they attend. Users who provide an e-mail address receive an edit link and can edit
+their response until the response deadline. The hosts define additional questions per event and review the
+responses in the host area.
+
+Questions and responses always belong to exactly one event → [WW-HOST-004](host-area.md#ww-host-004-events).
 
 ---
 
@@ -11,7 +13,8 @@ area.
 
 *Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions), [WW-RSVP-007](#ww-rsvp-007-response-deadline)*
 
-The RSVP form is part of the public website and can be used by every user without login.
+The RSVP form is part of the public website and can be used by every user without login. It always refers to the
+current event → [WW-HOST-004](host-area.md#ww-host-004-events).
 
 **Fields:**
 
@@ -40,7 +43,10 @@ changes.
 
 *Dependencies: [WW-RSVP-003](#ww-rsvp-003-question-types), [WW-RSVP-004](#ww-rsvp-004-dependent-questions)*
 
-The host defines additional questions for the RSVP form. A question has the following properties:
+The hosts define additional questions for the RSVP form. Questions belong to the event they were created for. A new
+event starts without questions → [WW-HOST-004](host-area.md#ww-host-004-events).
+
+A question has the following properties:
 
 | Property | Description |
 |----------|-------------|
@@ -122,6 +128,9 @@ discarded when the response is submitted.
 attendance, all shown required questions are answered and all answers match their question type and limits. Invalid
 fields are marked in the form with a message describing the problem.
 
+**Event:** Every response belongs to the event that was current when it was submitted, and keeps the name of this
+event.
+
 **Storage:** Every submitted response is stored before anyone is notified. A response is never lost because a
 notification fails.
 
@@ -144,7 +153,8 @@ that later changes of a question do not change the meaning of existing answers.
 *Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions),
 [WW-RSVP-005](#ww-rsvp-005-submitting-a-response), [WW-RSVP-007](#ww-rsvp-007-response-deadline)*
 
-A user who knows the edit link of a response can edit it until the response deadline has passed.
+A user who knows the edit link of a response can edit it as long as the event of the response is the current event
+and its response deadline has not passed.
 
 **Editable:** All fields of the response can be changed: guests can be added and removed, the attendance of each
 guest can be changed and the answers and the e-mail address can be changed. A response cannot be deleted via the
@@ -161,20 +171,21 @@ settings → [WW-NOTIFY-003](notifications.md#ww-notify-003-events-and-frequency
 e-mail address, a new confirmation e-mail with the same content as the first confirmation (summary of the response
 and edit link) is sent to it → [WW-RSVP-005](#ww-rsvp-005-submitting-a-response).
 
-**After the Deadline:** When the response deadline has passed, the edit link shows the response read-only, together
-with a notice that changes can only be made by contacting the hosts.
+**After the Deadline:** When the response deadline has passed or the event of the response is no longer the current
+event, the edit link shows the response read-only, together with a notice that changes can only be made by
+contacting the hosts.
 
 ---
 
 ### WW-RSVP-007: Response Deadline
 
-*Dependencies: WW-HOST*
+*Dependencies: [WW-HOST-004](host-area.md#ww-host-004-events)*
 
-**Deadline:** The host can define a response deadline as a date. If no response deadline is defined, the
-wedding date is the response deadline. The wedding date is maintained by the host → WW-HOST.
+**Deadline:** Every event has its own response deadline. The hosts can define it as a date. If no response deadline
+is defined, the date of the event is the response deadline → [WW-HOST-004](host-area.md#ww-host-004-events).
 
-**Validity:** The response deadline must not be after the wedding date. Responses can be submitted and edited until
-the end of the deadline day in the time zone of the wedding → WW-HOST.
+**Validity:** The response deadline must not be after the date of the event. Responses can be submitted and edited
+until the end of the deadline day in the time zone of the event.
 
 **After the Deadline:** The RSVP form is no longer shown. Instead, users see a notice that the deadline has passed
 and that changes can only be made by contacting the hosts.
@@ -196,7 +207,8 @@ As the RSVP form is public, it is protected against automated submissions:
 
 *Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions), [WW-RSVP-004](#ww-rsvp-004-dependent-questions)*
 
-The host can create, change, reorder, activate and deactivate questions in the host area.
+The hosts can create, change, reorder, activate and deactivate the questions of the current event in the host area.
+Questions of past events cannot be changed.
 
 **Deletion:** A question without answers can be deleted. A question with answers cannot be deleted, it can only be
 deactivated, so that existing answers remain readable. A question that is the condition of another question can
@@ -211,7 +223,10 @@ only be deleted or deactivated after the condition has been removed from the dep
 
 *Dependencies: [WW-RSVP-005](#ww-rsvp-005-submitting-a-response)*
 
-The host can review all responses in the host area.
+The hosts can review all responses in the host area.
+
+**Events:** Responses are shown per event. The overview, the statistics and the export can be filtered by event,
+with the current event selected by default. Responses of past events can only be viewed, not changed or deleted.
 
 **Overview:** All responses are listed with the date of submission, the date of the last change, the name of the
 first guest and the attendance of all guests as symbols. Each response can be opened to see all guests and answers.
@@ -224,7 +239,7 @@ lost it or did not provide an e-mail address.
 
 **Deletion:** The host can delete a response, e.g. if a response was submitted twice.
 
-**Export:** All responses with all guests and answers can be exported as a CSV file.
+**Export:** All responses of an event with all guests and answers can be exported as a CSV file.
 
 ---
 
@@ -233,7 +248,7 @@ lost it or did not provide an e-mail address.
 *Dependencies: [WW-RSVP-002](#ww-rsvp-002-configurable-questions),
 [WW-RSVP-010](#ww-rsvp-010-reviewing-responses)*
 
-The host area shows statistics of all responses, separated into attending guests and guests not
+The host area shows statistics of the responses of one event, separated into attending guests and guests not
 attending:
 
 - the number of responses,

@@ -6,6 +6,9 @@
 | Host | A person who organizes the event, e.g. the couple, logs in to the host area and maintains the content and settings of the website. |
 | Host Area | The protected part of the website, in which the hosts maintain content and settings. It is not linked on the public website. |
 | Operator | The person who runs the website on a server and configures it outside of the host area. |
+| Event | An occasion the website is used for, e.g. a civil wedding, with its own data, questions and responses. |
+| Current Event | The event the public website currently relates to. There is always exactly one current event. |
+| Past Event | An event that was replaced by a new event. Its data is kept, but cannot be changed. |
 | Response | The answer to the invitation for one or more guests, submitted via the RSVP form. |
 | Guest | A person named in a response. For each guest, the response states whether the guest attends. |
 | Edit Link | A link that refers uniquely to one response and allows editing it until the response deadline. |
@@ -15,7 +18,7 @@
 | Condition | The answer of another question a dependent question requires to be shown. |
 | Option | A predefined answer of a question of the type single choice or multiple choice. |
 | Answer | The value a response contains for a question, either for the whole response or for one guest. |
-| Response Deadline | The date until which responses can be submitted and edited. |
+| Response Deadline | The date until which responses to an event can be submitted and edited. |
 | Active Question | A question that is shown in the RSVP form. Questions that are not active are kept with their answers, but no longer shown in the form. |
 | Media | Photos and videos uploaded by users via upload links. |
 | Asset | An image the hosts upload for a function, e.g. for the landing page or the wish list. Assets are not media. |

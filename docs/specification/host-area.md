@@ -1,0 +1,99 @@
+# Host Area
+
+The host area is the protected part of the website, in which the hosts maintain the events, the content and the
+settings of the website. The functions of the individual areas (e.g. managing questions or media) are specified in
+the respective files.
+
+---
+
+### WW-HOST-001: Access
+
+The host area is not linked on the public website and can only be used after login. Its address is not considered a
+security measure.
+
+**Host Accounts:** The host accounts are created and removed by the operator. There is no user management in the
+host area.
+
+**Own Password:** Every host can change their own password in the host area.
+
+**Forgotten Password:** A host who forgot their password contacts the operator, who sets a new password.
+
+---
+
+### WW-HOST-002: Login Protection
+
+After a number of failed login attempts, the affected account is locked for a period of time. The number of attempts
+and the period of time are configured by the operator. During the lock, the login shows a message that the account is
+temporarily locked.
+
+---
+
+### WW-HOST-003: Session Timeout
+
+A host is logged out automatically after a period without activity, which is configured by the operator. Shortly
+before the session expires, a notice is shown with the option to stay logged in.
+
+---
+
+### WW-HOST-004: Events
+
+The website always relates to exactly one current event, e.g. a civil wedding. Several events can take place one
+after another, e.g. a civil wedding followed by a church wedding, but never at the same time.
+
+**Event Data:**
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| Name | Yes | The name of the event, e.g. "Civil Wedding" |
+| Hosts | Yes | Who hosts the event |
+| Date | Yes | The date of the event |
+| Time | No | The start time of the event |
+| Location | No | The location of the event |
+| Time Zone | Yes | The time zone in which all dates and times of the event are shown and evaluated |
+| Default Language | Yes | The language in which the public website is shown by default, German or English |
+| Response Deadline | No | → [WW-RSVP-007](rsvp.md#ww-rsvp-007-response-deadline) |
+
+**Editing:** The hosts can change the data of the current event at any time, e.g. to correct a typo.
+
+**New Event:** The hosts can create a new event. The new event starts without data: all fields have to be entered
+and it has no questions and no responses. When it is created, the new event becomes the current event and the
+previous event becomes a past event.
+
+**Past Events:** A past event is never made the current event again. Its data, questions and responses are kept and
+can be viewed in the host area, but not changed → [WW-RSVP-010](rsvp.md#ww-rsvp-010-reviewing-responses).
+
+> **Example:** After the civil wedding, the hosts create the event "Church Wedding" with its own date and questions.
+> The responses to the civil wedding remain available as responses of a past event.
+
+---
+
+### WW-HOST-005: Structure
+
+The host area always shows the name of the current event. Menu items that require the attention of the hosts show a
+marker with the number of affected items, e.g. the number of quarantined files.
+
+| Menu Item | Content |
+|-----------|---------|
+| Dashboard | Key figures of the current event → [WW-HOST-006](#ww-host-006-dashboard) |
+| Event | Data of the current event, creating a new event, past events → [WW-HOST-004](#ww-host-004-events) |
+| RSVP | Questions, responses and statistics → [RSVP](rsvp.md) |
+| Content | Landing page, FAQ and wish list |
+| Media | Upload links, gallery links, files, quarantine and storage → [Media](media.md) |
+| Notifications | Channels and events, alert channel and failed notifications → [Notifications](notifications.md) |
+| Account | Changing the own password and logging out → [WW-HOST-001](#ww-host-001-access) |
+
+---
+
+### WW-HOST-006: Dashboard
+
+*Dependencies: [WW-HOST-004](#ww-host-004-events)*
+
+The dashboard is the start page of the host area and shows the key figures of the current event:
+
+- **Responses:** the number of responses, of attending guests and of guests not attending, and the remaining time
+  until the response deadline,
+- **Media:** the number of uploaded files, and how many of them are pending or quarantined,
+- **Storage:** the used storage in relation to the storage limit and the warning threshold →
+  [WW-MEDIA-011](media.md#ww-media-011-storage),
+- **Required Actions:** quarantined files, failed notifications and a missing alert channel recipient, each with a
+  link to the corresponding page.

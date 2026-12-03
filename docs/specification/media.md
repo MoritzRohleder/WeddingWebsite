@@ -17,6 +17,10 @@ Users upload media via upload links. The hosts manage the upload links in the ho
 **Multiple Links:** The hosts can create any number of upload links. Each upload link has a name, e.g. "Ceremony" or
 "Party". Every uploaded file is assigned to the upload link it was uploaded with.
 
+**Events:** Every upload link is assigned to the event that was current when it was created →
+[WW-HOST-004](host-area.md#ww-host-004-events). Upload links remain manageable after their event has passed: they
+can still be activated, deactivated, regenerated and their files can be downloaded.
+
 **Prerequisite:** An upload link can only be created or activated if the alert channel has at least one recipient
 → [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel).
 
@@ -144,7 +148,8 @@ duration of a video, is stored and used e.g. for sorting.
 Users view the released media via gallery links. The hosts manage the gallery links in the host area.
 
 **Multiple Links:** The hosts can create any number of gallery links. Each gallery link has a name and a selection of
-upload links. A gallery link shows the files of the selected upload links.
+upload links, which may belong to different events. A gallery link shows the files of the selected upload links.
+Gallery links can be created and managed regardless of the current event.
 
 **Activation:** A new gallery link is inactive. Only the hosts activate and deactivate gallery links. An inactive
 gallery link shows a notice that the gallery is not available yet.
@@ -183,16 +188,16 @@ archive, containing one folder per upload link.
 
 The hosts manage all uploaded files in the host area.
 
-**Overview:** All files are listed with their preview, upload link, uploader name, upload time and scan status. The
-list can be filtered by upload link and scan status.
+**Overview:** All files are listed with their preview, event, upload link, uploader name, upload time and scan
+status. The list can be filtered by event, upload link and scan status.
 
 **Hiding:** A file can be hidden. Hidden files are not shown in any gallery and not included in downloads for users.
 They can be shown again at any time.
 
 **Deletion:** A file can be deleted after a confirmation. Deletion is final.
 
-**Download:** The hosts can download all files, including hidden files, as one archive with one folder per upload
-link.
+**Download:** The hosts can download all files or the files of selected upload links, including hidden files, as one
+archive with one folder per upload link.
 
 ---
 

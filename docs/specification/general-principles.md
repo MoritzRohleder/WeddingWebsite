@@ -16,12 +16,15 @@ The following principles apply to the whole application, unless a requirement de
 user (e.g. reserving a wish list item) are not offered. Access to a specific response is only possible via its
 edit link.
 
-**Languages:** The user interface is available in German and English. German is the default language. Users can
+**Languages:** The user interface is available in German and English. The default language is defined per event →
+WW-HOST-004. Users can
 switch the language at any time without losing their input. Content maintained by the host is not
 translated and is shown in the language it was written in.
 
-**Time Zone:** All dates and times are shown and evaluated in the time zone of the wedding, which is maintained by
-the host → WW-HOST.
+**Events:** The website always relates to exactly one current event. Events take place one after another →
+WW-HOST-004.
+
+**Time Zone:** All dates and times of an event are shown and evaluated in the time zone of this event → WW-HOST-004.
 
 **Devices:** All functions of the website can be used on smartphones, tablets and computers.
 
@@ -36,7 +39,9 @@ the page before any input is lost.
 - A submitted or edited response is stored before anyone is notified about it.
 - A response always covers at least one guest, and every guest is either attending or not attending.
 - Each edit link refers to exactly one response.
-- The response deadline is never after the wedding date.
+- There is always exactly one current event. A past event never becomes the current event again.
+- Every response and every question belongs to exactly one event.
+- The response deadline of an event is never after the date of the event.
 - An inactive question is never shown as an editable question in the RSVP form.
 - A question with answers is never deleted.
 - A question never depends on itself, directly or via other questions.
@@ -178,7 +183,6 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Host area (WW-HOST): login, general settings (e.g. wedding date, time zone), structure of the host area | To be defined |
 | Landing page (WW-LAND): content blocks such as welcome text, key facts, schedule, images and countdown | To be defined |
 | Wish list (WW-WISH): gift ideas for inspiration without reservations | To be defined |
 | FAQ (WW-FAQ): questions and answers maintained by the hosts | To be defined |
@@ -203,3 +207,8 @@ Ideas that may be specified and implemented later. They are not part of the curr
 | Idea | Description |
 |------|-------------|
 | Regular expressions for text questions | The host defines a regular expression and an error message that the answer to a text question has to match (WW-RSVP-003). |
+| User management | Hosts manage host accounts themselves with roles (e.g. owner and host), invitation links and links to reset passwords (WW-HOST-001). |
+| External user management | Host accounts are managed by an external identity provider, e.g. via OpenID Connect, so that the website does not store passwords (WW-HOST-001). |
+| Two-factor authentication | Hosts confirm their login with a second factor, e.g. an authenticator app (WW-HOST-001). |
+| Archiving events | Past events and their data can be archived (WW-HOST-004). |
+| Change log | The host area records which host changed what and when. |
