@@ -31,6 +31,10 @@ WW-HOST-004.
 **Data Minimization:** Only data that is needed for a function is collected from users. Personal data of users and
 guests is never passed on to third parties.
 
+**External Links:** Links entered by the hosts that lead to other websites (e.g. in the wish list, the FAQ or text
+blocks) are always opened in a new tab. Before such a link is opened, a notice shows the domain of the target website
+and asks the user to confirm leaving the website. No information about the user is passed to the target website.
+
 **New Versions:** If a new version of the website is released while a user is using it, the user is asked to reload
 the page before any input is lost.
 
@@ -185,7 +189,6 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Verification of external links: whether links entered by the hosts (e.g. in the wish list, the FAQ or text blocks) can be checked for safety, and a warning shown before opening links that could not be verified | To be defined |
 | Contact (WW-CONTACT): contact and help page for problems with the website, `security.txt` | To be defined |
 | Privacy policy: page describing the processing of personal data of users and guests | To be defined |
 | Legal notice: whether a legal notice (Impressum) is required and how it is provided | To be defined |
@@ -217,3 +220,4 @@ Ideas that may be specified and implemented later. They are not part of the curr
 | Selectable themes | A component library that supports several themes, from which the hosts can choose (WW-LAND-001). |
 | Categories for the wish list | Wish list items can be grouped into categories (WW-WISH-002). |
 | Categories for the FAQ | FAQ entries can be grouped into categories (WW-FAQ-001). |
+| Verification of external links | External links are checked for safety by a service when they are saved and regularly afterwards. Links that could not be verified are opened only after a warning (General Principles: External Links). |

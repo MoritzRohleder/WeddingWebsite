@@ -10,7 +10,8 @@ The FAQ answers frequently asked questions of users. It belongs to the event →
 *Dependencies: [WW-HOST-004](host-area.md#ww-host-004-events)*
 
 **Entries:** An FAQ entry consists of a question and an answer. The answer is formatted text, e.g. with lists and
-links. Links in answers are opened in a new tab.
+links. Links are opened as described in the [general principles](general-principles.md#principles) (External
+Links).
 
 **Display:** The FAQ page lists all visible questions in the order defined by the hosts. The answer of a question is
 shown when the question is opened, and hidden again when it is closed.

@@ -35,7 +35,8 @@ An item has the following fields:
 | Link | No | A link to a page where the gift can be found, e.g. an online shop |
 | Price | No | A price hint as free text, e.g. "about 50 €" |
 
-**Links:** Links are always opened in a new tab.
+**Links:** Links are opened as described in the [general principles](general-principles.md#principles) (External
+Links).
 
 > **Example:** An item with the title "Honeymoon" and the description "We are saving for our honeymoon and are happy
 > about any support." informs users about a monetary gift without any additional function.
