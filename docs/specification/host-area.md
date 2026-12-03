@@ -59,8 +59,8 @@ after another, e.g. a civil wedding followed by a church wedding, but never at t
 event when they log in. Until then, the public website only shows a notice that it is being set up.
 
 **New Event:** The hosts can create a new event. The new event starts without data: all fields have to be entered
-and it has no questions, no responses and no content blocks of the landing page except for the key facts block →
-[WW-LAND-002](landing-page.md#ww-land-002-content-blocks). When it is created, the new event becomes the current
+and it has no questions, no responses, no content blocks of the landing page except for the key facts block →
+[WW-LAND-002](landing-page.md#ww-land-002-content-blocks), no wish list items and no FAQ entries. When it is created, the new event becomes the current
 event and the previous event becomes a past event.
 
 **Past Events:** A past event is never made the current event again. Its data, questions and responses are kept and
@@ -81,7 +81,7 @@ marker with the number of affected items, e.g. the number of quarantined files.
 | Dashboard | Key figures of the current event → [WW-HOST-006](#ww-host-006-dashboard) |
 | Event | Data of the current event, creating a new event, past events → [WW-HOST-004](#ww-host-004-events) |
 | RSVP | Questions, responses and statistics → [RSVP](rsvp.md) |
-| Content | Landing page → [Landing Page](landing-page.md), FAQ and wish list |
+| Content | Landing page, wish list and FAQ → [Landing Page](landing-page.md), [Wish List](wishlist.md), [FAQ](faq.md) |
 | Media | Upload links, gallery links, files, quarantine and storage → [Media](media.md) |
 | Notifications | Channels and events, alert channel and failed notifications → [Notifications](notifications.md) |
 | Account | Changing the own password and logging out → [WW-HOST-001](#ww-host-001-access) |

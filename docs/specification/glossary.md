@@ -21,6 +21,8 @@
 | Response Deadline | The date until which responses to an event can be submitted and edited. |
 | Active Question | A question that is shown in the RSVP form. Questions that are not active are kept with their answers, but no longer shown in the form. |
 | Content Block | A building block of the landing page, e.g. a text, an image or the schedule. |
+| Wish List Item | A gift idea of the wish list. |
+| FAQ Entry | A question with its answer in the FAQ. |
 | Media | Photos and videos uploaded by users via upload links. |
 | Asset | An image the hosts upload for a function, e.g. for the landing page or the wish list. Assets are not media. |
 | Upload Link | A named link via which users upload media. Every uploaded file is assigned to its upload link. |

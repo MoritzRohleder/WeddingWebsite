@@ -185,8 +185,7 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Wish list (WW-WISH): gift ideas for inspiration without reservations | To be defined |
-| FAQ (WW-FAQ): questions and answers maintained by the hosts | To be defined |
+| Verification of external links: whether links entered by the hosts (e.g. in the wish list, the FAQ or text blocks) can be checked for safety, and a warning shown before opening links that could not be verified | To be defined |
 | Contact (WW-CONTACT): contact and help page for problems with the website, `security.txt` | To be defined |
 | Privacy policy: page describing the processing of personal data of users and guests | To be defined |
 | Legal notice: whether a legal notice (Impressum) is required and how it is provided | To be defined |
@@ -216,3 +215,5 @@ Ideas that may be specified and implemented later. They are not part of the curr
 | Drafts of the landing page | Changes of the landing page can be saved as a draft and published later (WW-LAND-006). |
 | Further content block types | Additional block types for the landing page, e.g. for a dress code or accommodation (WW-LAND-002). |
 | Selectable themes | A component library that supports several themes, from which the hosts can choose (WW-LAND-001). |
+| Categories for the wish list | Wish list items can be grouped into categories (WW-WISH-002). |
+| Categories for the FAQ | FAQ entries can be grouped into categories (WW-FAQ-001). |
