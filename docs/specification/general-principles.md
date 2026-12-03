@@ -41,7 +41,7 @@ the page before any input is lost.
 - Each edit link refers to exactly one response.
 - Once the first event has been created, there is always exactly one current event. A past event never becomes the
   current event again.
-- The landing page is never empty, it always shows the data of the current event.
+- The landing page always shows the name of the current event.
 - Every response and every question belongs to exactly one event.
 - The response deadline of an event is never after the date of the event.
 - An inactive question is never shown as an editable question in the RSVP form.

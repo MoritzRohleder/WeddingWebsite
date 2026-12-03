@@ -12,10 +12,9 @@ about the current event at a glance. Its content belongs to the event →
 
 The landing page always shows the current event and is never empty.
 
-**Event Header:** The landing page always starts with the data of the current event: name, hosts and date, and, if
-they are defined, time and location. The event header cannot be hidden.
+**Header:** The header of the landing page always shows the name of the current event. It cannot be hidden.
 
-**Content Blocks:** Below the event header, the visible content blocks of the current event are shown in the order
+**Content Blocks:** Below the header, the visible content blocks of the current event are shown in the order
 defined by the hosts → [WW-LAND-002](#ww-land-002-content-blocks).
 
 ---
@@ -30,6 +29,7 @@ blocks → [WW-HOST-004](host-area.md#ww-host-004-events).
 | Block Type | Content |
 |------------|---------|
 | Title Image | An image with a heading and a subtitle |
+| Key Facts | The hosts, the date and, if defined, the time and the location of the current event, taken from the event data → [WW-HOST-004](host-area.md#ww-host-004-events) |
 | Text | Formatted text with headings, bold and italic text, lists and links |
 | Schedule | A list of entries, each with a time, a description and optionally a location |
 | Image | An image with an optional caption |
@@ -41,8 +41,8 @@ not shown to users.
 
 **Images:** Images of content blocks are assets → [WW-LAND-005](#ww-land-005-images).
 
-> **Example:** A landing page consists of a title image, a welcome text, the schedule of the day, a countdown and the
-> directions to the location.
+> **Example:** A landing page consists of a title image, the key facts, a welcome text, the schedule of the day, a
+> countdown and the directions to the location.
 
 ---
 
