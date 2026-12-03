@@ -39,7 +39,9 @@ the page before any input is lost.
 - A submitted or edited response is stored before anyone is notified about it.
 - A response always covers at least one guest, and every guest is either attending or not attending.
 - Each edit link refers to exactly one response.
-- There is always exactly one current event. A past event never becomes the current event again.
+- Once the first event has been created, there is always exactly one current event. A past event never becomes the
+  current event again.
+- The landing page is never empty, it always shows the data of the current event.
 - Every response and every question belongs to exactly one event.
 - The response deadline of an event is never after the date of the event.
 - An inactive question is never shown as an editable question in the RSVP form.
@@ -183,7 +185,6 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Landing page (WW-LAND): content blocks such as welcome text, key facts, schedule, images and countdown | To be defined |
 | Wish list (WW-WISH): gift ideas for inspiration without reservations | To be defined |
 | FAQ (WW-FAQ): questions and answers maintained by the hosts | To be defined |
 | Contact (WW-CONTACT): contact and help page for problems with the website, `security.txt` | To be defined |
@@ -212,3 +213,6 @@ Ideas that may be specified and implemented later. They are not part of the curr
 | Two-factor authentication | Hosts confirm their login with a second factor, e.g. an authenticator app (WW-HOST-001). |
 | Archiving events | Past events and their data can be archived (WW-HOST-004). |
 | Change log | The host area records which host changed what and when. |
+| Drafts of the landing page | Changes of the landing page can be saved as a draft and published later (WW-LAND-006). |
+| Further content block types | Additional block types for the landing page, e.g. for a dress code or accommodation (WW-LAND-002). |
+| Selectable themes | A component library that supports several themes, from which the hosts can choose (WW-LAND-001). |

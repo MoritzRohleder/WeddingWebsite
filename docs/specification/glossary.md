@@ -20,6 +20,8 @@
 | Answer | The value a response contains for a question, either for the whole response or for one guest. |
 | Response Deadline | The date until which responses to an event can be submitted and edited. |
 | Active Question | A question that is shown in the RSVP form. Questions that are not active are kept with their answers, but no longer shown in the form. |
+| Content Block | A building block of the landing page, e.g. a text, an image or the schedule. |
+| Event Header | The always visible part of the landing page that shows the data of the current event. |
 | Media | Photos and videos uploaded by users via upload links. |
 | Asset | An image the hosts upload for a function, e.g. for the landing page or the wish list. Assets are not media. |
 | Upload Link | A named link via which users upload media. Every uploaded file is assigned to its upload link. |

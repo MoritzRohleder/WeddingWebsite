@@ -55,8 +55,11 @@ after another, e.g. a civil wedding followed by a church wedding, but never at t
 
 **Editing:** The hosts can change the data of the current event at any time, e.g. to correct a typo.
 
+**First Event:** As long as no event exists, e.g. after the installation, the hosts are asked to create the first
+event when they log in. Until then, the public website only shows a notice that it is being set up.
+
 **New Event:** The hosts can create a new event. The new event starts without data: all fields have to be entered
-and it has no questions and no responses. When it is created, the new event becomes the current event and the
+and it has no questions, no responses and no content blocks of the landing page. When it is created, the new event becomes the current event and the
 previous event becomes a past event.
 
 **Past Events:** A past event is never made the current event again. Its data, questions and responses are kept and
@@ -77,7 +80,7 @@ marker with the number of affected items, e.g. the number of quarantined files.
 | Dashboard | Key figures of the current event → [WW-HOST-006](#ww-host-006-dashboard) |
 | Event | Data of the current event, creating a new event, past events → [WW-HOST-004](#ww-host-004-events) |
 | RSVP | Questions, responses and statistics → [RSVP](rsvp.md) |
-| Content | Landing page, FAQ and wish list |
+| Content | Landing page → [Landing Page](landing-page.md), FAQ and wish list |
 | Media | Upload links, gallery links, files, quarantine and storage → [Media](media.md) |
 | Notifications | Channels and events, alert channel and failed notifications → [Notifications](notifications.md) |
 | Account | Changing the own password and logging out → [WW-HOST-001](#ww-host-001-access) |
