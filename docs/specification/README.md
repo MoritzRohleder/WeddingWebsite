@@ -18,7 +18,7 @@ architecture looks the way it does is documented in the [architecture decision r
 | [General Principles](general-principles.md) | Rules that apply to the whole application, reference flows, open points and extension potential | – |
 | [RSVP](rsvp.md) | Responding to the invitation and managing the questions and responses | `WW-RSVP-NNN` |
 | [Notifications](notifications.md) | Notifying the hosts about events via e-mail and Discord | `WW-NOTIFY-NNN` |
-| [Landing Page](landing-page.md) | Start page of the public website with the event header and content blocks | `WW-LAND-NNN` |
+| [Landing Page](landing-page.md) | Start page of the public website with its header and content blocks | `WW-LAND-NNN` |
 | [Host Area](host-area.md) | Access, events, structure and dashboard of the host area | `WW-HOST-NNN` |
 | [Media](media.md) | Uploading, scanning, releasing and managing photos and videos | `WW-MEDIA-NNN` |
 
