@@ -29,7 +29,8 @@ WW-HOST-004.
 **Devices:** All functions of the website can be used on smartphones, tablets and computers.
 
 **Data Minimization:** Only data that is needed for a function is collected from users. Personal data of users and
-guests is never passed on to third parties.
+guests is never passed on to third parties, unless the user explicitly confirms it for a single request, e.g. when
+sending a public message via the contact page → WW-CONTACT-002.
 
 **External Links:** Links entered by the hosts that lead to other websites (e.g. in the wish list, the FAQ or text
 blocks) are always opened in a new tab. Before such a link is opened, a notice shows the domain of the target website
@@ -189,7 +190,6 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Contact (WW-CONTACT): contact and help page for problems with the website, `security.txt` | To be defined |
 | Privacy policy: page describing the processing of personal data of users and guests | To be defined |
 | Legal notice: whether a legal notice (Impressum) is required and how it is provided | To be defined |
 | Navigation and page structure: header with menu and language switcher, footer with links (e.g. contact, privacy policy) | To be defined |

@@ -238,11 +238,12 @@ Releases are planned and executed by the maintainer only. Each release is tracke
 2. The `[Unreleased]` section of the changelog is renamed to the new version with the release date.
    A new, empty `## [Unreleased]` section is added above it and the comparison links at the end of the
    changelog are updated.
-3. The release branch is merged into `master` and back into `develop`.
-4. A GitHub release is created as a **draft** with the changelog entries of the version. The tag is set
+3. The expiry date in the `security.txt` of the website is updated to one year after the release date.
+4. The release branch is merged into `master` and back into `develop`.
+5. A GitHub release is created as a **draft** with the changelog entries of the version. The tag is set
    to the merge commit on `master` and created when the release is published. Publishing the draft only
    after reviewing it avoids wrong tags, as release tags are protected and cannot be changed afterwards.
-5. The milestone of the release is closed.
+6. The milestone of the release is closed.
 
 ### Versioning
 
