@@ -59,8 +59,9 @@ after another, e.g. a civil wedding followed by a church wedding, but never at t
 event when they log in. Until then, the public website only shows a notice that it is being set up.
 
 **New Event:** The hosts can create a new event. The new event starts without data: all fields have to be entered
-and it has no questions, no responses and no content blocks of the landing page. When it is created, the new event
-becomes the current event and the previous event becomes a past event.
+and it has no questions, no responses and no content blocks of the landing page except for the key facts block →
+[WW-LAND-002](landing-page.md#ww-land-002-content-blocks). When it is created, the new event becomes the current
+event and the previous event becomes a past event.
 
 **Past Events:** A past event is never made the current event again. Its data, questions and responses are kept and
 can be viewed in the host area, but not changed → [WW-RSVP-010](rsvp.md#ww-rsvp-010-reviewing-responses).

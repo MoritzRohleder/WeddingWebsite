@@ -21,8 +21,11 @@ defined by the hosts → [WW-LAND-002](#ww-land-002-content-blocks).
 
 ### WW-LAND-002: Content Blocks
 
-The hosts compose the landing page of the current event from content blocks. A new event starts without content
-blocks → [WW-HOST-004](host-area.md#ww-host-004-events).
+The hosts compose the landing page of the current event from content blocks.
+
+**Key Facts:** Every landing page contains exactly one key facts block. It is created automatically with a new event
+→ [WW-HOST-004](host-area.md#ww-host-004-events) and can be moved, but not hidden or deleted. If it is the only
+block, it fills the landing page below the header.
 
 **Block Types:**
 
@@ -36,8 +39,8 @@ blocks → [WW-HOST-004](host-area.md#ww-host-004-events).
 | Countdown | The remaining time until the event → [WW-LAND-003](#ww-land-003-countdown) |
 | Location and Directions | An address, notes (e.g. on parking) and a link to open the address in an external map → [WW-LAND-004](#ww-land-004-location-and-directions) |
 
-**Managing Blocks:** The hosts can create, change, reorder, show, hide and delete content blocks. Hidden blocks are
-not shown to users.
+**Managing Blocks:** The hosts can create, change, reorder, show, hide and delete content blocks, except for the
+restrictions of the key facts block. Hidden blocks are not shown to users.
 
 **Images:** Images of content blocks are assets → [WW-LAND-005](#ww-land-005-images).
 
