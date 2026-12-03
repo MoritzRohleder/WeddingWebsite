@@ -1,7 +1,8 @@
 # Landing Page
 
 The landing page is the start page of the public website. It welcomes users and shows the most important information
-about the current event at a glance. Its content belongs to the event → [WW-HOST-004](host-area.md#ww-host-004-events).
+about the current event at a glance. Its content belongs to the event →
+[WW-HOST-004](host-area.md#ww-host-004-events).
 
 ---
 
