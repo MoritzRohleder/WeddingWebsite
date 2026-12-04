@@ -59,11 +59,15 @@ the page before any input is lost.
 - Notifications never contain personal data of users or guests.
 - An upload link can only be active if the alert channel has at least one recipient and the required privacy
   information of the hosts is filled.
-- The RSVP form is only available if the required privacy information of the hosts is filled.
+- The RSVP form is only available if the alert channel has at least one recipient and the required privacy
+  information of the hosts is filled.
+- The alert channel has at least one recipient while responses or uploaded files are stored.
+- Privacy requests can only be sent while the website processes personal data of users.
 - The base legal notice and the base privacy policy are always shown.
 - Only files with the scan status clean are processed, shown in galleries or included in downloads for users.
 - Hidden files are never shown in galleries or included in downloads for users.
-- Location data of uploaded files is never stored or delivered.
+- Location data of uploaded files is never delivered to users and never stored beyond the unprocessed original of
+  a pending or quarantined file.
 
 **Scope:** This specification describes the intended target state of the WeddingWebsite. Hosting, operation and
 backups of the server are outside the scope of the application.

@@ -66,7 +66,8 @@ a notice reminds the hosts to check the legal notice and the privacy information
 [Legal](legal.md).
 
 **Past Events:** A past event is never made the current event again. Its data, questions and responses are kept and
-can be viewed in the host area, but not changed → [WW-RSVP-010](rsvp.md#ww-rsvp-010-reviewing-responses).
+can be viewed in the host area, but not changed. Responses of past events can still be deleted, e.g. to handle a
+deletion request → [WW-RSVP-010](rsvp.md#ww-rsvp-010-reviewing-responses).
 
 > **Example:** After the civil wedding, the hosts create the event "Church Wedding" with its own date and questions.
 > The responses to the civil wedding remain available as responses of a past event.

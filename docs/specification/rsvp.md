@@ -33,9 +33,10 @@ changes.
 
 **Response Deadline:** The response deadline is shown in the form → [WW-RSVP-007](#ww-rsvp-007-response-deadline).
 
-**Availability:** The RSVP form is only available if the required privacy information of the hosts is filled →
-[WW-LEGAL-003](legal.md#ww-legal-003-privacy-information-of-the-hosts). Otherwise, users see a notice that responses
-are not possible yet.
+**Availability:** The RSVP form is only available if the alert channel has at least one recipient →
+[WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel), and the required privacy information of the hosts is
+filled → [WW-LEGAL-003](legal.md#ww-legal-003-privacy-information-of-the-hosts). Otherwise, users see a notice that
+responses are not possible yet.
 
 > **Example:** A family responds for three guests. The parents are marked as attending, the son is marked as not
 > attending. The question "Which menu do you choose?" is asked per guest for attending guests and is therefore shown
@@ -231,7 +232,10 @@ only be deleted or deactivated after the condition has been removed from the dep
 The hosts can review all responses in the host area.
 
 **Events:** Responses are shown per event. The overview, the statistics and the export can be filtered by event,
-with the current event selected by default. Responses of past events can only be viewed, not changed or deleted.
+with the current event selected by default. Responses of past events can only be viewed and deleted, not
+changed, so that the hosts can handle deletion requests and delete data after the retention period →
+[WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts),
+[WW-LEGAL-003](legal.md#ww-legal-003-privacy-information-of-the-hosts).
 
 **Overview:** All responses are listed with the date of submission, the date of the last change, the name of the
 first guest and the attendance of all guests as symbols. Each response can be opened to see all guests and answers.

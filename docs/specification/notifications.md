@@ -111,15 +111,18 @@ independent of the other recipients and settings.
 - privacy requests → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts).
 
 **Recipients:** The alert channel consists of a list of e-mail addresses and a list of Discord webhooks. Together,
-the lists must contain at least one entry, before an upload link can be created or activated →
-[WW-MEDIA-001](media.md#ww-media-001-upload-links).
+the lists must contain at least one entry as soon as the website processes personal data of users: before the RSVP
+form becomes available → [WW-RSVP-001](rsvp.md#ww-rsvp-001-rsvp-form) and before an upload link can be created or
+activated → [WW-MEDIA-001](media.md#ww-media-001-upload-links). This ensures that every privacy request is notified →
+[WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts).
 
 **Notification:** Alerts are always notified immediately to all recipients of the alert channel. They cannot be
 turned off. An alert contains a link to the affected page of the host area (e.g. the quarantine) and no personal
 data → [WW-NOTIFY-002](#ww-notify-002-notification-content).
 
-**Removing Recipients:** The last recipient of the alert channel cannot be removed while an upload link is active.
-The attempt fails with an error message, which offers to deactivate the active upload links directly.
+**Removing Recipients:** The last recipient of the alert channel cannot be removed while the RSVP form is available,
+an upload link is active, or responses or uploaded files are stored. The attempt fails with an error message that
+names the reason. If only active upload links prevent the removal, the message offers to deactivate them directly.
 
 ---
 

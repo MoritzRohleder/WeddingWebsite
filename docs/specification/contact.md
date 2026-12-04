@@ -99,6 +99,14 @@ requests regarding their personal data. The form is opened via the contact overv
 The form is protected against automated submissions in the same way as the RSVP form →
 [WW-RSVP-008](rsvp.md#ww-rsvp-008-spam-protection).
 
+**Privacy Requests:** Privacy requests can only be selected while the website processes personal data of users,
+i.e. while the RSVP form is available, an upload link is active, or responses or uploaded files are stored. The alert
+channel then always has a recipient → [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel). Otherwise, the
+form shows a notice instead of the privacy request.
+
+> **Example:** "We do not process any personal data in the current configuration. You can find more information in
+> the *privacy policy*."
+
 **Handling:** Every message is stored and shown in the host area, with general requests and privacy requests in
 separate overviews. The hosts are notified without personal data:
 

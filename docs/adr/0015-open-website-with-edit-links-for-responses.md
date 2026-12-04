@@ -76,7 +76,8 @@ barriers and guest lists, while guests can change their response without an acco
 ### Confirmation
 
 Only the endpoints under `/api/host` require a login. Tests verify that an edit link only allows access to its own
-response and only until the response deadline.
+response, that the response can only be changed until the response deadline and that it is shown read-only
+afterwards.
 
 ## Pros and Cons of the Options
 

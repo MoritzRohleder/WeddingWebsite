@@ -138,7 +138,10 @@ A quarantined file is never displayed in the browser.
 **Stored Metadata:** Metadata of a file that is relevant for the media, e.g. the capture time, the dimensions or the
 duration of a video, is stored and used e.g. for sorting.
 
-**Location Data:** Location data is removed from every file when it is processed and is never stored or delivered.
+**Location Data:** Location data is removed from every file when it is processed. Until then, it is only contained
+in the unprocessed original of a pending or quarantined file, which is removed when the file has been processed or is
+deleted. Location data is never delivered to users. The only exception is the download of a quarantined file by the
+hosts → [WW-MEDIA-006](#ww-media-006-malware-scan-and-quarantine).
 
 ---
 
