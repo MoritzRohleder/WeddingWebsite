@@ -60,9 +60,10 @@ The website provides a `security.txt` file according to [RFC 9116](https://www.r
 
 | Field | Content |
 |-------|---------|
-| Contact | The contact page and the private vulnerability reporting of the repository |
+| Contact | The private vulnerability reporting of the repository. The contact page cannot be listed, as its address depends on the installation of the website |
 | Expires | The date after which the information is considered outdated |
 | Policy | The security policy of the project |
 | Preferred-Languages | German and English |
 
-The file is maintained in the repository. The expiry date is updated with every release.
+The file is maintained in the repository and delivered unchanged by every installation of the website. The expiry
+date is updated with every release.
