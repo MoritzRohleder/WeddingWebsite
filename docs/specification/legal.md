@@ -83,7 +83,8 @@ The form is protected against automated submissions in the same way as the RSVP 
 
 **Handling:** Every request is stored and shown in the host area. The hosts are notified immediately via the alert
 channel, without personal data → [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel). The hosts handle the
-request manually, can mark it as done and can delete it.
+request manually and mark it as done afterwards. When a request is marked as done, it is deleted, after a
+confirmation by the host.
 
 ---
 
