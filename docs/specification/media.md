@@ -26,7 +26,8 @@ can still be activated, deactivated, regenerated and their files can be download
 filled → [WW-LEGAL-003](legal.md#ww-legal-003-privacy-information-of-the-hosts).
 
 **Activation:** An upload link is active or inactive. Only the hosts activate and deactivate upload links. An
-inactive upload link shows a notice that uploads are currently not possible.
+inactive upload link shows a notice that uploads are currently not possible. Upload links cannot be deleted, only
+deactivated.
 
 **Regeneration:** The hosts can regenerate the address of an upload link. The previous address becomes invalid
 immediately. The name and the assigned files of the upload link remain unchanged.
@@ -46,14 +47,15 @@ mandatory checkbox. The information text states that
 
 - uploaded files are checked and scanned for malware,
 - uploaded files are visible to everyone with a gallery link once the hosts release them,
+- the uploader name, if provided, is shown in the gallery together with the files,
 - the hosts can hide or delete uploaded files,
 - location data is removed from uploaded files → [WW-MEDIA-007](#ww-media-007-metadata),
 
 and links the privacy policy. With the checkbox, the user confirms to agree and to have the right to share the files.
 The consent is requested once per visit of the upload page, not per file.
 
-**Uploader Name:** The user can optionally enter a name, which is stored with the uploaded files. Without a name, the
-files are uploaded anonymously.
+**Uploader Name:** The user can optionally enter a name, which is stored with the uploaded files and shown in the
+gallery → [WW-MEDIA-009](#ww-media-009-gallery). Without a name, the files are uploaded anonymously.
 
 **Own Uploads:** The upload page lists the files the user uploaded during the current visit, with the progress and
 the state of each upload (e.g. uploading, completed, rejected). Files of other users are never shown on the upload
@@ -156,7 +158,8 @@ upload links, which may belong to different events. A gallery link shows the fil
 Gallery links can be created and managed regardless of the current event.
 
 **Activation:** A new gallery link is inactive. Only the hosts activate and deactivate gallery links. An inactive
-gallery link shows a notice that the gallery is not available yet.
+gallery link shows a notice that the gallery is not available yet. Gallery links cannot be deleted, only
+deactivated.
 
 **Regeneration:** The hosts can regenerate the address of a gallery link. The previous address becomes invalid
 immediately.
@@ -174,6 +177,8 @@ immediately.
 
 The gallery is opened via an active gallery link and can be used without login. It shows all files of the selected
 upload links that are clean and not hidden.
+
+**Uploader Name:** The uploader name of a file is shown with the file, if it was provided.
 
 **Overview:** The files are shown as previews in a grid, sorted by capture time or, if it is unknown, by upload time.
 The overview is paginated.
@@ -197,6 +202,9 @@ status. The list can be filtered by event, upload link and scan status.
 
 **Hiding:** A file can be hidden. Hidden files are not shown in any gallery and not included in downloads for users.
 They can be shown again at any time.
+
+**Uploader Name:** The hosts can remove the uploader name of one or several files, e.g. on request of the uploader.
+The files themselves remain unchanged.
 
 **Deletion:** A file can be deleted after a confirmation. Deletion is final.
 

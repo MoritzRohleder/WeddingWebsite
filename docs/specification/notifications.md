@@ -78,7 +78,8 @@ Alerts (e.g. malware findings) are not part of these settings and are always not
 
 **Schedule:** The host defines when summaries are sent: the time of day for daily summaries, additionally
 the day of the week for weekly summaries and the day of the month for monthly summaries. If the day of the month
-does not exist in a month, the summary is sent on the last day of that month.
+does not exist in a month, the summary is sent on the last day of that month. The schedule is evaluated in the time
+zone of the current event → [WW-HOST-004](host-area.md#ww-host-004-events).
 
 **Content of a Response Summary:**
 
@@ -130,6 +131,10 @@ names the reason. If only active upload links prevent the removal, the message o
 ### WW-NOTIFY-006: Delivery and Failures
 
 *Dependencies: [WW-NOTIFY-001](#ww-notify-001-notification-channels)*
+
+**Scope:** This requirement also applies to the confirmation e-mails sent to users →
+[WW-RSVP-005](rsvp.md#ww-rsvp-005-submitting-a-response). They are only listed in the host area, which is protected,
+so the e-mail address of the user may be shown there.
 
 **Delivery:** Notifications are sent in the background, so users never wait for them. An event is always stored
 before notifications about it are sent.

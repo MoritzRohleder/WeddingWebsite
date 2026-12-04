@@ -17,9 +17,9 @@ needs a different behavior, the principle itself is changed.
 user (e.g. reserving a wish list item) are not offered. Access to a specific response is only possible via its
 edit link.
 
-**Languages:** The user interface is available in German and English. The default language is defined per event →
-WW-HOST-004. Users can
-switch the language at any time without losing their input. Content maintained by the host is not
+**Languages:** The user interface, including the host area, is available in German and English. The default
+language is defined per event → WW-HOST-004. Users and hosts can switch the language at any time without losing their
+input. Content maintained by the host is not
 translated and is shown in the language it was written in.
 
 **Events:** The website always relates to exactly one current event. Events take place one after another →
@@ -40,6 +40,13 @@ are necessary for its functions → WW-LEGAL-004.
 **External Links:** Links entered by the hosts that lead to other websites (e.g. in the wish list, the FAQ or text
 blocks) are always opened in a new tab. Before such a link is opened, a notice shows the domain of the target website
 and asks the user to confirm leaving the website. No information about the user is passed to the target website.
+
+**Deletion:** Every deletion has to be confirmed (Shared UI Texts: Confirm deletion).
+
+**Unsaved Changes:** Wherever unsaved changes can be lost, e.g. when leaving a page with a changed form, the user or
+host is asked to confirm it first (Shared UI Texts: Unsaved changes).
+
+**Concurrent Changes:** If several hosts change the same data at the same time, the change saved last applies.
 
 **New Versions:** If a new version of the website is released while a user is using it, the user is asked to reload
 the page before any input is lost.

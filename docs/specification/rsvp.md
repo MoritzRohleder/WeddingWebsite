@@ -21,7 +21,7 @@ current event → [WW-HOST-004](host-area.md#ww-host-004-events).
 | Field | Required | Description |
 |-------|----------|-------------|
 | Guests | Yes | All guests the response covers, at least one. For each guest, the name is entered and it is marked whether the guest attends. |
-| E-mail address | No | One e-mail address for the whole response. If provided, a confirmation with the edit link is sent to it → [WW-RSVP-005](#ww-rsvp-005-submitting-a-response) |
+| E-mail address | No | One e-mail address for the whole response. If provided, a confirmation with the edit link is sent to it → [WW-RSVP-005](#ww-rsvp-005-submitting-a-response). The field is only shown if a mail server is configured → [WW-NOTIFY-001](notifications.md#ww-notify-001-notification-channels) |
 
 There is no maximum number of guests per response.
 
@@ -143,7 +143,9 @@ notification fails.
 
 **Confirmation:** After the response has been stored, the user sees a confirmation that the response was received.
 If an e-mail address was provided, a confirmation e-mail containing a summary of the response and the edit link is
-sent to it. The e-mail is written in the language the user used when submitting the response.
+sent to it. The e-mail is written in the language the user used when submitting the response. If sending fails, it
+is retried and listed as failed like a notification →
+[WW-NOTIFY-006](notifications.md#ww-notify-006-delivery-and-failures).
 
 **Notification:** The host is notified about every new response according to the notification settings →
 [WW-NOTIFY-003](notifications.md#ww-notify-003-events-and-frequency).
@@ -189,12 +191,17 @@ contacting the hosts via their contact form → [WW-CONTACT-004](contact.md#ww-c
 **Deadline:** Every event has its own response deadline. The hosts can define it as a date. If no response deadline
 is defined, the date of the event is the response deadline → [WW-HOST-004](host-area.md#ww-host-004-events).
 
-**Validity:** The response deadline must not be after the date of the event. Responses can be submitted and edited
+**Validity:** The response deadline must not be after the date of the event. If the date of the event is changed to
+a day before the response deadline, the response deadline is moved to the date of the event →
+[WW-HOST-004](host-area.md#ww-host-004-events). Responses can be submitted and edited
 until the end of the deadline day in the time zone of the event.
 
 **After the Deadline:** The RSVP form is no longer shown. Instead, users see a notice that the deadline has passed
 and that changes can only be made by contacting the hosts via their contact form →
 [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts).
+
+**Submission After the Deadline:** If a response is submitted or changed after the deadline, e.g. because the form was
+opened before, it is rejected with the same notice. The input in the form is kept.
 
 ---
 
@@ -220,7 +227,10 @@ Questions of past events cannot be changed.
 deactivated, so that existing answers remain readable. A question that is the condition of another question can
 only be deleted or deactivated after the condition has been removed from the dependent question.
 
-**Changes:** Changes of a question only affect answers given afterwards →
+**Changes:** A question without answers can be changed completely. Of a question with answers, only the texts of the
+question and of its options (e.g. to correct a typo), its order and whether it is active can be changed. To change
+anything else, the question is deactivated and a new question is created, so that existing answers and the statistics
+keep their meaning. Changed texts only affect answers given afterwards →
 [WW-RSVP-005](#ww-rsvp-005-submitting-a-response) (Question Texts).
 
 ---
@@ -244,7 +254,8 @@ first guest and the attendance of all guests as symbols. Each response can be op
 > green and one red symbol.
 
 **Edit Link:** The host can retrieve the edit link of every response, e.g. to send it to a user who has
-lost it or did not provide an e-mail address.
+lost it or did not provide an e-mail address. The host can also regenerate the edit link, e.g. if it was passed on.
+The previous edit link becomes invalid immediately.
 
 **Deletion:** The host can delete a response, e.g. if a response was submitted twice.
 

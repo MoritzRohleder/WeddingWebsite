@@ -58,7 +58,9 @@ after another, e.g. a civil wedding followed by a church wedding, but never at t
 | Default Language | Yes | The language in which the public website is shown by default, German or English |
 | Response Deadline | No | → [WW-RSVP-007](rsvp.md#ww-rsvp-007-response-deadline) |
 
-**Editing:** The hosts can change the data of the current event at any time, e.g. to correct a typo.
+**Editing:** The hosts can change the data of the current event at any time, e.g. to correct a typo. If the date is
+changed to a day before the defined response deadline, the response deadline is set to the date of the event
+automatically and the hosts are informed about it → [WW-RSVP-007](rsvp.md#ww-rsvp-007-response-deadline).
 
 **First Event:** As long as no event exists, e.g. after the installation, the hosts are asked to create the first
 event when they log in. Until then, the public website only shows a notice that it is being set up.
