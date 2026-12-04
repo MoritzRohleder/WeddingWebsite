@@ -64,8 +64,8 @@ one:
 
 | Contact | Purpose | Target |
 |---------|---------|--------|
-| Hosts | Requests regarding personal data | Privacy request → [WW-LEGAL-004](legal.md#ww-legal-004-privacy-requests) |
-| Developers | Problems with the website, feedback and security issues | Contact page → [WW-CONTACT-001](contact.md#ww-contact-001-contact-page) |
+| Hosts | Questions about the event, changes of a response and requests regarding personal data | Contact form for the hosts → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts) |
+| Developers | Problems with the website, feedback, accessibility barriers and security issues | Contact page → [WW-CONTACT-001](contact.md#ww-contact-001-contact-page) |
 
 ---
 
@@ -77,4 +77,4 @@ recognized whether a link was valid once. Deactivated upload and gallery links s
 [WW-MEDIA-001](media.md#ww-media-001-upload-links), [WW-MEDIA-008](media.md#ww-media-008-gallery-links).
 
 An error page always offers a way back, e.g. to the landing page. The texts of the error pages are shared UI texts →
-[General Principles](general-principles.md#shared-ui-texts).
+[General Principles](general-principles.md#principles) (Shared UI Texts).

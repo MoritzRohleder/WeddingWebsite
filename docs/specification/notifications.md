@@ -60,6 +60,7 @@ For each channel, the host defines how often the following events are notified:
 |-------|-----------------------|
 | New and changed responses → [WW-RSVP-005](rsvp.md#ww-rsvp-005-submitting-a-response), [WW-RSVP-006](rsvp.md#ww-rsvp-006-editing-a-response) | Off, immediately, daily, weekly, monthly |
 | Uploaded media → [WW-MEDIA-002](media.md#ww-media-002-upload-page) | Off, daily, weekly, monthly |
+| General requests to the hosts → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts) | Off, immediately, daily, weekly, monthly |
 
 - **Immediately:** A notification is sent for every single event.
 - **Daily, weekly, monthly:** A summary of all events of the period is sent →
@@ -107,7 +108,7 @@ independent of the other recipients and settings.
 
 - malware findings → [WW-MEDIA-006](media.md#ww-media-006-malware-scan-and-quarantine),
 - storage warnings and rejected uploads due to full storage → [WW-MEDIA-011](media.md#ww-media-011-storage),
-- privacy requests → [WW-LEGAL-004](legal.md#ww-legal-004-privacy-requests).
+- privacy requests → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts).
 
 **Recipients:** The alert channel consists of a list of e-mail addresses and a list of Discord webhooks. Together,
 the lists must contain at least one entry, before an upload link can be created or activated →

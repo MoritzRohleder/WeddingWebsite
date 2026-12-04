@@ -177,7 +177,7 @@ and edit link) is sent to it → [WW-RSVP-005](#ww-rsvp-005-submitting-a-respons
 
 **After the Deadline:** When the response deadline has passed or the event of the response is no longer the current
 event, the edit link shows the response read-only, together with a notice that changes can only be made by
-contacting the hosts.
+contacting the hosts via their contact form → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts).
 
 ---
 
@@ -192,7 +192,8 @@ is defined, the date of the event is the response deadline → [WW-HOST-004](hos
 until the end of the deadline day in the time zone of the event.
 
 **After the Deadline:** The RSVP form is no longer shown. Instead, users see a notice that the deadline has passed
-and that changes can only be made by contacting the hosts.
+and that changes can only be made by contacting the hosts via their contact form →
+[WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts).
 
 ---
 

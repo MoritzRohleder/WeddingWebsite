@@ -86,7 +86,8 @@ marker with the number of affected items, e.g. the number of quarantined files.
 | Content | Landing page, wish list and FAQ → [Landing Page](landing-page.md), [Wish List](wishlist.md), [FAQ](faq.md) |
 | Media | Upload links, gallery links, files, quarantine and storage → [Media](media.md) |
 | Notifications | Channels and events, alert channel and failed notifications → [Notifications](notifications.md) |
-| Legal | Legal notice, privacy information and privacy requests → [Legal](legal.md) |
+| Messages | Messages to the hosts → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts) |
+| Legal | Legal notice and privacy information → [Legal](legal.md) |
 | Account | Changing the own password and logging out → [WW-HOST-001](#ww-host-001-access) |
 
 ---
@@ -102,6 +103,6 @@ The dashboard is the start page of the host area and shows the key figures of th
 - **Media:** the number of uploaded files, and how many of them are pending or quarantined,
 - **Storage:** the used storage in relation to the storage limit and the warning threshold →
   [WW-MEDIA-011](media.md#ww-media-011-storage),
-- **Required Actions:** quarantined files, failed notifications, open privacy requests, a missing alert channel
+- **Required Actions:** quarantined files, failed notifications, open messages to the hosts, a missing alert channel
   recipient and missing required privacy information, each with a
   link to the corresponding page.

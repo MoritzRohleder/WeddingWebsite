@@ -1,8 +1,8 @@
 # Legal
 
 The website provides a legal notice and a privacy policy, both consisting of a base part maintained by the developers
-and an extension maintained by the hosts, as well as an accessibility statement. Users can send privacy requests to
-the hosts, and they are informed about the data the website stores in their browser.
+and an extension maintained by the hosts, as well as an accessibility statement. Users are informed about the data the
+website stores in their browser.
 
 The legal information of the hosts is maintained for the whole website and not per event → see
 [WW-HOST-004](host-area.md#ww-host-004-events).
@@ -37,8 +37,8 @@ omitted if the contact form is not available.
 **Information of the Hosts:** The privacy policy includes the information maintained by the hosts →
 [WW-LEGAL-003](#ww-legal-003-privacy-information-of-the-hosts), shown in the language it was written in.
 
-**Privacy Requests:** The privacy policy refers to the contact overview for privacy requests →
-[WW-PAGE-004](page-structure.md#ww-page-004-contact-overview).
+**Privacy Requests:** The privacy policy refers to the contact form for the hosts for requests regarding personal
+data → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts).
 
 ---
 
@@ -61,35 +61,7 @@ be activated → [WW-RSVP-001](rsvp.md#ww-rsvp-001-rsvp-form), [WW-MEDIA-001](me
 
 ---
 
-### WW-LEGAL-004: Privacy Requests
-
-*Dependencies: [WW-RSVP-008](rsvp.md#ww-rsvp-008-spam-protection),
-[WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel)*
-
-Users can send requests regarding their personal data to the hosts, e.g. to request access to, the correction or the
-deletion of their data. The form is opened via the contact overview →
-[WW-PAGE-004](page-structure.md#ww-page-004-contact-overview).
-
-**Form:**
-
-| Field | Required | Description |
-|-------|----------|-------------|
-| Type | Yes | Access, correction or deletion |
-| Name | Yes | The name of the requesting person |
-| E-mail address | Yes | The address to which the hosts send their answer |
-| Message | No | Further details, e.g. which data the request refers to |
-
-The form is protected against automated submissions in the same way as the RSVP form →
-[WW-RSVP-008](rsvp.md#ww-rsvp-008-spam-protection).
-
-**Handling:** Every request is stored and shown in the host area. The hosts are notified immediately via the alert
-channel, without personal data → [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel). The hosts handle the
-request manually and mark it as done afterwards. When a request is marked as done, it is deleted, after a
-confirmation by the host.
-
----
-
-### WW-LEGAL-005: Storage Notice
+### WW-LEGAL-004: Storage Notice
 
 The website informs users about the data it stores in their browser.
 
@@ -104,9 +76,9 @@ Principles (No Tracking), the notice informs and does not ask for consent.
 
 ---
 
-### WW-LEGAL-006: Accessibility Statement
+### WW-LEGAL-005: Accessibility Statement
 
 The website always shows an accessibility statement, which is maintained by the developers in the repository and
 translated into all languages of the user interface. It describes how the website supports accessibility, e.g. by
-alternative texts for images, and refers to the contact overview for reporting barriers →
-[WW-PAGE-004](page-structure.md#ww-page-004-contact-overview).
+alternative texts for images, and refers to the contact page of the developers for reporting barriers →
+[WW-CONTACT-001](contact.md#ww-contact-001-contact-page).

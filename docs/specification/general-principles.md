@@ -34,7 +34,7 @@ sending a public message via the contact page → WW-CONTACT-002.
 
 **No Tracking:** The website does not use analytics or tracking services and does not load content from third parties,
 e.g. fonts are delivered by the website itself and maps are not embedded. It only stores entries in the browser that
-are necessary for its functions → WW-LEGAL-005.
+are necessary for its functions → WW-LEGAL-004.
 
 **External Links:** Links entered by the hosts that lead to other websites (e.g. in the wish list, the FAQ or text
 blocks) are always opened in a new tab. Before such a link is opened, a notice shows the domain of the target website
@@ -67,6 +67,28 @@ the page before any input is lost.
 
 **Scope:** This specification describes the intended target state of the WeddingWebsite. Hosting, operation and
 backups of the server are outside the scope of the application.
+
+**Shared UI Texts:** The following texts appear in several places and are identical in all occurrences. Users are
+addressed informally ("du" in German). Placeholders are written in braces, buttons in italics.
+
+| Context | German | English |
+|---------|--------|---------|
+| Page not found, invalid link | Diese Seite gibt es leider nicht. · *Zur Startseite* | Unfortunately, this page does not exist. · *To the landing page* |
+| Unexpected error | Etwas ist schiefgelaufen. Bitte versuche es später erneut. | Something went wrong. Please try again later. |
+| Required field not filled | Bitte fülle dieses Feld aus. | Please fill in this field. |
+| Invalid e-mail address | Bitte gib eine gültige E-Mail-Adresse ein. | Please enter a valid e-mail address. |
+| Too many requests | Zu viele Anfragen. Bitte versuche es in ein paar Minuten erneut. | Too many requests. Please try again in a few minutes. |
+| Saved | Gespeichert. | Saved. |
+| Confirm deletion | Möchtest du „{name}“ wirklich löschen? Das kann nicht rückgängig gemacht werden. · *Löschen* · *Abbrechen* | Do you really want to delete "{name}"? This cannot be undone. · *Delete* · *Cancel* |
+| Unsaved changes | Du hast ungespeicherte Änderungen. Möchtest du die Seite trotzdem verlassen? | You have unsaved changes. Do you want to leave the page anyway? |
+| Response deadline passed | Die Frist für Rückmeldungen ist abgelaufen. Für Änderungen wende dich bitte über das Kontaktformular an die Hosts. · *Hosts kontaktieren* | The response deadline has passed. Please contact the hosts via the contact form for changes. · *Contact the hosts* |
+| RSVP not available yet | Rückmeldungen sind noch nicht möglich. | Responses are not possible yet. |
+| Upload link deactivated | Uploads sind gerade nicht möglich. | Uploads are currently not possible. |
+| Gallery link deactivated | Die Galerie ist noch nicht verfügbar. | The gallery is not available yet. |
+| Website being set up | Diese Seite wird gerade eingerichtet. | This website is being set up. |
+| New version | Es gibt eine neue Version dieser Seite. Bitte lade sie neu. · *Neu laden* | A new version of this website is available. Please reload it. · *Reload* |
+| External link | Du verlässt diese Seite und gehst zu {domain}. · *Weiter* · *Abbrechen* | You are leaving this website and going to {domain}. · *Continue* · *Cancel* |
+| Session expiring (host area) | Du wirst in {minutes} Minuten abgemeldet. · *Angemeldet bleiben* | You will be logged out in {minutes} minutes. · *Stay logged in* |
 
 ---
 
@@ -197,7 +219,6 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Shared UI texts that appear in several places (e.g. error messages) | To be defined |
 
 ### External To Dos
 

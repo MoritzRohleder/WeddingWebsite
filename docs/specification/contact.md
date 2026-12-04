@@ -1,7 +1,9 @@
 # Contact
 
-The contact page allows users to report problems with the website and security issues to the developers of the
-website. It is a service of the developers and not related to the hosts or the event.
+Users can contact the developers of the website via the contact page, e.g. to report problems, accessibility
+barriers or security issues, and the hosts via the contact form for the hosts, e.g. for questions or requests
+regarding their personal data. Both are reached via the contact overview →
+[WW-PAGE-004](page-structure.md#ww-page-004-contact-overview).
 
 ---
 
@@ -19,7 +21,7 @@ to the hosts. Questions about the event are referred to the hosts and the FAQ.
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| Category | Yes | Problem with the website, security issue or other |
+| Category | Yes | Problem with the website, accessibility barrier, security issue or other |
 | Message | Yes | The description of the request |
 | E-mail address | No | An e-mail address for questions of the developers. The form points out that providing it is recommended, as the developers cannot answer otherwise. |
 
@@ -42,7 +44,7 @@ Messages are transmitted directly to the repository of the project on GitHub and
 | Category | Target | Visibility |
 |----------|--------|------------|
 | Security issue | A private vulnerability report | Only the maintainers of the project |
-| Problem with the website, other | A discussion | Public |
+| Problem with the website, accessibility barrier, other | A discussion | Public |
 
 **Public Discussions:** Before a message of a public category is sent, the form informs the user that the message and
 the e-mail address will be publicly visible in the repository of the project. The user has to confirm this before
@@ -72,3 +74,37 @@ The website provides a `security.txt` file according to [RFC 9116](https://www.r
 
 The file is maintained in the repository and delivered unchanged by every installation of the website. The expiry
 date is updated with every release.
+
+---
+
+### WW-CONTACT-004: Contact Form for the Hosts
+
+*Dependencies: [WW-RSVP-008](rsvp.md#ww-rsvp-008-spam-protection),
+[WW-NOTIFY-003](notifications.md#ww-notify-003-events-and-frequency),
+[WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel)*
+
+Users can send messages to the hosts, e.g. general questions, changes of a response after the response deadline or
+requests regarding their personal data. The form is opened via the contact overview →
+[WW-PAGE-004](page-structure.md#ww-page-004-contact-overview).
+
+**Form:**
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| Type | Yes | General request, or a privacy request for the access to, the correction or the deletion of personal data |
+| Name | Yes | The name of the sender |
+| E-mail address | Yes | The address to which the hosts send their answer |
+| Message | Yes for general requests, otherwise no | The request, e.g. which data a privacy request refers to |
+
+The form is protected against automated submissions in the same way as the RSVP form →
+[WW-RSVP-008](rsvp.md#ww-rsvp-008-spam-protection).
+
+**Handling:** Every message is stored and shown in the host area. The hosts are notified without personal data:
+
+- about privacy requests immediately via the alert channel, as they have to be answered within a legal period →
+  [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel),
+- about general requests according to the notification settings →
+  [WW-NOTIFY-003](notifications.md#ww-notify-003-events-and-frequency).
+
+The hosts handle the messages manually and mark them as done afterwards. When a message is marked as done, it is
+deleted, after a confirmation by the host.

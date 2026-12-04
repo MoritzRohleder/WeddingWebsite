@@ -33,7 +33,7 @@
 | Hidden File | A file the hosts excluded from all galleries and downloads for users. |
 | Legal Notice | The information about who provides the website, consisting of the base legal notice of the developers and an optional extension of the hosts. |
 | Privacy Policy | The information about the processing of personal data, consisting of the base privacy policy of the developers and the privacy information of the hosts. |
-| Privacy Request | A request of a person regarding their personal data, e.g. to delete it, sent to the hosts. |
+| Privacy Request | A message to the hosts regarding personal data, e.g. a request to delete it. |
 | Storage Notice | The notice that informs users about the entries the website stores in their browser. |
 | Accessibility Statement | The information about how the website supports accessibility, maintained by the developers. |
 | Contact Overview | The page that lists all ways to get in contact with the hosts or the developers. |
