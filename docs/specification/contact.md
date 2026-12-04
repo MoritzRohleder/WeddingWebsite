@@ -92,14 +92,15 @@ requests regarding their personal data. The form is opened via the contact overv
 | Field | Required | Description |
 |-------|----------|-------------|
 | Type | Yes | General request, or a privacy request for the access to, the correction or the deletion of personal data |
-| Name | Yes | The name of the sender |
-| E-mail address | Yes | The address to which the hosts send their answer |
+| Name | For privacy requests | The name of the sender |
+| E-mail address | For privacy requests | The address to which the hosts send their answer. For general requests, the form points out that the hosts cannot answer without it |
 | Message | Yes for general requests, otherwise no | The request, e.g. which data a privacy request refers to |
 
 The form is protected against automated submissions in the same way as the RSVP form →
 [WW-RSVP-008](rsvp.md#ww-rsvp-008-spam-protection).
 
-**Handling:** Every message is stored and shown in the host area. The hosts are notified without personal data:
+**Handling:** Every message is stored and shown in the host area, with general requests and privacy requests in
+separate overviews. The hosts are notified without personal data:
 
 - about privacy requests immediately via the alert channel, as they have to be answered within a legal period →
   [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel),

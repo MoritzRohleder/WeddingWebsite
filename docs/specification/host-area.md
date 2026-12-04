@@ -86,7 +86,7 @@ marker with the number of affected items, e.g. the number of quarantined files.
 | Content | Landing page, wish list and FAQ → [Landing Page](landing-page.md), [Wish List](wishlist.md), [FAQ](faq.md) |
 | Media | Upload links, gallery links, files, quarantine and storage → [Media](media.md) |
 | Notifications | Channels and events, alert channel and failed notifications → [Notifications](notifications.md) |
-| Messages | Messages to the hosts → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts) |
+| Messages | General requests and privacy requests in separate overviews → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts) |
 | Legal | Legal notice and privacy information → [Legal](legal.md) |
 | Account | Changing the own password and logging out → [WW-HOST-001](#ww-host-001-access) |
 
