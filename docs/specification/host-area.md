@@ -23,8 +23,9 @@ host area.
 ### WW-HOST-002: Login Protection
 
 After a number of failed login attempts, the affected account is locked for a period of time. The number of attempts
-and the period of time are configured by the operator. During the lock, the login shows a message that the account is
-temporarily locked.
+and the period of time are configured by the operator. Every failed login, also during the lock, shows the same
+message that the login data is incorrect, so that it cannot be recognized whether a user name exists, the password was
+wrong or the account is locked.
 
 ---
 
@@ -72,9 +73,13 @@ the new event becomes the current event and the previous event becomes a past ev
 a notice reminds the hosts to check the legal notice and the privacy information →
 [Legal](legal.md).
 
-**Past Events:** A past event is never made the current event again. Its data, questions and responses are kept and
-can be viewed in the host area, but not changed. Responses of past events can still be deleted, e.g. to handle a
+**Past Events:** The data, questions and responses of a past event are kept and can be viewed in the host area, but
+not changed. Responses of past events can still be deleted, e.g. to handle a
 deletion request → [WW-RSVP-010](rsvp.md#ww-rsvp-010-reviewing-responses).
+
+**Reactivation:** The hosts can make a past event the current event again, as long as its date has not passed in its
+time zone, e.g. if a new event was created by mistake. The previous current event becomes a past event and can be
+reactivated in the same way. After the date of an event has passed, it can no longer be reactivated.
 
 > **Example:** After the civil wedding, the hosts create the event "Church Wedding" with its own date and questions.
 > The responses to the civil wedding remain available as responses of a past event.

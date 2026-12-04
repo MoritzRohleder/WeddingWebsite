@@ -31,10 +31,10 @@ block, it fills the landing page below the header.
 
 | Block Type | Content |
 |------------|---------|
-| Title Image | An image with a heading and a subtitle |
+| Title Image | An image with a heading and an optional subtitle |
 | Key Facts | The hosts, the date and, if defined, the time and the location of the current event, taken from the event data → [WW-HOST-004](host-area.md#ww-host-004-events) |
 | Text | Formatted text with headings, bold and italic text, lists and links |
-| Schedule | A list of entries, each with a time, a description and optionally a location |
+| Schedule | A list of entries, each with a description and optionally a time and a location |
 | Image | An image with an optional caption |
 | Countdown | The remaining time until the event → [WW-LAND-003](#ww-land-003-countdown) |
 | Location and Directions | An address, notes (e.g. on parking) and buttons to open the address as a destination in external map applications → [WW-LAND-004](#ww-land-004-location-and-directions) |

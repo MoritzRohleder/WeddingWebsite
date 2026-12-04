@@ -32,7 +32,8 @@ and that data is deleted by the hosts.
 
 **Used Functions Only:** The base privacy policy only contains the sections of functions that are currently used, e.g.
 the section on the wish list is omitted if the wish list is deactivated, and the section on the contact page is
-omitted if the contact form is not available.
+omitted if the contact form is not available. The RSVP section is contained while the RSVP form is available →
+[WW-RSVP-001](rsvp.md#ww-rsvp-001-rsvp-form) (Availability).
 
 **Information of the Hosts:** The privacy policy includes the information maintained by the hosts →
 [WW-LEGAL-003](#ww-legal-003-privacy-information-of-the-hosts), shown in the language it was written in.
@@ -68,7 +69,9 @@ The website informs users about the data it stores in their browser.
 **Notice:** On the first visit, a notice is shown that lists every entry stored in the browser together with its
 purpose. The notice does not block the use of the website. It is closed with a button to confirm it.
 
-**Stored Entries:** The confirmation of the notice is stored together with the selected language. The notice of the
+**Stored Entries:** The confirmation of the notice is stored together with the selected language. While a page is
+reloaded after a new version, the input of forms is stored temporarily → [General
+Principles](general-principles.md#principles) (New Versions). The notice of the
 public website lists these entries. The notice of the host area additionally lists the login of the hosts.
 
 **No Consent Required:** As the website only stores entries that are necessary for its functions → General

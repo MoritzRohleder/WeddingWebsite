@@ -48,16 +48,18 @@ host is asked to confirm it first (Shared UI Texts: Unsaved changes).
 
 **Concurrent Changes:** If several hosts change the same data at the same time, the change saved last applies.
 
-**New Versions:** If a new version of the website is released while a user is using it, the user is asked to reload
-the page before any input is lost.
+**New Versions:** If a new version of the website is released while a user or host is using it, a notice asks them to
+reload the page. The notice does not force the reload, so that a form can be completed first. If the page is reloaded,
+the input of forms is kept in the browser and restored afterwards, as far as the fields still exist. Files selected for
+an upload cannot be restored and have to be selected again.
 
 **System Invariants:** The following statements always hold true:
 
 - A submitted or edited response is stored before anyone is notified about it.
 - A response always covers at least one guest, and every guest is either attending or not attending.
 - Each edit link refers to exactly one response.
-- Once the first event has been created, there is always exactly one current event. A past event never becomes the
-  current event again.
+- Once the first event has been created, there is always exactly one current event. A past event only becomes the
+  current event again if its date has not passed.
 - The landing page always shows the name of the current event and exactly one key facts block.
 - Every response and every question belongs to exactly one event.
 - The response deadline of an event is never after the date of the event.
@@ -231,6 +233,7 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
+| Default values and allowed ranges of all settings of the operator and the hosts (e.g. file sizes, limits, retries, schedules, periods), specified in a separate file. | To be defined |
 
 ### External To Dos
 

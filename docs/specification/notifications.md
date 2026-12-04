@@ -28,7 +28,8 @@ not used.
 **Secrets:** Passwords and webhooks are stored encrypted and are never shown in full again after they have been
 saved.
 
-**Test Message:** For each channel, the host can send a test message to check the configuration. The result
+**Test Message:** For each channel, including the alert channel →
+[WW-NOTIFY-005](#ww-notify-005-alert-channel), the host can send a test message to check the configuration. The result
 of the test is shown immediately.
 
 ---
@@ -78,13 +79,18 @@ Alerts (e.g. malware findings) are not part of these settings and are always not
 
 **Schedule:** The host defines when summaries are sent: the time of day for daily summaries, additionally
 the day of the week for weekly summaries and the day of the month for monthly summaries. If the day of the month
-does not exist in a month, the summary is sent on the last day of that month. The schedule is evaluated in the time
-zone of the current event → [WW-HOST-004](host-area.md#ww-host-004-events).
+does not exist in a month, the summary is sent on the last day of that month.
+
+**One Event per Summary:** Every summary relates to exactly one event and only contains what happened in this event,
+e.g. the responses of the event or the files uploaded via its upload links. If something happened in several events
+within a period, a separate summary is sent for each of them. The schedule of a summary is evaluated in the time zone of
+its event → [WW-HOST-004](host-area.md#ww-host-004-events). General requests to the hosts belong to the event that was
+current when they were sent.
 
 **Content of a Response Summary:**
 
 - the number of new and of changed responses within the period,
-- the current number of attending guests and of guests not attending of the current event,
+- the current number of attending guests and of guests not attending of the event,
 - a link to the responses in the host area.
 
 **Content of an Upload Summary:**
@@ -92,8 +98,8 @@ zone of the current event → [WW-HOST-004](host-area.md#ww-host-004-events).
 - the number of uploaded files within the period, and how many of them were moved to the quarantine,
 - a link to the media in the host area.
 
-**Empty Summaries:** If no event occurred within the period, a summary is sent anyway, stating that nothing new has
-happened, so that it is clear that the notifications are working.
+**Empty Summaries:** If no event occurred within the period, a summary for the current event is sent anyway, stating
+that nothing new has happened, so that it is clear that the notifications are working.
 
 ---
 
@@ -107,7 +113,8 @@ independent of the other recipients and settings.
 
 **Alerts:**
 
-- malware findings → [WW-MEDIA-006](media.md#ww-media-006-malware-scan-and-quarantine),
+- malware findings and files that are pending for too long →
+  [WW-MEDIA-006](media.md#ww-media-006-malware-scan-and-quarantine),
 - storage warnings and rejected uploads due to full storage → [WW-MEDIA-011](media.md#ww-media-011-storage),
 - privacy requests → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts).
 

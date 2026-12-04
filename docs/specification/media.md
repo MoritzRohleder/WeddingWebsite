@@ -52,7 +52,8 @@ mandatory checkbox. The information text states that
 - location data is removed from uploaded files → [WW-MEDIA-007](#ww-media-007-metadata),
 
 and links the privacy policy. With the checkbox, the user confirms to agree and to have the right to share the files.
-The consent is requested once per visit of the upload page, not per file.
+The consent is requested for every upload process, i.e. once for all files selected and uploaded together, not per
+file.
 
 **Uploader Name:** The user can optionally enter a name, which is stored with the uploaded files and shown in the
 gallery → [WW-MEDIA-009](#ww-media-009-gallery). Without a name, the files are uploaded anonymously.
@@ -121,7 +122,9 @@ Every uploaded file is scanned for malware after the upload has been completed. 
 | Quarantined | Malware was found, or the file exceeded a limit of the scan |
 
 **Processing:** Only files with the status clean are processed (e.g. previews are generated), shown in galleries and
-included in downloads for users. Files with the status pending are scanned again later.
+included in downloads for users. Files with the status pending are scanned again later. If a file is still pending
+after a period configured by the hosts, the hosts are notified via the alert channel →
+[WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel).
 
 **Quarantine:** If a file is quarantined, the hosts are notified immediately via the alert channel →
 [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel). In the host area, the hosts can review a quarantined

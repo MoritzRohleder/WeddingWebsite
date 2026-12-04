@@ -8,7 +8,7 @@
 | Operator | The person who runs the website on a server and configures it outside of the host area. |
 | Event | An occasion the website is used for, e.g. a civil wedding, with its own data, questions and responses. |
 | Current Event | The event the public website currently relates to. There is always exactly one current event. |
-| Past Event | An event that was replaced by a new event. Its data is kept, but cannot be changed. |
+| Past Event | An event that was replaced by another event. Its data is kept, but cannot be changed. It can become the current event again as long as its date has not passed. |
 | Response | The answer to the invitation for one or more guests, submitted via the RSVP form. |
 | Guest | A person named in a response. For each guest, the response states whether the guest attends. |
 | Edit Link | A link that refers uniquely to one response and allows editing it until the response deadline. |

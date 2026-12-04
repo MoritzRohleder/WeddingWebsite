@@ -209,8 +209,8 @@ opened before, it is rejected with the same notice. The input in the form is kep
 
 As the RSVP form is public, it is protected against automated submissions:
 
-- The form contains a field that is invisible to users. A submission that fills this field is rejected without
-  notice to the sender.
+- The form contains a field that is invisible to users. A submission that fills this field is rejected, but the
+  sender sees the usual confirmation, so that automated senders do not notice the rejection.
 - The number of submissions from the same origin within a period of time is limited. Submissions beyond the limit
   are rejected with a notice to try again later. The limit and the period of time are configured by the operator.
 
