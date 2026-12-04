@@ -197,7 +197,6 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Navigation and page structure: header with menu and language switcher, footer with links (e.g. contact, privacy policy) | To be defined |
 | Shared UI texts that appear in several places (e.g. error messages) | To be defined |
 
 ### External To Dos

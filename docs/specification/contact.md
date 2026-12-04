@@ -12,8 +12,8 @@ website. It is a service of the developers and not related to the hosts or the e
 **Purpose:** The contact page states clearly that it is a service of the developers of the website and not related
 to the hosts. Questions about the event are referred to the hosts and the FAQ.
 
-**Access:** The contact page is not part of the navigation. It is linked from the privacy policy and the legal
-notice.
+**Access:** The contact page is opened via the contact overview →
+[WW-PAGE-004](page-structure.md#ww-page-004-contact-overview).
 
 **Form:**
 

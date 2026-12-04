@@ -35,6 +35,9 @@
 | Privacy Policy | The information about the processing of personal data, consisting of the base privacy policy of the developers and the privacy information of the hosts. |
 | Privacy Request | A request of a person regarding their personal data, e.g. to delete it, sent to the hosts. |
 | Storage Notice | The notice that informs users about the entries the website stores in their browser. |
+| Accessibility Statement | The information about how the website supports accessibility, maintained by the developers. |
+| Contact Overview | The page that lists all ways to get in contact with the hosts or the developers. |
+| Link Page | A page that is only opened via a link, e.g. the upload page, the gallery or the editing of a response. |
 | Notification Channel | A way to notify the hosts, either e-mail or Discord, with a list of recipients. |
 | Summary | A notification that combines all events of a period (day, week or month). |
 | Alert Channel | The recipients that are always notified immediately about alerts, e.g. malware findings or storage warnings, independent of other settings. |

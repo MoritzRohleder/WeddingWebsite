@@ -1,8 +1,8 @@
 # Legal
 
 The website provides a legal notice and a privacy policy, both consisting of a base part maintained by the developers
-and an extension maintained by the hosts. Users can send privacy requests to the hosts, and they are informed about the
-data the website stores in their browser.
+and an extension maintained by the hosts, as well as an accessibility statement. Users can send privacy requests to
+the hosts, and they are informed about the data the website stores in their browser.
 
 The legal information of the hosts is maintained for the whole website and not per event → see
 [WW-HOST-004](host-area.md#ww-host-004-events).
@@ -37,8 +37,8 @@ omitted if the contact form is not available.
 **Information of the Hosts:** The privacy policy includes the information maintained by the hosts →
 [WW-LEGAL-003](#ww-legal-003-privacy-information-of-the-hosts), shown in the language it was written in.
 
-**Privacy Requests:** The privacy policy links the form for privacy requests →
-[WW-LEGAL-004](#ww-legal-004-privacy-requests).
+**Privacy Requests:** The privacy policy refers to the contact overview for privacy requests →
+[WW-PAGE-004](page-structure.md#ww-page-004-contact-overview).
 
 ---
 
@@ -67,7 +67,8 @@ be activated → [WW-RSVP-001](rsvp.md#ww-rsvp-001-rsvp-form), [WW-MEDIA-001](me
 [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel)*
 
 Users can send requests regarding their personal data to the hosts, e.g. to request access to, the correction or the
-deletion of their data.
+deletion of their data. The form is opened via the contact overview →
+[WW-PAGE-004](page-structure.md#ww-page-004-contact-overview).
 
 **Form:**
 
@@ -100,3 +101,12 @@ public website lists these entries. The notice of the host area additionally lis
 
 **No Consent Required:** As the website only stores entries that are necessary for its functions → General
 Principles (No Tracking), the notice informs and does not ask for consent.
+
+---
+
+### WW-LEGAL-006: Accessibility Statement
+
+The website always shows an accessibility statement, which is maintained by the developers in the repository and
+translated into all languages of the user interface. It describes how the website supports accessibility, e.g. by
+alternative texts for images, and refers to the contact overview for reporting barriers →
+[WW-PAGE-004](page-structure.md#ww-page-004-contact-overview).
