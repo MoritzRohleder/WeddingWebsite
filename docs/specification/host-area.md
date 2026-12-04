@@ -78,8 +78,9 @@ not changed. Responses of past events can still be deleted, e.g. to handle a
 deletion request → [WW-RSVP-010](rsvp.md#ww-rsvp-010-reviewing-responses).
 
 **Reactivation:** The hosts can make a past event the current event again, as long as its date has not passed in its
-time zone, e.g. if a new event was created by mistake. The previous current event becomes a past event and can be
-reactivated in the same way. After the date of an event has passed, it can no longer be reactivated.
+time zone, e.g. if a new event was created by mistake. The reactivation has to be confirmed. The previous current event
+becomes a past event and can be reactivated in the same way. After the date of an event has passed, it can no longer be
+reactivated.
 
 > **Example:** After the civil wedding, the hosts create the event "Church Wedding" with its own date and questions.
 > The responses to the civil wedding remain available as responses of a past event.

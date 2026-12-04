@@ -26,9 +26,10 @@ extends the base legal notice. It is shown in the language it was written in.
 
 **Base Privacy Policy:** The website always shows a base privacy policy, which is maintained by the developers in the
 repository and translated into all languages of the user interface. It contains all information that can be given
-without the operator and the hosts, e.g. which data is processed by which function, for which purpose, and which data
-is passed on to third parties under which conditions. It states that the website does not delete data automatically
-and that data is deleted by the hosts.
+without the operator and the hosts, e.g. which data is processed by which function, for which purpose, and which data is
+passed on to third parties under which conditions. It states that the website does not delete data automatically, except
+for privacy requests three years after they were handled →
+[WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts), and that all other data is deleted by the hosts.
 
 **Used Functions Only:** The base privacy policy only contains the sections of functions that are currently used, e.g.
 the section on the wish list is omitted if the wish list is deactivated, and the section on the contact page is

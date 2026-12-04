@@ -117,5 +117,8 @@ separate overviews. The hosts are notified without personal data:
 - about general requests according to the notification settings →
   [WW-NOTIFY-003](notifications.md#ww-notify-003-events-and-frequency).
 
-The hosts handle the messages manually and mark them as done afterwards. When a message is marked as done, it is
-deleted, after a confirmation by the host.
+The hosts handle the messages manually and mark them as done afterwards, after a confirmation.
+
+- **General requests** are deleted when they are marked as done.
+- **Privacy requests** are kept as done, so that the hosts can prove how they were handled. The hosts can delete them
+  manually at any time. Three years after a privacy request was marked as done, it is deleted automatically.
