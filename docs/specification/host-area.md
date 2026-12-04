@@ -30,8 +30,13 @@ temporarily locked.
 
 ### WW-HOST-003: Session Timeout
 
-A host is logged out automatically after a period without activity, which is configured by the operator. Shortly
-before the session expires, a notice is shown with the option to stay logged in.
+A host is logged out automatically after a period without activity, which is configured by the operator.
+
+**Activity:** Every interaction of the host with the host area counts as activity, e.g. typing, clicking or opening a
+page.
+
+**Warning:** Shortly before the session expires, a notice is shown with the option to stay logged in. Selecting it
+counts as activity and restarts the period.
 
 ---
 

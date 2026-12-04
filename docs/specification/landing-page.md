@@ -37,7 +37,7 @@ block, it fills the landing page below the header.
 | Schedule | A list of entries, each with a time, a description and optionally a location |
 | Image | An image with an optional caption |
 | Countdown | The remaining time until the event → [WW-LAND-003](#ww-land-003-countdown) |
-| Location and Directions | An address, notes (e.g. on parking) and a link to open the address in an external map → [WW-LAND-004](#ww-land-004-location-and-directions) |
+| Location and Directions | An address, notes (e.g. on parking) and buttons to open the address as a destination in external map applications → [WW-LAND-004](#ww-land-004-location-and-directions) |
 
 **Managing Blocks:** The hosts can create, change, reorder, show, hide and delete content blocks, except for the
 restrictions of the key facts block. Hidden blocks are not shown to users.
@@ -56,17 +56,23 @@ restrictions of the key facts block. Hidden blocks are not shown to users.
 The countdown shows the remaining time until the date and, if defined, the time of the current event, in the time
 zone of the event. If no time is defined, it counts down to the beginning of the day.
 
-- On the day of the event, the countdown shows a notice that the day has come instead of the remaining time.
-- After the day of the event, the countdown is hidden automatically.
+**Remaining Time:** The remaining time is the same for all users, regardless of the time zone of their device. It is
+calculated with the time of the server, so that a wrong clock of the device does not distort the countdown.
+
+- On the day of the event in the time zone of the event, the countdown shows a notice that the day has come instead
+  of the remaining time.
+- After the day of the event in the time zone of the event, the countdown is hidden automatically.
 
 ---
 
 ### WW-LAND-004: Location and Directions
 
-The block shows an address, optional notes and a link that opens the address in an external map application.
+The block shows an address, optional notes and buttons that open the address as a destination for route planning in
+Google Maps and in Apple Maps. The buttons are external links → [General Principles](general-principles.md#principles)
+(External Links). The address is only passed to the map application when the user selects a button.
 
-Maps of third parties are never embedded in the website, as they would transfer data of users to third parties when
-the page is loaded.
+Maps of third parties are never embedded in the website, as loading them would transfer data of users (e.g. the IP
+address) to third parties when the page is loaded.
 
 ---
 

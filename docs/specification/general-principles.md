@@ -1,6 +1,7 @@
 # General Principles
 
-The following principles apply to the whole application, unless a requirement defines otherwise.
+The following principles apply to the whole application. Requirements never deviate from them. If a requirement
+needs a different behavior, the principle itself is changed.
 
 ## Principles
 
@@ -62,7 +63,7 @@ the page before any input is lost.
 - The RSVP form is only available if the alert channel has at least one recipient and the required privacy
   information of the hosts is filled.
 - The alert channel has at least one recipient while responses or uploaded files are stored.
-- Privacy requests can only be sent while the website processes personal data of users.
+- Privacy requests can only be sent while the alert channel has at least one recipient.
 - The base legal notice and the base privacy policy are always shown.
 - Only files with the scan status clean are processed, shown in galleries or included in downloads for users.
 - Hidden files are never shown in galleries or included in downloads for users.
@@ -251,4 +252,6 @@ Ideas that may be specified and implemented later. They are not part of the curr
 | Categories for the wish list | Wish list items can be grouped into categories (WW-WISH-002). |
 | Categories for the FAQ | FAQ entries can be grouped into categories (WW-FAQ-001). |
 | Verification of external links | External links are checked for safety by a service when they are saved and regularly afterwards. Links that could not be verified are opened only after a warning (General Principles: External Links). |
+| Embedded map with consent | The location block shows an embedded map of a third party, which is only loaded after the user agreed to it, e.g. via a "Load map" button. The consent is stored in the browser and can be withdrawn. Requires an exception from the principle No Tracking. Alternative to "Static map image", only one of the two is implemented; which one has to be decided (WW-LAND-004). |
+| Static map image | When the hosts save the location block, the website generates a static map image of the address once, e.g. from OpenStreetMap with attribution, and delivers it itself, so that no data of users is transferred to third parties. Alternative to "Embedded map with consent", only one of the two is implemented; which one has to be decided (WW-LAND-004). |
 | Contact service of the developers | A central service operated by the developers receives the messages of the contact pages of all installations and transmits them to GitHub, so that operators no longer need their own access to GitHub (WW-CONTACT-002). |

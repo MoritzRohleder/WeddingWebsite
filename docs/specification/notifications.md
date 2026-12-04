@@ -113,7 +113,8 @@ independent of the other recipients and settings.
 **Recipients:** The alert channel consists of a list of e-mail addresses and a list of Discord webhooks. Together,
 the lists must contain at least one entry as soon as the website processes personal data of users: before the RSVP
 form becomes available → [WW-RSVP-001](rsvp.md#ww-rsvp-001-rsvp-form) and before an upload link can be created or
-activated → [WW-MEDIA-001](media.md#ww-media-001-upload-links). This ensures that every privacy request is notified →
+activated → [WW-MEDIA-001](media.md#ww-media-001-upload-links). Privacy requests can only be sent while the alert
+channel has a recipient, so that every privacy request is notified →
 [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts).
 
 **Notification:** Alerts are always notified immediately to all recipients of the alert channel. They cannot be
