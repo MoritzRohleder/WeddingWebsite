@@ -221,3 +221,4 @@ Ideas that may be specified and implemented later. They are not part of the curr
 | Categories for the wish list | Wish list items can be grouped into categories (WW-WISH-002). |
 | Categories for the FAQ | FAQ entries can be grouped into categories (WW-FAQ-001). |
 | Verification of external links | External links are checked for safety by a service when they are saved and regularly afterwards. Links that could not be verified are opened only after a warning (General Principles: External Links). |
+| Contact service of the developers | A central service operated by the developers receives the messages of the contact pages of all installations and transmits them to GitHub, so that operators no longer need their own access to GitHub (WW-CONTACT-002). |

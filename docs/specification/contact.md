@@ -26,9 +26,10 @@ notice.
 **Spam Protection:** The form is protected against automated submissions in the same way as the RSVP form →
 [WW-RSVP-008](rsvp.md#ww-rsvp-008-spam-protection).
 
-**Availability:** If the website is not able to transmit messages to the developers, e.g. because the access to
-GitHub is not configured by the operator, the contact page shows a notice that the contact form is not available and
-refers to the repository of the project.
+**Availability:** The form is only shown if the operator has configured the access to GitHub →
+[WW-CONTACT-002](#ww-contact-002-transmission). Otherwise, the contact page shows the purpose and links to GitHub
+instead of the form: to the discussions for problems with the website and other requests, and to the private
+vulnerability reporting for security issues. Using these links requires a GitHub account.
 
 ---
 
@@ -48,8 +49,12 @@ the e-mail address will be publicly visible in the repository of the project. Th
 sending. After the request has been concluded, the developers remove the e-mail address from the discussion
 manually.
 
-**Failures:** If the transmission fails, it is retried. If it still fails, the user sees a notice that the message
-could not be sent and should be sent again later. The entered message remains in the form.
+**Access:** The operator configures the access to GitHub. The access only allows creating discussions and private
+vulnerability reports in the repository of the project.
+
+**Failures:** If the transmission fails, the user sees a notice that the message could not be sent, with the
+recommendation to try again later or to use GitHub directly, and a link to the discussions or the private
+vulnerability reporting, depending on the selected category.
 
 ---
 
