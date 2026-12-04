@@ -106,7 +106,8 @@ independent of the other recipients and settings.
 **Alerts:**
 
 - malware findings → [WW-MEDIA-006](media.md#ww-media-006-malware-scan-and-quarantine),
-- storage warnings and rejected uploads due to full storage → [WW-MEDIA-011](media.md#ww-media-011-storage).
+- storage warnings and rejected uploads due to full storage → [WW-MEDIA-011](media.md#ww-media-011-storage),
+- privacy requests → [WW-LEGAL-004](legal.md#ww-legal-004-privacy-requests).
 
 **Recipients:** The alert channel consists of a list of e-mail addresses and a list of Discord webhooks. Together,
 the lists must contain at least one entry, before an upload link can be created or activated →

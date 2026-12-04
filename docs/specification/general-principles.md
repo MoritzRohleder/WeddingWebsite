@@ -32,6 +32,10 @@ WW-HOST-004.
 guests is never passed on to third parties, unless the user explicitly confirms it for a single request, e.g. when
 sending a public message via the contact page → WW-CONTACT-002.
 
+**No Tracking:** The website does not use analytics or tracking services and does not load content from third parties,
+e.g. fonts are delivered by the website itself and maps are not embedded. It only stores entries in the browser that
+are necessary for its functions → WW-LEGAL-005.
+
 **External Links:** Links entered by the hosts that lead to other websites (e.g. in the wish list, the FAQ or text
 blocks) are always opened in a new tab. Before such a link is opened, a notice shows the domain of the target website
 and asks the user to confirm leaving the website. No information about the user is passed to the target website.
@@ -53,7 +57,10 @@ the page before any input is lost.
 - A question with answers is never deleted.
 - A question never depends on itself, directly or via other questions.
 - Notifications never contain personal data of users or guests.
-- An upload link can only be active if the alert channel has at least one recipient.
+- An upload link can only be active if the alert channel has at least one recipient and the required privacy
+  information of the hosts is filled.
+- The RSVP form is only available if the required privacy information of the hosts is filled.
+- The base legal notice and the base privacy policy are always shown.
 - Only files with the scan status clean are processed, shown in galleries or included in downloads for users.
 - Hidden files are never shown in galleries or included in downloads for users.
 - Location data of uploaded files is never stored or delivered.
@@ -190,8 +197,6 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Privacy policy: page describing the processing of personal data of users and guests | To be defined |
-| Legal notice: whether a legal notice (Impressum) is required and how it is provided | To be defined |
 | Navigation and page structure: header with menu and language switcher, footer with links (e.g. contact, privacy policy) | To be defined |
 | Shared UI texts that appear in several places (e.g. error messages) | To be defined |
 

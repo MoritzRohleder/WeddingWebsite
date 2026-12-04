@@ -22,6 +22,7 @@ architecture looks the way it does is documented in the [architecture decision r
 | [Wish List](wishlist.md) | Gift ideas for inspiration | `WW-WISH-NNN` |
 | [FAQ](faq.md) | Frequently asked questions | `WW-FAQ-NNN` |
 | [Contact](contact.md) | Contact to the developers of the website and `security.txt` | `WW-CONTACT-NNN` |
+| [Legal](legal.md) | Legal notice, privacy policy, privacy requests and storage notice | `WW-LEGAL-NNN` |
 | [Host Area](host-area.md) | Access, events, structure and dashboard of the host area | `WW-HOST-NNN` |
 | [Media](media.md) | Uploading, scanning, releasing and managing photos and videos | `WW-MEDIA-NNN` |
 

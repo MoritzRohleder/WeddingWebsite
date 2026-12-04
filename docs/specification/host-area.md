@@ -61,7 +61,9 @@ event when they log in. Until then, the public website only shows a notice that 
 **New Event:** The hosts can create a new event. The new event starts without data: all fields have to be entered
 and it has no questions, no responses, no content blocks of the landing page except for the key facts block →
 [WW-LAND-002](landing-page.md#ww-land-002-content-blocks), no wish list items and no FAQ entries. When it is created,
-the new event becomes the current event and the previous event becomes a past event.
+the new event becomes the current event and the previous event becomes a past event. After creating a new event,
+a notice reminds the hosts to check the legal notice and the privacy information →
+[Legal](legal.md).
 
 **Past Events:** A past event is never made the current event again. Its data, questions and responses are kept and
 can be viewed in the host area, but not changed → [WW-RSVP-010](rsvp.md#ww-rsvp-010-reviewing-responses).
@@ -84,6 +86,7 @@ marker with the number of affected items, e.g. the number of quarantined files.
 | Content | Landing page, wish list and FAQ → [Landing Page](landing-page.md), [Wish List](wishlist.md), [FAQ](faq.md) |
 | Media | Upload links, gallery links, files, quarantine and storage → [Media](media.md) |
 | Notifications | Channels and events, alert channel and failed notifications → [Notifications](notifications.md) |
+| Legal | Legal notice, privacy information and privacy requests → [Legal](legal.md) |
 | Account | Changing the own password and logging out → [WW-HOST-001](#ww-host-001-access) |
 
 ---
@@ -99,5 +102,6 @@ The dashboard is the start page of the host area and shows the key figures of th
 - **Media:** the number of uploaded files, and how many of them are pending or quarantined,
 - **Storage:** the used storage in relation to the storage limit and the warning threshold →
   [WW-MEDIA-011](media.md#ww-media-011-storage),
-- **Required Actions:** quarantined files, failed notifications and a missing alert channel recipient, each with a
+- **Required Actions:** quarantined files, failed notifications, open privacy requests, a missing alert channel
+  recipient and missing required privacy information, each with a
   link to the corresponding page.

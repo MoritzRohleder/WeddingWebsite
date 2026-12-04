@@ -33,6 +33,10 @@ changes.
 
 **Response Deadline:** The response deadline is shown in the form → [WW-RSVP-007](#ww-rsvp-007-response-deadline).
 
+**Availability:** The RSVP form is only available if the required privacy information of the hosts is filled →
+[WW-LEGAL-003](legal.md#ww-legal-003-privacy-information-of-the-hosts). Otherwise, users see a notice that responses
+are not possible yet.
+
 > **Example:** A family responds for three guests. The parents are marked as attending, the son is marked as not
 > attending. The question "Which menu do you choose?" is asked per guest for attending guests and is therefore shown
 > for both parents, but not for the son.

@@ -22,7 +22,8 @@ Users upload media via upload links. The hosts manage the upload links in the ho
 can still be activated, deactivated, regenerated and their files can be downloaded.
 
 **Prerequisite:** An upload link can only be created or activated if the alert channel has at least one recipient
-→ [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel).
+→ [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel), and the required privacy information of the hosts is
+filled → [WW-LEGAL-003](legal.md#ww-legal-003-privacy-information-of-the-hosts).
 
 **Activation:** An upload link is active or inactive. Only the hosts activate and deactivate upload links. An
 inactive upload link shows a notice that uploads are currently not possible.

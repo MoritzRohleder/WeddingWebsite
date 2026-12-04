@@ -31,6 +31,10 @@
 | Scan Status | The result of the malware scan of a file: pending, clean or quarantined. |
 | Quarantine | The area in which files with malware findings are kept until the hosts delete or release them. |
 | Hidden File | A file the hosts excluded from all galleries and downloads for users. |
+| Legal Notice | The information about who provides the website, consisting of the base legal notice of the developers and an optional extension of the hosts. |
+| Privacy Policy | The information about the processing of personal data, consisting of the base privacy policy of the developers and the privacy information of the hosts. |
+| Privacy Request | A request of a person regarding their personal data, e.g. to delete it, sent to the hosts. |
+| Storage Notice | The notice that informs users about the entries the website stores in their browser. |
 | Notification Channel | A way to notify the hosts, either e-mail or Discord, with a list of recipients. |
 | Summary | A notification that combines all events of a period (day, week or month). |
 | Alert Channel | The recipients that are always notified immediately about alerts, e.g. malware findings or storage warnings, independent of other settings. |
