@@ -9,7 +9,7 @@ the agent-specific file takes precedence for that agent.
 ## Project Overview
 
 A self-hosted wedding website: landing page, RSVP form with configurable questions, gift wish list, FAQ,
-photo and video sharing via QR code and a hidden administration area. Guests do not need an account.
+photo and video sharing via QR code and a hidden host area. Guests do not need an account.
 
 See the [README](README.md) for features, tech stack and architecture.
 

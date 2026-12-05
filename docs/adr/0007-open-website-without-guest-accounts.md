@@ -9,33 +9,33 @@ decision-makers: MoritzRohleder
 ## Context and Problem Statement
 
 About 50 guests use the website to read information, respond to the invitation and upload photos and videos. Many
-guests are not experienced with technology. The administrator maintains the content in a protected administration
+guests are not experienced with technology. The host maintains the content in a protected host
 area. A guest list is not to be maintained on the website.
 
-How do guests access the website, and how is the administration area protected?
+How do guests access the website, and how is the host area protected?
 
 ## Decision Drivers
 
 - Guests should be able to use the website without any barrier.
 - No guest list should have to be maintained on the website.
 - As little personal data as possible should be stored.
-- The administration area must be protected reliably.
+- The host area must be protected reliably.
 
 ## Considered Options
 
 - Accounts for guests
 - Personal invitation codes per household
-- Open website, login only for the administrator
+- Open website, login only for the host
 
 ## Decision Outcome
 
-Chosen option: "Open website, login only for the administrator", because it has no barrier for the guests and
+Chosen option: "Open website, login only for the host", because it has no barrier for the guests and
 requires no guest list.
 
 - All public pages can be used without login.
-- The administration area is not linked on the website and is protected by a login. Its URL is not considered a
+- The host area is not linked on the website and is protected by a login. Its URL is not considered a
   security measure.
-- Uploading and viewing media is possible via separate secret links (e.g. as QR code) that the administrator can
+- Uploading and viewing media is possible via separate secret links (e.g. as QR code) that the host can
   regenerate and deactivate.
 
 ### Consequences
@@ -51,8 +51,8 @@ requires no guest list.
 
 ### Confirmation
 
-Only the endpoints under `/api/admin` require a login. The security configuration and its tests confirm that all
-administration endpoints are protected.
+Only the endpoints under `/api/host` require a login. The security configuration and its tests confirm that all
+host endpoints are protected.
 
 ## Pros and Cons of the Options
 
@@ -69,7 +69,7 @@ administration endpoints are protected.
 - Bad, because a guest list with households has to be maintained on the website.
 - Bad, because codes have to be printed on the invitations and can be lost.
 
-### Open website, login only for the administrator
+### Open website, login only for the host
 
 - Good, because there is no barrier for the guests.
 - Good, because no guest list is needed.

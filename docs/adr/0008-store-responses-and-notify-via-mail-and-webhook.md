@@ -16,7 +16,7 @@ How are responses processed and how is the couple notified?
 ## Decision Drivers
 
 - No response may get lost.
-- The administrator needs an overview and an export of all responses.
+- The host needs an overview and an export of all responses.
 - The couple should be notified quickly about new responses.
 - The effort for operation and implementation should be low.
 
@@ -42,7 +42,7 @@ ensures that no response gets lost, while the notifications inform the couple on
 ### Consequences
 
 - Good, because responses are never lost, even if a notification fails.
-- Good, because the administration area can show an overview, statistics and an export of all responses.
+- Good, because the host area can show an overview, statistics and an export of all responses.
 - Good, because further notification channels can be added behind the common interface.
 - Bad, because the application depends on an external mail provider.
 - Bad, because the webhook URL and the SMTP credentials are secrets that have to be managed.

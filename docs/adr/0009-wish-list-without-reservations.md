@@ -9,7 +9,7 @@ decision-makers: MoritzRohleder
 ## Context and Problem Statement
 
 The website contains a wish list that gives guests inspiration for gifts. Originally, guests should be able to
-reserve an item, so that it is not bought twice, while the administrator should not see the reservations. As the
+reserve an item, so that it is not bought twice, while the host should not see the reservations. As the
 website is open and guests are not identified (see [ADR-0007](0007-open-website-without-guest-accounts.md)), a
 reservation cannot be assigned to a guest.
 
@@ -18,7 +18,7 @@ Can guests reserve items of the wish list?
 ## Decision Drivers
 
 - The wish list should give guests inspiration.
-- Reservations must not be visible to the administrator.
+- Reservations must not be visible to the host.
 - Guests are not identified on the website.
 - Misuse (e.g. reserving items for fun) should be prevented.
 
