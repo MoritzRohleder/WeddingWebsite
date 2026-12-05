@@ -50,8 +50,9 @@ host is asked to confirm it first (Shared UI Texts: Unsaved changes).
 
 **New Versions:** If a new version of the website is released while a user or host is using it, a notice asks them to
 reload the page. The notice does not force the reload, so that a form can be completed first. If the page is reloaded,
-the input of forms is kept in the browser and restored afterwards, as far as the fields still exist. Files selected for
-an upload cannot be restored and have to be selected again.
+the input of forms is kept in the browser and restored afterwards, as far as the fields still exist. Passwords,
+webhooks and other secrets are never stored in the browser and have to be entered again. Files selected for an upload
+cannot be restored and have to be selected again.
 
 **System Invariants:** The following statements always hold true:
 

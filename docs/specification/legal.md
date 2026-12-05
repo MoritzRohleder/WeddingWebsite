@@ -31,10 +31,9 @@ passed on to third parties under which conditions. It states that the website do
 for privacy requests three years after they were handled →
 [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts), and that all other data is deleted by the hosts.
 
-**Used Functions Only:** The base privacy policy only contains the sections of functions that are currently used, e.g.
-the section on the wish list is omitted if the wish list is deactivated, and the section on the contact page is
-omitted if the contact form is not available. The RSVP section is contained while the RSVP form is available →
-[WW-RSVP-001](rsvp.md#ww-rsvp-001-rsvp-form) (Availability).
+**All Functions:** The base privacy policy always contains the sections of all functions of the website, regardless
+of whether they are currently used, so that data that is still stored is always explained. The hosts describe how they
+use the functions in their own privacy information → [WW-LEGAL-003](#ww-legal-003-privacy-information-of-the-hosts).
 
 **Information of the Hosts:** The privacy policy includes the information maintained by the hosts →
 [WW-LEGAL-003](#ww-legal-003-privacy-information-of-the-hosts), shown in the language it was written in.
