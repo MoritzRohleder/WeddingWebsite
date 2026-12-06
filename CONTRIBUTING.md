@@ -87,7 +87,7 @@ Commit messages follow the [Conventional Commits](https://www.conventionalcommit
 ```
 
 - The **type** is mandatory and followed by the optional scope, an optional `!` and a colon and space.
-- The **scope** is a noun describing the affected part of the codebase, e.g. `rsvp`, `upload` or `admin`.
+- The **scope** is a noun describing the affected part of the codebase, e.g. `rsvp`, `upload` or `host`.
 - The **description** is written in lowercase, in the imperative mood and without a period at the end
   (e.g. `add`, not `added` or `adds`).
 - The **body** is optional, free-form and begins one blank line after the description.
@@ -130,7 +130,7 @@ feat(rsvp): add configurable questions
 ### Breaking Changes
 
 As frontend and backend are always released together, changes of the internal API between them are
-**not** breaking changes. A change is breaking if it requires an action from users or administrators of
+**not** breaking changes. A change is breaking if it requires an action from users or hosts of
 the website or breaks something that was working before, for example:
 
 | Area | Example |
@@ -145,7 +145,7 @@ Breaking changes are marked in two ways:
 
 1. A `!` directly before the colon in the type/scope prefix (mandatory), so the breaking change is
    visible in every commit list.
-2. A `BREAKING CHANGE:` footer (mandatory), describing what users or administrators have to do.
+2. A `BREAKING CHANGE:` footer (mandatory), describing what users or hosts have to do.
    The token has to be written in uppercase. `BREAKING-CHANGE:` is a synonym.
 
 ```
@@ -163,7 +163,7 @@ Regenerate and reprint all upload QR codes.
 
 1. Create a branch following the [branch names](#branch-names) convention.
 2. Make your changes and add an entry to the [Changelog](#changelog) if the change is noticeable for users
-   or administrators of the website, or if it changes one of the project documents (e.g. the README,
+   or hosts of the website, or if it changes one of the project documents (e.g. the README,
    these Contributing Guidelines, the Code of Conduct or the Security Policy).
 3. Open a pull request into the base branch of your branch type (usually `develop`).
    - The **title** follows the [Conventional Commits](#commit-messages) format, as it becomes the commit
@@ -176,7 +176,7 @@ Regenerate and reprint all upload QR codes.
    ```
    Title:        feat(rsvp): add configurable questions
 
-   Description:  Adds the possibility for the administrator to define the questions of the RSVP form.
+   Description:  Adds the possibility for the host to define the questions of the RSVP form.
                  Supported question types are text, yes/no, single choice, multiple choice and number.
 
                  Closes #12
@@ -225,7 +225,7 @@ Entries of [breaking changes](#breaking-changes) are prefixed with `**BREAKING:*
 `* **BREAKING:** Upload links now use the format /u/{token}`.
 Besides changes of the application, changes of the project documents (e.g. the README, these Contributing
 Guidelines, the Code of Conduct or the Security Policy) are documented as well.
-Architecture decision records (ADRs) do not require a changelog entry.
+Architecture decision records (ADRs) and changes of the functional specification do not require a changelog entry.
 
 ---
 
@@ -238,11 +238,12 @@ Releases are planned and executed by the maintainer only. Each release is tracke
 2. The `[Unreleased]` section of the changelog is renamed to the new version with the release date.
    A new, empty `## [Unreleased]` section is added above it and the comparison links at the end of the
    changelog are updated.
-3. The release branch is merged into `master` and back into `develop`.
-4. A GitHub release is created as a **draft** with the changelog entries of the version. The tag is set
+3. The expiry date in the `security.txt` of the website is updated to one year after the release date.
+4. The release branch is merged into `master` and back into `develop`.
+5. A GitHub release is created as a **draft** with the changelog entries of the version. The tag is set
    to the merge commit on `master` and created when the release is published. Publishing the draft only
    after reviewing it avoids wrong tags, as release tags are protected and cannot be changed afterwards.
-5. The milestone of the release is closed.
+6. The milestone of the release is closed.
 
 ### Versioning
 

@@ -1,0 +1,6 @@
+# Security contact of the WeddingWebsite project (RFC 9116).
+# The expiry date is updated with every release, see CONTRIBUTING.md (Releases).
+Contact: https://github.com/MoritzRohleder/WeddingWebsite/security/advisories/new
+Expires: 2027-12-04T00:00:00Z
+Policy: https://github.com/MoritzRohleder/WeddingWebsite/blob/master/SECURITY.md
+Preferred-Languages: en, de

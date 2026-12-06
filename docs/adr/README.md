@@ -8,7 +8,8 @@ consequences. The format and the rules are defined in [ADR-0001](0001-record-arc
 
 1. Copy the [template](0000-adr-template.md) to `NNNN-title-in-kebab-case.md`, using the next free number.
 2. Fill in the sections while researching the options and remove the hints of the template. The record keeps the
-   status `draft` and can already be merged.
+   status `draft` and can already be merged. If the record supersedes another record, the section "Changes Compared
+   to ADR-NNNN" summarizes what changes and why.
 3. Add the record to the overview below.
 4. Once the record is complete, set the status to `proposed` in a pull request and request a review from the code
    owners of the affected areas. The record is not changed anymore from then on.
@@ -35,3 +36,4 @@ The complete workflow is described in [ADR-0001](0001-record-architecture-decisi
 | [0012](0012-use-git-flow-branching-model.md) | Use the Git Flow branching model | Accepted | 2026-12-02 |
 | [0013](0013-enforce-formatting-with-tools.md) | Enforce formatting with tools, a pre-commit hook and CI checks | Accepted | 2026-12-02 |
 | [0014](0014-scan-uploaded-media-for-malware.md) | Scan uploaded media for malware | Accepted | 2026-12-02 |
+| [0015](0015-open-website-with-edit-links-for-responses.md) | Open website without guest accounts, with edit links for responses | Proposed | 2026-12-02 |

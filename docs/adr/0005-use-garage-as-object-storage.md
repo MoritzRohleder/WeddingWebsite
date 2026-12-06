@@ -8,7 +8,7 @@ decision-makers: MoritzRohleder
 
 ## Context and Problem Statement
 
-Guests upload photos and videos of the wedding, and the administrator uploads images for the landing page and the
+Guests upload photos and videos of the wedding, and the host uploads images for the landing page and the
 wish list. For about 50 guests, an estimated 10 to 40 GB of media have to be stored. The application is self-hosted
 with Docker, and the media are stored on a disk of the server.
 

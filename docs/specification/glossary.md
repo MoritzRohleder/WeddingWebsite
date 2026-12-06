@@ -1,0 +1,44 @@
+# Glossary
+
+| Term | Definition |
+|------|------------|
+| User | A person who uses the public part of the website. Users have no account and are not identified. |
+| Host | A person who organizes the event, e.g. the couple, logs in to the host area and maintains the content and settings of the website. |
+| Host Area | The protected part of the website, in which the hosts maintain content and settings. It is not linked on the public website. |
+| Operator | The person who runs the website on a server and configures it outside of the host area. |
+| Event | An occasion the website is used for, e.g. a civil wedding, with its own data, questions and responses. |
+| Current Event | The event the public website currently relates to. There is always exactly one current event. |
+| Past Event | An event that was replaced by another event. Its data is kept, but cannot be changed. It can become the current event again as long as its date has not passed. |
+| Response | The answer to the invitation for one or more guests, submitted via the RSVP form. |
+| Guest | A person named in a response. For each guest, the response states whether the guest attends. |
+| Edit Link | A link that refers uniquely to one response and allows editing it until the response deadline. |
+| Question | An additional question of the RSVP form that is defined by the host. |
+| Question Type | The kind of answer a question expects, e.g. free text or a choice of options. |
+| Scope | Whether a question is answered once per guest or once per response. |
+| Condition | The answer of another question a dependent question requires to be shown. |
+| Option | A predefined answer of a question of the type single choice or multiple choice. |
+| Answer | The value a response contains for a question, either for the whole response or for one guest. |
+| Response Deadline | The date until which responses to an event can be submitted and edited. |
+| Active Question | A question that is shown in the RSVP form. Questions that are not active are kept with their answers, but no longer shown in the form. |
+| Content Block | A building block of the landing page, e.g. a text, an image or the schedule. |
+| Wish List Item | A gift idea of the wish list. |
+| FAQ Entry | A question with its answer in the FAQ. |
+| Media | Photos and videos uploaded by users via upload links. |
+| Asset | An image the hosts upload for a function, e.g. for the landing page or the wish list. Assets are not media. |
+| Upload Link | A named link via which users upload media. Every uploaded file is assigned to its upload link. |
+| Gallery Link | A named link via which users view the released media of selected upload links. |
+| Uploader Name | An optional name a user enters when uploading media. |
+| Scan Status | The result of the malware scan of a file: pending, clean or quarantined. |
+| Quarantine | The area in which files with malware findings are kept until the hosts delete or release them. |
+| Hidden File | A file the hosts excluded from all galleries and downloads for users. |
+| Legal Notice | The information about who provides the website, consisting of the base legal notice of the developers and an optional extension of the hosts. |
+| Privacy Policy | The information about the processing of personal data, consisting of the base privacy policy of the developers and the privacy information of the hosts. |
+| Privacy Request | A message to the hosts regarding personal data, e.g. a request to delete it. |
+| Storage Notice | The notice that informs users about the entries the website stores in their browser. |
+| Accessibility Statement | The information about how the website supports accessibility, maintained by the developers. |
+| Contact Overview | The page that lists all ways to get in contact with the hosts or the developers. |
+| Link Page | A page that is only opened via a link, e.g. the upload page, the gallery or the editing of a response. |
+| Notification Channel | A way to notify the hosts, either e-mail or Discord, with a list of recipients. |
+| Summary | A notification that combines all events of a period (day, week or month). |
+| Alert Channel | The recipients that are always notified immediately about alerts, e.g. malware findings or storage warnings, independent of other settings. |
+| Failed Notification | A notification that could not be sent after the last retry and is listed in the host area. |

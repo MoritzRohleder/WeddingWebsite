@@ -8,7 +8,7 @@ decision-makers: MoritzRohleder
 
 ## Context and Problem Statement
 
-The website consists of a public part for the guests, an administration area and a REST API that stores responses,
+The website consists of a public part for the guests, a host area and a REST API that stores responses,
 content and media. It is operated with Docker on a single server. Besides delivering the website, a goal of the
 project is to gain experience with professional software development using technologies that are relevant in
 practice.

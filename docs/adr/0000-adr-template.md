@@ -13,6 +13,14 @@ decision-makers: {GitHub usernames of the decision makers, separated by commas}
 
 # {Short title of the decision, in the form "Use X for Y"}
 
+## Changes Compared to ADR-NNNN
+
+<!-- only for records that supersede another record -->
+
+{Summarize in a few bullet points what changes compared to the superseded record and why.}
+
+- {Change and reason}
+
 ## Context and Problem Statement
 
 {Describe the context and the problem that requires a decision in two to three sentences.
