@@ -44,7 +44,12 @@ Messages are transmitted directly to the repository of the project on GitHub and
 | Category | Target | Visibility |
 |----------|--------|------------|
 | Security issue | A private vulnerability report | Only the maintainers of the project |
-| Problem with the website, accessibility barrier, other | A discussion | Public |
+| Problem with the website | A discussion in the category "Problem with the website" | Public |
+| Accessibility barrier | A discussion in the category "Accessibility barrier" | Public |
+| Other | A discussion in the category "Other" | Public |
+
+**Discussion Categories:** The discussions of the repository have one category for each public category of the form.
+Further categories (e.g. for announcements, ideas or questions) are only used on GitHub directly.
 
 **Public Discussions:** Before a message of a public category is sent, the form informs the user that the message and
 the e-mail address will be publicly visible in the repository of the project. The user has to confirm this before
