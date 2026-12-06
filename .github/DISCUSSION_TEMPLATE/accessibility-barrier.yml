@@ -1,0 +1,38 @@
+labels:
+  - accessibility
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a barrier. Discussions are public, so **never include personal data** of guests,
+        hosts or yourself (e.g. names, e-mail addresses or photos), also not in screenshots. Information about
+        your assistive technology is optional and only helps to reproduce the barrier.
+  - type: textarea
+    id: barrier
+    attributes:
+      label: Barrier
+      description: What could not be used, and what did you try to do?
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: On which page is the barrier, e.g. the RSVP page or the gallery?
+  - type: input
+    id: assistive-technology
+    attributes:
+      label: Assistive technology
+      description: e.g. screen reader NVDA, keyboard only, zoom to 200 %, or none.
+  - type: input
+    id: environment
+    attributes:
+      label: Device and browser
+      description: e.g. iPhone 15 with Safari, or Windows 11 with Firefox 133.
+  - type: checkboxes
+    id: personal-data
+    attributes:
+      label: Personal data
+      options:
+        - label: This discussion contains no personal data.
+          required: true

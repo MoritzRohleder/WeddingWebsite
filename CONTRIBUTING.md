@@ -29,16 +29,22 @@ Before contributing, please read the [Code of Conduct](CODE_OF_CONDUCT.md) and m
 
 ## Bug Reports and Feature Ideas
 
-Bugs and feature ideas are tracked as [GitHub Issues](https://github.com/MoritzRohleder/WeddingWebsite/issues).
-Before creating a new issue, please check whether a similar issue already exists.
+Questions, ideas, problems and accessibility barriers can be discussed in the
+[GitHub Discussions](https://github.com/MoritzRohleder/WeddingWebsite/discussions). Confirmed bugs and planned work
+are tracked as [GitHub Issues](https://github.com/MoritzRohleder/WeddingWebsite/issues). Before creating a new
+discussion or issue, please check whether a similar one already exists.
+
+Issues and discussions are created with forms that ask for the required information:
 
 - **Bug reports**: Describe the problem as detailed as possible. Include the steps to reproduce it,
   the expected and the actual behavior, and screenshots or logs if available.
 - **Feature ideas**: Describe what you would like to achieve and why. Context helps to understand your idea
   without many follow-up questions.
+- **Requirement implementations**: The maintainer plans the implementation of requirements of the
+  [specification](docs/specification/README.md) as issues with acceptance criteria.
 
 > [!IMPORTANT]
-> Never include personal data of wedding guests or of the couple in issues, screenshots or logs.
+> Never include personal data of wedding guests or of the couple in issues, discussions, screenshots or logs.
 > If such information is required to solve the issue, the maintainer may contact you and ask for it.
 > Security vulnerabilities must **not** be reported as public issues. See the [Security Policy](SECURITY.md).
 

@@ -1,0 +1,18 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing your idea. Please check whether it is already listed as extension potential in the
+        [specification](https://github.com/MoritzRohleder/WeddingWebsite/blob/develop/docs/specification/general-principles.md#extension-potential).
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What would you like to achieve, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Possible solution
+      description: How could the website support this?

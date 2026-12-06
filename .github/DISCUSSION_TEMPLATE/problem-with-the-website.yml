@@ -1,0 +1,32 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. Discussions are public, so **never include personal data** of guests,
+        hosts or yourself (e.g. names, e-mail addresses or photos), also not in screenshots. Security
+        vulnerabilities are reported privately via
+        [private vulnerability reporting](https://github.com/MoritzRohleder/WeddingWebsite/security/advisories/new).
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe what you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: On which page did the problem occur, e.g. the RSVP page or the upload page?
+  - type: input
+    id: environment
+    attributes:
+      label: Device and browser
+      description: e.g. iPhone 15 with Safari, or Windows 11 with Firefox 133.
+  - type: checkboxes
+    id: personal-data
+    attributes:
+      label: Personal data
+      options:
+        - label: This discussion contains no personal data.
+          required: true

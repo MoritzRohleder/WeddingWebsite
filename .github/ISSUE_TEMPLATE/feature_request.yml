@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest a new feature or an improvement.
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your idea. For a first exchange of ideas, a discussion in the category "Ideas" may be the
+        better place. Please check whether the idea is already listed as extension potential in the
+        [specification](https://github.com/MoritzRohleder/WeddingWebsite/blob/develop/docs/specification/general-principles.md#extension-potential).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What would you like to achieve, and why is it not possible yet?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How could the website solve this?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Which other solutions did you consider?
+  - type: input
+    id: requirements
+    attributes:
+      label: Affected requirements
+      description: IDs of affected requirements of the specification, if known, e.g. WW-RSVP-002.

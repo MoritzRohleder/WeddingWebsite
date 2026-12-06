@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/MoritzRohleder/WeddingWebsite/discussions
+    about: Ask questions and share ideas in the discussions. Confirmed bugs and planned work are tracked as issues.
+  - name: Security vulnerability
+    url: https://github.com/MoritzRohleder/WeddingWebsite/security/advisories/new
+    about: Please report security vulnerabilities privately and never as a public issue.
