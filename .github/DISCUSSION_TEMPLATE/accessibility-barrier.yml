@@ -4,9 +4,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for reporting a barrier. Discussions are public, so **never include personal data** of guests,
-        hosts or yourself (e.g. names, e-mail addresses or photos), also not in screenshots. Information about
-        your assistive technology is optional and only helps to reproduce the barrier.
+        Thank you for reporting a barrier. Information about your assistive technology is optional and only helps to
+        reproduce the barrier.
+
+        **Discussions are public.** We recommend not to share personal data of guests, hosts or yourself (e.g.
+        names, e-mail addresses or photos), also not in screenshots. If you share personal data anyway, you do so on
+        your own responsibility: it is visible to everyone, it is not protected in any way and the maintainers are
+        not responsible for what happens with it. You can edit or delete your post at any time.
   - type: textarea
     id: barrier
     attributes:
@@ -34,5 +38,7 @@ body:
     attributes:
       label: Personal data
       options:
-        - label: This discussion contains no personal data.
+        - label: >-
+            I understand that this discussion is public and that any personal data I share here is shared on my own
+            responsibility and is not protected in any way.
           required: true

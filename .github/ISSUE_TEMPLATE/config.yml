@@ -1,8 +1,17 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Question or idea
-    url: https://github.com/MoritzRohleder/WeddingWebsite/discussions
-    about: Ask questions and share ideas in the discussions. Confirmed bugs and planned work are tracked as issues.
-  - name: Security vulnerability
+  - name: Report a problem
+    url: https://github.com/MoritzRohleder/WeddingWebsite/discussions/new?category=problem-with-the-website
+    about: Issues are created by the maintainers. Please report problems with the website in the discussions.
+  - name: Report an accessibility barrier
+    url: https://github.com/MoritzRohleder/WeddingWebsite/discussions/new?category=accessibility-barrier
+    about: Please report barriers in the discussions.
+  - name: Share an idea
+    url: https://github.com/MoritzRohleder/WeddingWebsite/discussions/new?category=ideas
+    about: Please share ideas and feature requests in the discussions.
+  - name: Ask a question
+    url: https://github.com/MoritzRohleder/WeddingWebsite/discussions/new?category=q-a
+    about: Please ask questions about the project in the discussions.
+  - name: Report a security vulnerability
     url: https://github.com/MoritzRohleder/WeddingWebsite/security/advisories/new
-    about: Please report security vulnerabilities privately and never as a public issue.
+    about: Please report security vulnerabilities privately and never publicly.

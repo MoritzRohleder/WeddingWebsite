@@ -7,7 +7,7 @@
 
 <!-- What was changed and why? -->
 
-## Related Issue
+## Related Issues and Requirements
 
 <!-- Link the issue and the requirement IDs of the specification, e.g. "Closes #12" and "WW-RSVP-002". -->
 
@@ -19,7 +19,8 @@ Closes #
 
 - [ ] The title follows the [Conventional Commits][commits] format
 - [ ] Breaking changes are marked with `!` and a `BREAKING CHANGE:` footer
-- [ ] The [changelog][changelog] contains an entry, if the change is noticeable for users or hosts
+- [ ] The [changelog][changelog] contains an entry, if the change is noticeable for users or hosts or changes a
+      project document (ADRs and the specification do not need an entry)
 - [ ] The code follows the [code conventions][conventions]
 - [ ] Tests were added or adapted, and bug fixes contain a test that reproduces the bug
 - [ ] The status line of implemented requirements was removed from the [specification][specification]

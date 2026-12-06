@@ -29,24 +29,29 @@ Before contributing, please read the [Code of Conduct](CODE_OF_CONDUCT.md) and m
 
 ## Bug Reports and Feature Ideas
 
-Questions, ideas, problems and accessibility barriers can be discussed in the
-[GitHub Discussions](https://github.com/MoritzRohleder/WeddingWebsite/discussions). Confirmed bugs and planned work
-are tracked as [GitHub Issues](https://github.com/MoritzRohleder/WeddingWebsite/issues). Before creating a new
-discussion or issue, please check whether a similar one already exists.
+Questions, ideas, problems and accessibility barriers are reported in the
+[GitHub Discussions](https://github.com/MoritzRohleder/WeddingWebsite/discussions), using the form of the matching
+category. Before starting a discussion, please check whether a similar discussion or issue already exists.
 
-Issues and discussions are created with forms that ask for the required information:
-
-- **Bug reports**: Describe the problem as detailed as possible. Include the steps to reproduce it,
+- **Problems**: Describe the problem as detailed as possible. Include the steps to reproduce it,
   the expected and the actual behavior, and screenshots or logs if available.
-- **Feature ideas**: Describe what you would like to achieve and why. Context helps to understand your idea
+- **Ideas**: Describe what you would like to achieve and why. Context helps to understand your idea
   without many follow-up questions.
-- **Requirement implementations**: The maintainer plans the implementation of requirements of the
-  [specification](docs/specification/README.md) as issues with acceptance criteria.
+
+[GitHub Issues](https://github.com/MoritzRohleder/WeddingWebsite/issues) are created by the maintainers and
+developers of the project for planned work, using the following forms:
+
+- **Requirement implementation**: implementing requirements of the [specification](docs/specification/README.md),
+  with acceptance criteria.
+- **Bug**: fixing a confirmed bug, usually created from a discussion.
+- **Task**: other work, e.g. on the CI, refactorings, dependencies or documentation.
 
 > [!IMPORTANT]
-> Never include personal data of wedding guests or of the couple in issues, discussions, screenshots or logs.
-> If such information is required to solve the issue, the maintainer may contact you and ask for it.
-> Security vulnerabilities must **not** be reported as public issues. See the [Security Policy](SECURITY.md).
+> Discussions and issues are public. We recommend not to include personal data of wedding guests, the couple or
+> yourself, also not in screenshots or logs. If you share personal data anyway, you do so on your own
+> responsibility: it is visible to everyone, it is not protected in any way and the maintainers are not responsible
+> for what happens with it. You can edit or delete your posts at any time.
+> Security vulnerabilities must **not** be reported publicly. See the [Security Policy](SECURITY.md).
 
 ---
 
