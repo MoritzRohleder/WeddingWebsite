@@ -17,5 +17,7 @@ See [Contributing](CONTRIBUTING.md#changelog) for details.
 + EditorConfig with the basic editor settings
 + Code owners file
 + Exported repository rulesets for `develop`, `master` and release tags
++ Templates for pull requests, issues (requirement implementation, bug, task) and discussions (problem with the
+  website, accessibility barrier, ideas)
 
 [Unreleased]: https://github.com/MoritzRohleder/WeddingWebsite/commits/develop

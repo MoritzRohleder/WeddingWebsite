@@ -1,0 +1,41 @@
+name: Requirement implementation
+description: Plan the implementation of one or more requirements of the specification.
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template is used to plan the implementation of requirements of the
+        [specification](https://github.com/MoritzRohleder/WeddingWebsite/blob/develop/docs/specification/README.md).
+        The requirements are marked with the status line `Status: Planned (#<issue>)` that links this issue.
+  - type: input
+    id: requirements
+    attributes:
+      label: Requirements
+      description: IDs of the requirements implemented by this issue.
+      placeholder: WW-RSVP-001, WW-RSVP-005
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is implemented in this issue, and what is explicitly left out?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Verifiable criteria that are met when the issue is done. They reference the requirement IDs.
+      placeholder: |
+        - [ ] WW-RSVP-005: A response without guests is rejected with a message.
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Technical notes, dependencies on other issues or open questions.

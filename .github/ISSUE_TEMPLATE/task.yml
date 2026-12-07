@@ -1,0 +1,22 @@
+name: Task
+description: Plan work that does not implement a requirement, e.g. on the CI, a refactoring, dependencies or documentation.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template is used by the maintainers and developers for work that is not covered by a requirement of the
+        specification or by a bug.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What has to be done, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Optional criteria that are met when the task is done.
+      placeholder: |
+        - [ ] The refactored code behaves as before and all tests pass.
