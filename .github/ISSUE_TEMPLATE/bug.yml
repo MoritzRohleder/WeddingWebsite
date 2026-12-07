@@ -14,12 +14,6 @@ body:
     attributes:
       label: Discussion
       description: Link to the discussion in which the bug was reported, if any.
-  - type: input
-    id: requirements
-    attributes:
-      label: Affected requirements
-      description: IDs of the affected requirements of the specification, if any.
-      placeholder: WW-RSVP-005
   - type: textarea
     id: description
     attributes:
@@ -41,6 +35,8 @@ body:
     id: expected
     attributes:
       label: Expected behavior
+      description: Link the affected requirements of the specification, or describe the expected behavior.
+      placeholder: WW-RSVP-005
     validations:
       required: true
   - type: textarea

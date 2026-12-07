@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for reporting a barrier. Information about your assistive technology is optional and only helps to
+        Thank you for reporting a barrier. Information about your assistive technology is optional, but helps to
         reproduce the barrier.
 
         **Discussions are public.** We recommend not to share personal data of guests, hosts or yourself (e.g. names,
