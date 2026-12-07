@@ -22,21 +22,22 @@ host area.
 
 ### WW-HOST-002: Login Protection
 
-After a number of failed login attempts, the affected account is locked for a period of time. The number of attempts
-and the period of time are configured by the operator. Every failed login, also during the lock, shows the same
-message that the login data is incorrect, so that it cannot be recognized whether a user name exists, the password was
-wrong or the account is locked.
+After a number of failed login attempts, the affected account is locked for a period of time. The number of attempts and
+the period of time are configured by the operator → [WW-SET-001](settings.md#ww-set-001-operator-settings). Every failed
+login, also during the lock, shows the same message that the login data is incorrect, so that it cannot be recognized
+whether a user name exists, the password was wrong or the account is locked.
 
 ---
 
 ### WW-HOST-003: Session Timeout
 
-A host is logged out automatically after a period without activity, which is configured by the operator.
+A host is logged out automatically after a period without activity, which is configured by the operator →
+[WW-SET-001](settings.md#ww-set-001-operator-settings).
 
 **Activity:** Every interaction of the host with the host area counts as activity, e.g. typing, clicking or opening a
 page.
 
-**Warning:** Shortly before the session expires, a notice is shown with the option to stay logged in. Selecting it
+**Warning:** Two minutes before the session expires, a notice is shown with the option to stay logged in. Selecting it
 counts as activity and restarts the period.
 
 ---
@@ -115,7 +116,7 @@ The dashboard is the start page of the host area and shows the key figures of th
 - **Responses:** the number of responses, of attending guests and of guests not attending, and the remaining time
   until the response deadline,
 - **Media:** the number of uploaded files, and how many of them are pending or quarantined,
-- **Storage:** the used storage in relation to the storage limit and the warning threshold →
+- **Storage:** the used storage in relation to the storage space for media and the warning threshold →
   [WW-MEDIA-011](media.md#ww-media-011-storage),
 - **Required Actions:** quarantined files, failed notifications, open messages to the hosts, a missing alert channel
   recipient and missing required privacy information, each with a

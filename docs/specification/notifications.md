@@ -25,6 +25,9 @@ not used.
 - the events and frequencies per channel → [WW-NOTIFY-003](#ww-notify-003-events-and-frequency),
 - the language of all notifications.
 
+The default values and allowed values of these settings are defined in
+[WW-SET-002](settings.md#ww-set-002-host-settings).
+
 **Secrets:** Passwords and webhooks are stored encrypted and are never shown in full again after they have been
 saved.
 
@@ -55,7 +58,8 @@ Notifications are written in the language configured by the host →
 
 *Dependencies: [WW-NOTIFY-004](#ww-notify-004-summaries), [WW-NOTIFY-005](#ww-notify-005-alert-channel)*
 
-For each channel, the host defines how often the following events are notified:
+For each channel, the host defines how often the following events are notified →
+[WW-SET-002](settings.md#ww-set-002-host-settings):
 
 | Event | Available frequencies |
 |-------|-----------------------|
@@ -77,9 +81,9 @@ Alerts (e.g. malware findings) are not part of these settings and are always not
 
 ### WW-NOTIFY-004: Summaries
 
-**Schedule:** The host defines when summaries are sent: the time of day for daily summaries, additionally
-the day of the week for weekly summaries and the day of the month for monthly summaries. If the day of the month
-does not exist in a month, the summary is sent on the last day of that month.
+**Schedule:** The host defines when summaries are sent → [WW-SET-002](settings.md#ww-set-002-host-settings): the time of
+day for daily summaries, additionally the day of the week for weekly summaries and the day of the month for monthly
+summaries. If the day of the month does not exist in a month, the summary is sent on the last day of that month.
 
 **One Event per Summary:** Every summary relates to exactly one event and only contains what happened in this event,
 e.g. the responses of the event or the files uploaded via its upload links. If something happened in several events
@@ -147,7 +151,8 @@ so the e-mail address of the user may be shown there.
 before notifications about it are sent.
 
 **Retries:** If sending a notification fails, it is retried. The host defines the number of retries
-(0 to 5) and the interval between them.
+and, for each retry, the interval after the previous attempt, so that the intervals can increase →
+[WW-SET-002](settings.md#ww-set-002-host-settings).
 
 **Failed Notifications:** A notification that has failed after the last retry is listed in the host area
 with the affected channel, the recipient and the reason. The host can send it again or acknowledge it. It

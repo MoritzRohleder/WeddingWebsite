@@ -188,8 +188,9 @@ contacting the hosts via their contact form → [WW-CONTACT-004](contact.md#ww-c
 
 *Dependencies: [WW-HOST-004](host-area.md#ww-host-004-events)*
 
-**Deadline:** Every event has its own response deadline. The hosts can define it as a date. If no response deadline
-is defined, the date of the event is the response deadline → [WW-HOST-004](host-area.md#ww-host-004-events).
+**Deadline:** Every event has its own response deadline. The hosts can define it as a date →
+[WW-SET-002](settings.md#ww-set-002-host-settings). If no response deadline is defined, the date of the event is the
+response deadline → [WW-HOST-004](host-area.md#ww-host-004-events).
 
 **Validity:** The response deadline must not be after the date of the event. If the date of the event is changed to
 a day before the response deadline, the response deadline is moved to the date of the event →
@@ -212,7 +213,8 @@ As the RSVP form is public, it is protected against automated submissions:
 - The form contains a field that is invisible to users. A submission that fills this field is rejected, but the
   sender sees the usual confirmation, so that automated senders do not notice the rejection.
 - The number of submissions from the same origin within a period of time is limited. Submissions beyond the limit
-  are rejected with a notice to try again later. The limit and the period of time are configured by the operator.
+  are rejected with a notice to try again later. The limit and the period of time are configured by the operator →
+  [WW-SET-001](settings.md#ww-set-001-operator-settings).
 
 ---
 

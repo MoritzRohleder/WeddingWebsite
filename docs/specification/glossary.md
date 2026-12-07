@@ -24,7 +24,10 @@
 | Wish List Item | A gift idea of the wish list. |
 | FAQ Entry | A question with its answer in the FAQ. |
 | Media | Photos and videos uploaded by users via upload links. |
-| Asset | An image the hosts upload for a function, e.g. for the landing page or the wish list. Assets are not media. |
+| Setting | A value that changes the behavior of a function and has a default value, e.g. a limit, a period, a schedule or the allowed formats. Content (e.g. events, questions, texts, recipients or the privacy information of the hosts) is not a setting. |
+| Default Value | The value a setting has until it is changed by the operator or the hosts. |
+| Allowed Values | The values a setting accepts. |
+| Asset | An image the hosts upload for a function, e.g. for the landing page or the wish list. Assets are not media and do not count towards the storage space for media. |
 | Upload Link | A named link via which users upload media. Every uploaded file is assigned to its upload link. |
 | Gallery Link | A named link via which users view the released media of selected upload links. |
 | Uploader Name | An optional name a user enters when uploading media. |

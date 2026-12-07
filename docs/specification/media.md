@@ -73,12 +73,13 @@ page. The list is not kept after the visit.
 | Images | JPEG, PNG |
 | Videos | MP4, MOV |
 
-The hosts can deselect single formats. Files of other formats are rejected with a message naming the allowed formats.
+The hosts can deselect single formats → [WW-SET-002](settings.md#ww-set-002-host-settings). Files of other formats are
+rejected with a message naming the allowed formats.
 
 **Format Check:** The format of a file is determined by its content, not by its file name.
 
-**File Size:** The hosts define the maximum size of a single file. Larger files are rejected with a message stating
-the maximum size.
+**File Size:** The hosts define the maximum size of a single file → [WW-SET-002](settings.md#ww-set-002-host-settings).
+Larger files are rejected with a message stating the maximum size.
 
 > **Note:** iPhones store photos as HEIC by default, but usually convert them to JPEG automatically when uploading
 > them via a browser.
@@ -122,9 +123,9 @@ Every uploaded file is scanned for malware after the upload has been completed. 
 | Quarantined | Malware was found, or the file exceeded a limit of the scan |
 
 **Processing:** Only files with the status clean are processed (e.g. previews are generated), shown in galleries and
-included in downloads for users. Files with the status pending are scanned again later. If a file is still pending
-after a period configured by the hosts, the hosts are notified via the alert channel →
-[WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel).
+included in downloads for users. Files with the status pending are scanned again later. If a file is still pending after
+a period configured by the hosts → [WW-SET-002](settings.md#ww-set-002-host-settings), the hosts are notified via the
+alert channel → [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel).
 
 **Quarantine:** If a file is quarantined, the hosts are notified immediately via the alert channel →
 [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel). In the host area, the hosts can review a quarantined
@@ -220,11 +221,13 @@ archive with one folder per upload link.
 
 *Dependencies: [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel)*
 
-**Usage:** The host area shows the storage used by media.
+**Usage:** The host area shows the storage used by media in relation to the storage space for media.
 
-**Limit:** The hosts can define a storage limit for media. Uploads that would exceed the limit or the available
-storage are rejected with a message that no more files can be uploaded at the moment.
+**Storage Space:** The operator defines the storage space for media →
+[WW-SET-001](settings.md#ww-set-001-operator-settings). The hosts can see it, but not change it. Only media count
+towards the storage space, assets do not. Uploads that would exceed the storage space or the available storage of the
+server are rejected with a message that no more files can be uploaded at the moment.
 
-**Warning:** The hosts define a threshold as a percentage of the limit or the available storage. When it is reached,
-the hosts are notified immediately via the alert channel. When uploads are rejected because the storage is full,
-the hosts are notified as well.
+**Warning:** The hosts define a threshold as a percentage of the storage space →
+[WW-SET-002](settings.md#ww-set-002-host-settings). When it is reached, the hosts are notified immediately via the alert
+channel. When uploads are rejected because the storage is full, the hosts are notified as well.

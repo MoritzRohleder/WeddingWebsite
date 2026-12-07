@@ -11,7 +11,7 @@ The wish list gives users inspiration for gifts. Items cannot be reserved → se
 *Dependencies: [WW-HOST-004](host-area.md#ww-host-004-events), [WW-WISH-002](#ww-wish-002-wish-list-items)*
 
 **Activation:** The hosts can activate or deactivate the wish list for the current event. A new event starts with an
-empty, deactivated wish list.
+empty wish list, which is activated or deactivated according to [WW-SET-002](settings.md#ww-set-002-host-settings).
 
 **Page:** The wish list page shows an introduction text maintained by the hosts, followed by all visible items in the
 order defined by the hosts.
