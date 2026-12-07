@@ -40,7 +40,7 @@ The hosts configure the following settings in the host area. The column "Menu it
 
 | Menu item | Setting | Default | Allowed values | Used by |
 |-----------|---------|---------|----------------|---------|
-| Event | Response deadline | Not defined, so the date of the event is the response deadline | A date up to the date of the event | [WW-RSVP-007](rsvp.md#ww-rsvp-007-response-deadline) |
+| Event | Response deadline | Not defined, so the date of the event is the response deadline | Not defined, or a date up to the date of the event | [WW-RSVP-007](rsvp.md#ww-rsvp-007-response-deadline) |
 | Content | Wish list activation for a new event | Deactivated | Activated, deactivated | [WW-WISH-001](wishlist.md#ww-wish-001-wish-list) |
 | Media | Maximum size of a media file | 2 GB | 1 MB to 10 GB | [WW-MEDIA-003](media.md#ww-media-003-supported-formats-and-limits) |
 | Media | Allowed formats | All supported formats (JPEG, PNG, MP4, MOV) | At least one of the supported formats | [WW-MEDIA-003](media.md#ww-media-003-supported-formats-and-limits) |
