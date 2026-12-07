@@ -151,7 +151,8 @@ so the e-mail address of the user may be shown there.
 before notifications about it are sent.
 
 **Retries:** If sending a notification fails, it is retried. The host defines the number of retries
-and the interval between them → [WW-SET-002](settings.md#ww-set-002-host-settings).
+and, for each retry, the interval after the previous attempt, so that the intervals can increase →
+[WW-SET-002](settings.md#ww-set-002-host-settings).
 
 **Failed Notifications:** A notification that has failed after the last retry is listed in the host area
 with the affected channel, the recipient and the reason. The host can send it again or acknowledge it. It

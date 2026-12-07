@@ -221,12 +221,13 @@ archive with one folder per upload link.
 
 *Dependencies: [WW-NOTIFY-005](notifications.md#ww-notify-005-alert-channel)*
 
-**Usage:** The host area shows the storage used by media.
+**Usage:** The host area shows the storage used by media in relation to the storage space for media.
 
-**Limit:** The hosts can define a storage limit for media → [WW-SET-002](settings.md#ww-set-002-host-settings). Uploads
-that would exceed the limit or the available storage are rejected with a message that no more files can be uploaded at
-the moment.
+**Storage Space:** The operator defines the storage space for media →
+[WW-SET-001](settings.md#ww-set-001-operator-settings). The hosts can see it, but not change it. Only media count
+towards the storage space, assets do not. Uploads that would exceed the storage space or the available storage of the
+server are rejected with a message that no more files can be uploaded at the moment.
 
-**Warning:** The hosts define a threshold as a percentage of the limit or the available storage →
+**Warning:** The hosts define a threshold as a percentage of the storage space →
 [WW-SET-002](settings.md#ww-set-002-host-settings). When it is reached, the hosts are notified immediately via the alert
 channel. When uploads are rejected because the storage is full, the hosts are notified as well.

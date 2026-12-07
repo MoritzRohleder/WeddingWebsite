@@ -116,7 +116,7 @@ The dashboard is the start page of the host area and shows the key figures of th
 - **Responses:** the number of responses, of attending guests and of guests not attending, and the remaining time
   until the response deadline,
 - **Media:** the number of uploaded files, and how many of them are pending or quarantined,
-- **Storage:** the used storage in relation to the storage limit and the warning threshold →
+- **Storage:** the used storage in relation to the storage space for media and the warning threshold →
   [WW-MEDIA-011](media.md#ww-media-011-storage),
 - **Required Actions:** quarantined files, failed notifications, open messages to the hosts, a missing alert channel
   recipient and missing required privacy information, each with a

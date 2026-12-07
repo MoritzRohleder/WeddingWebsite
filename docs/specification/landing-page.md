@@ -81,8 +81,8 @@ address) to third parties when the page is loaded.
 Images of content blocks are uploaded by the hosts in the host area. They are assets and not media, so they are not
 part of upload links, galleries or the malware scan of media.
 
-- The formats JPEG and PNG are supported. The maximum file size is configured by the operator →
-  [WW-SET-001](settings.md#ww-set-001-operator-settings).
+- The formats JPEG and PNG are supported.
+- Images do not count towards the storage space for media → [WW-MEDIA-011](media.md#ww-media-011-storage).
 - Every image requires an alternative text, which describes the image for users of screen readers.
 
 ---
