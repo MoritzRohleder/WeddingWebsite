@@ -22,21 +22,22 @@ host area.
 
 ### WW-HOST-002: Login Protection
 
-After a number of failed login attempts, the affected account is locked for a period of time. The number of attempts
-and the period of time are configured by the operator. Every failed login, also during the lock, shows the same
-message that the login data is incorrect, so that it cannot be recognized whether a user name exists, the password was
-wrong or the account is locked.
+After a number of failed login attempts, the affected account is locked for a period of time. The number of attempts and
+the period of time are configured by the operator → [WW-SET-001](settings.md#ww-set-001-operator-settings). Every failed
+login, also during the lock, shows the same message that the login data is incorrect, so that it cannot be recognized
+whether a user name exists, the password was wrong or the account is locked.
 
 ---
 
 ### WW-HOST-003: Session Timeout
 
-A host is logged out automatically after a period without activity, which is configured by the operator.
+A host is logged out automatically after a period without activity, which is configured by the operator →
+[WW-SET-001](settings.md#ww-set-001-operator-settings).
 
 **Activity:** Every interaction of the host with the host area counts as activity, e.g. typing, clicking or opening a
 page.
 
-**Warning:** Shortly before the session expires, a notice is shown with the option to stay logged in. Selecting it
+**Warning:** Two minutes before the session expires, a notice is shown with the option to stay logged in. Selecting it
 counts as activity and restarts the period.
 
 ---

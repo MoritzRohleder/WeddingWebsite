@@ -56,8 +56,8 @@ the e-mail address will be publicly visible in the repository of the project. Th
 sending. After the request has been concluded, the developers remove the e-mail address from the discussion
 manually.
 
-**Access:** The operator configures the access to GitHub. The access only allows creating discussions and private
-vulnerability reports in the repository of the project.
+**Access:** The operator configures the access to GitHub → [WW-SET-001](settings.md#ww-set-001-operator-settings). The
+access only allows creating discussions and private vulnerability reports in the repository of the project.
 
 **Failures:** If the transmission fails, the user sees a notice that the message could not be sent, with the
 recommendation to try again later or to use GitHub directly, and a link to the discussions or the private

@@ -234,7 +234,6 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Default values and allowed ranges of all settings of the operator and the hosts (e.g. file sizes, limits, retries, schedules, periods), specified in a separate file. | To be defined |
 
 ### External To Dos
 
