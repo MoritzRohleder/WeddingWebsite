@@ -52,5 +52,5 @@ The hosts configure the following settings in the host area. The column "Menu it
 | Notifications | Time of day of summaries | 08:00 in the time zone of the event of the summary | Every quarter of an hour from 00:00 to 23:45 | [WW-NOTIFY-004](notifications.md#ww-notify-004-summaries) |
 | Notifications | Day of the week of weekly summaries | Monday | Monday to Sunday | [WW-NOTIFY-004](notifications.md#ww-notify-004-summaries) |
 | Notifications | Day of the month of monthly summaries | 1 | 1 to 31 | [WW-NOTIFY-004](notifications.md#ww-notify-004-summaries) |
-| Notifications | Number of retries | 3 | 0 to 5 | [WW-NOTIFY-006](notifications.md#ww-notify-006-delivery-and-failures) |
+| Notifications | Number of retries | 5 | 0 to 5 | [WW-NOTIFY-006](notifications.md#ww-notify-006-delivery-and-failures) |
 | Notifications | Interval before each retry, counted from the previous attempt | 1st retry: 1 minute, 2nd: 5 minutes, 3rd: 30 minutes, 4th: 3 hours, 5th: 24 hours | A whole number of minutes of at least 1 for each retry | [WW-NOTIFY-006](notifications.md#ww-notify-006-delivery-and-failures) |
