@@ -6,10 +6,12 @@ body:
         and create an issue from it, if necessary. Security vulnerabilities are reported privately via
         [private vulnerability reporting](https://github.com/MoritzRohleder/WeddingWebsite/security/advisories/new).
 
-        **Discussions are public.** We recommend not to share personal data of guests, hosts or yourself (e.g.
-        names, e-mail addresses or photos), also not in screenshots. If you share personal data anyway, you do so on
-        your own responsibility: it is visible to everyone, it is not protected in any way and the maintainers are
-        not responsible for what happens with it. You can edit or delete your post at any time.
+        **Discussions are public.** We recommend not to share personal data of guests, hosts or yourself (e.g. names,
+        e-mail addresses or photos), also not in screenshots. If you share personal data anyway, you do so on your own
+        responsibility: it is visible to everyone, it is not protected in any way and the maintainers are not
+        responsible for what happens with it. You can edit your posts at any time, but earlier versions remain visible
+        in the edit history. To remove personal data completely, e.g. by deleting a post or its edit history, contact
+        the maintainers.
   - type: dropdown
     id: area
     attributes:

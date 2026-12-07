@@ -49,8 +49,9 @@ developers of the project for planned work, using the following forms:
 > [!IMPORTANT]
 > Discussions and issues are public. We recommend not to include personal data of wedding guests, the couple or
 > yourself, also not in screenshots or logs. If you share personal data anyway, you do so on your own
-> responsibility: it is visible to everyone, it is not protected in any way and the maintainers are not responsible
-> for what happens with it. You can edit or delete your posts at any time.
+> responsibility: it is visible to everyone, it is not protected in any way and the maintainers are not responsible for
+> what happens with it. You can edit your posts at any time, but earlier versions remain visible in the edit history. To
+> remove personal data completely, e.g. by deleting a post or its edit history, contact the maintainers.
 > Security vulnerabilities must **not** be reported publicly. See the [Security Policy](SECURITY.md).
 
 ---

@@ -6,9 +6,11 @@ body:
         [specification](https://github.com/MoritzRohleder/WeddingWebsite/blob/develop/docs/specification/general-principles.md#extension-potential)
         or whether an [issue](https://github.com/MoritzRohleder/WeddingWebsite/issues) already exists.
 
-        **Discussions are public.** We recommend not to share personal data. If you share personal data anyway, you
-        do so on your own responsibility: it is visible to everyone, it is not protected in any way and the
-        maintainers are not responsible for what happens with it. You can edit or delete your post at any time.
+        **Discussions are public.** We recommend not to share personal data. If you share personal data anyway, you do
+        so on your own responsibility: it is visible to everyone, it is not protected in any way and the maintainers are
+        not responsible for what happens with it. You can edit your posts at any time, but earlier versions remain
+        visible in the edit history. To remove personal data completely, e.g. by deleting a post or its edit history,
+        contact the maintainers.
   - type: textarea
     id: idea
     attributes:
