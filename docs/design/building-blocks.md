@@ -1,0 +1,107 @@
+# Building Blocks
+
+The application consists of a Spring Boot backend and an Angular frontend, which are delivered together as one
+container image → [ADR-0002](../adr/0002-deliver-spring-boot-and-angular-as-single-image.md). This file describes how
+both are divided into building blocks, what each block is responsible for and how the blocks depend on each other.
+
+## Backend
+
+The base package is `io.github.moritzrohleder.weddingwebsite`. Packages are organized by feature →
+[Code Conventions](../conventions/code-conventions.md#backend-java--spring-boot) (Backend).
+
+### Feature Packages
+
+| Package | Responsibility | Requirements |
+|---------|----------------|--------------|
+| `event` | Events, the current event, reactivation, time zone and default language of an event | WW-HOST-004 |
+| `rsvp` | Questions, responses, edit links, response deadline, statistics and export | WW-RSVP-001 to 011 |
+| `content` | Content blocks of the landing page, including the key facts block, and the preview | WW-LAND-001 to 004, 006 |
+| `asset` | Images uploaded by the hosts for other features, e.g. the landing page or the wish list | WW-LAND-005 |
+| `wishlist` | Wish list and its items | WW-WISH-001 to 003 |
+| `faq` | FAQ entries | WW-FAQ-001 to 002 |
+| `media` | Upload links, resumable uploads, duplicate check, metadata, processing, management of files and storage | WW-MEDIA-001 to 005, 007, 010, 011 |
+| `scan` | Integration of the malware scanner, scan status and quarantine | WW-MEDIA-006 |
+| `gallery` | Gallery links, the gallery and downloads for users | WW-MEDIA-008, 009 |
+| `notification` | Notification channels, alert channel, frequencies, summaries, delivery and retries, also of confirmation e-mails | WW-NOTIFY-001 to 006 |
+| `message` | Messages of the contact form for the hosts, general requests and privacy requests | WW-CONTACT-004 |
+| `contact` | Transmission of the contact page of the developers to GitHub | WW-CONTACT-001, 002 |
+| `legal` | Legal notice and privacy information of the hosts | WW-LEGAL-001 to 003 |
+| `auth` | Host accounts, login, login protection, session timeout and password change | WW-HOST-001 to 003 |
+| `dashboard` | Key figures of the host area, read from the other features | WW-HOST-006 |
+
+### Supporting Packages
+
+| Package | Responsibility |
+|---------|----------------|
+| `common` | Shared building blocks without business logic of a feature, e.g. the central exception handler with `ProblemDetail`, base exceptions, generation of secure tokens and pagination |
+| `config` | Spring configuration, security configuration and the `@ConfigurationProperties` of the operator settings → WW-SET-001 |
+
+### Dependencies
+
+A feature uses another feature only through its service →
+[Code Conventions](../conventions/code-conventions.md#backend-java--spring-boot) (Backend). Dependencies between
+features point in one direction only, without cycles. This is checked by architecture tests.
+
+```mermaid
+flowchart TD
+    rsvp --> event
+    rsvp --> legal
+    rsvp --> notification
+    content --> event
+    content --> asset
+    wishlist --> event
+    wishlist --> asset
+    faq --> event
+    media --> event
+    media --> scan
+    media --> legal
+    media --> notification
+    scan --> notification
+    gallery --> media
+    message --> event
+    message --> notification
+    dashboard --> rsvp
+    dashboard --> media
+    dashboard --> message
+    dashboard --> notification
+    dashboard --> legal
+```
+
+**Notification as a lower-level block:** Many features have to notify the hosts, and summaries contain figures of
+several features. To avoid cycles, `notification` never depends on a feature:
+
+- Features report what happened by publishing Spring application events, e.g. `ResponseSubmittedEvent`.
+  `notification` listens to them and decides, based on the settings, whether and when to notify.
+- Summaries receive their figures from the features through an interface that `notification` defines and the
+  features implement, e.g. a `SummaryContributor`.
+
+**Settings:** Each feature stores the host settings it uses → WW-SET-002, e.g. `media` stores the maximum file size
+and `notification` stores the retry intervals. The specification bundles all settings only for the overview.
+
+**Background jobs:** Scheduled work is located in the feature it belongs to, e.g. summaries and retries in
+`notification`, the rescan of pending files in `scan` and the deletion of handled privacy requests in `message`.
+
+## Frontend
+
+Every feature is loaded lazily via its route →
+[Code Conventions](../conventions/code-conventions.md#frontend-angular--typescript) (Frontend).
+
+| Folder | Content |
+|--------|---------|
+| `core/` | Application-wide services, interceptors and guards, e.g. the login guard of the host area, the session timeout, the detection of new versions and the storage notice |
+| `shared/` | Reusable UI components, e.g. the confirmation dialog, the dialog for external links and the rendering of formatted text |
+| `api/` | The API client generated from the OpenAPI specification → [ADR-0010](../adr/0010-generate-api-client-from-openapi.md). It is not changed by hand |
+| `features/public/` | `landing`, `rsvp`, `wishlist`, `faq`, `gallery` (upload page and gallery), `contact` (contact overview, contact page, contact form for the hosts), `legal` (legal notice, privacy policy, accessibility statement), `error` |
+| `features/host/` | `login`, `dashboard`, `event`, `rsvp`, `content` (landing page, wish list, FAQ), `media` (upload links, gallery links, files, quarantine, storage), `notifications`, `messages`, `legal`, `account` |
+
+### Legal Texts
+
+The base legal notice, the base privacy policy and the accessibility statement are maintained by the developers →
+WW-LEGAL-001, 002, 005. They are stored as one Markdown file per text and language in `frontend/src/legal/`, e.g.
+`privacy-policy.de.md`, so that they are easy to find and to maintain.
+
+This deviates from the rule that texts are only translated via Transloco keys →
+[Code Conventions](../conventions/code-conventions.md#internationalization) (Internationalization). Long texts with
+headings and paragraphs are hard to maintain as single keys in the translation files. The information maintained by
+the hosts is inserted into the privacy policy via placeholders. How this works is described together with the
+technical flows.

@@ -239,7 +239,7 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Technical design document describing how the application is built (e.g. data model, components, API overview, technical flows), e.g. structured according to arc42. To be created once code exists. | To be defined |
+| Technical design describing how the application is built (building blocks, data model, API overview, technical flows, configuration, runtime environment) in the [technical design](../design/README.md). | In progress |
 | Move `.well-known/security.txt` into the public folder of the frontend, so that it is delivered by the website, when the frontend skeleton is created (WW-CONTACT-003). | To be done |
 
 ---
