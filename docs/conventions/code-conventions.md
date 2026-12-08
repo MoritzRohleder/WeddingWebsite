@@ -197,8 +197,8 @@ If JavaDoc is written
 ### Structure
 
 - The base package is `io.github.moritzrohleder.weddingwebsite`.
-- Packages are organized **by feature** (`rsvp`, `faq`, `wishlist`, `content`, `media`, `auth`), complemented by
-  `common` and `config`.
+- Packages are organized **by feature**, complemented by `common` for shared building blocks and `config` for the
+  configuration.
 - A feature package contains its `…Controller`, `…Service`, `…Repository`, entities and a `dto` subpackage.
 - **Controllers** contain no business logic and never access repositories directly.
 - **Services** contain the business logic and define the transactions (`@Transactional`, read-only operations
@@ -269,7 +269,7 @@ The members of a class are ordered as follows:
 - Code is organized by feature:
   - `core/`: application-wide services, interceptors and guards
   - `shared/`: reusable UI components
-  - `features/public/…` and `features/host/…`: one folder per feature, loaded lazily via the routes
+  - `features/…`: one folder per feature, loaded lazily via the routes
 - **Page components** are bound to a route, load data via services and compose UI components.
 - **UI components** receive data via `input()`, emit events via `output()` and do not access services.
 - The backend is only accessed through the **API client generated from the OpenAPI specification** of the backend.
@@ -305,7 +305,7 @@ Texts of the user interface are translated with [Transloco](https://jsverse.gith
 - Timestamps are named `created_at` and `updated_at` and use the type `timestamptz`.
 - Boolean columns have no `is` prefix (`attending`, `hidden`).
 - Constraints and indexes are named explicitly: `pk_`, `fk_`, `uq_`, `ck_` and `idx_`, followed by the table and
-  the column(s), e.g. `uq_share_link_token`.
+  the column(s), e.g. `uq_upload_link_token`.
 
 ### Entities
 
@@ -343,7 +343,7 @@ Migrations are managed with [Flyway](https://documentation.red-gate.com/flyway).
 - All endpoints are located under `/api`. Endpoints of the host area are located under `/api/host`.
 - Resources are named as nouns in plural and `kebab-case`, e.g. `/api/wishlist-items`. URLs contain no verbs.
 - Actions that do not fit the resource model are modeled as a sub-resource with `POST`, e.g.
-  `POST /api/host/share-links/{id}/regenerate`.
+  `POST /api/host/upload-links/{id}/regenerate`.
 - The API is not versioned, as frontend and backend are always released together.
 
 ### Methods and Status Codes
@@ -486,9 +486,7 @@ are excluded from the coverage.
   rendered.
 - Uploaded files are checked by their content, not only by their file extension or the provided MIME type. They are
   stored under random names, file names of guests are never used as paths. Size limits apply.
-- Uploaded files are only processed (e.g. to generate thumbnails) after the malware scan marked them as clean (see
-  [ADR-0014](../adr/0014-scan-uploaded-media-for-malware.md)).
-- Tokens for share links are generated with `SecureRandom` and have at least 128 bits.
+- Tokens in links (e.g. upload, gallery and edit links) are generated with `SecureRandom` and have at least 128 bits.
 - Passwords are only stored as hashes (BCrypt or Argon2). Session cookies are `HttpOnly`, `Secure` and `SameSite`.
   CSRF protection is enabled and the login is rate limited.
 - Error responses never reveal internal details (see [Error Responses](#error-responses)).
