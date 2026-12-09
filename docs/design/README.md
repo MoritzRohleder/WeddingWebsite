@@ -25,6 +25,8 @@ their ADR number, instead of repeating them. It has no requirement IDs of its ow
 |------|---------|
 | [Building Blocks](building-blocks.md) | Packages of the backend and folders of the frontend, their responsibilities and dependencies |
 | [Data Model](data-model.md) | Tables of the database, their columns and relations |
+| [API](api.md) | Map of the REST API and the requirements its resources serve |
+| [Configuration](configuration.md) | Configuration and administration of the application by the operator |
 
 ## Changing the Technical Design
 
