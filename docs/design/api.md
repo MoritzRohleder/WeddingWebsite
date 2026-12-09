@@ -79,13 +79,15 @@ the session → WW-HOST-003.
 
 ## API Version
 
-The API has its own version in the format `MAJOR.MINOR`, independent of the version of the website. The version of the
+The API has its own version according to [Semantic Versioning](https://semver.org/) in the format
+`MAJOR.MINOR.PATCH`, independent of the version of the website. The version of the
 website is not sent by the API; the frontend knows it from its build.
 
-- **Header:** Every response of the API contains the header `X-Api-Version`, e.g. `X-Api-Version: 2.3`.
+- **Header:** Every response of the API contains the header `X-Api-Version`, e.g. `X-Api-Version: 2.3.1`.
 - **MAJOR** is increased by an incompatible change, e.g. a removed or renamed endpoint or field, a new required field
   in a request or a changed meaning of a value.
 - **MINOR** is increased by a compatible change, e.g. a new endpoint or a new optional field.
+- **PATCH** is increased by a correction, if the API did not work as described and is fixed.
 - The version is defined in the backend and is the version of the generated OpenAPI specification, so the generated
   API client of the frontend knows the version it was built for →
   [ADR-0010](../adr/0010-generate-api-client-from-openapi.md).
