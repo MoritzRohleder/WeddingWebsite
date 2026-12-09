@@ -63,10 +63,12 @@ flowchart TD
 **Notification as a lower-level block:** Many features have to notify the hosts, and summaries contain figures of
 several features. To avoid cycles, `notification` never depends on a feature:
 
-- Features report what happened by publishing Spring application events, e.g. `ResponseSubmittedEvent`.
-  `notification` listens to them and decides, based on the settings, whether and when to notify.
-- Summaries receive their figures from the features through an interface that `notification` defines and the
-  features implement, e.g. a `SummaryContributor`.
+- Features report what happened by publishing Spring application events within the transaction of their change,
+  e.g. `ResponseSubmittedEvent`. `notification` listens to them, records the activity and decides, based on the
+  settings, whether and when to notify → [Flows](flows.md#notifications).
+- Summaries count the recorded activities. Figures of the current state (e.g. the current number of attending
+  guests) are provided by the features through an interface that `notification` defines and the features
+  implement, e.g. a `SummaryContributor`.
 
 **Settings:** Each feature stores the host settings it uses → WW-SET-002, e.g. `media` stores the maximum file size
 and `notification` stores the retry intervals. The specification bundles all settings only for the overview.

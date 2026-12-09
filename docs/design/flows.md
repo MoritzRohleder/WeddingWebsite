@@ -17,9 +17,9 @@ sequenceDiagram
     Browser->>RSVP: POST response
     RSVP->>RSVP: Validate deadline, guests and answers
     RSVP->>DB: Store response, guests, answers and edit token
+    RSVP->>Notification: ResponseSubmittedEvent (same transaction)
+    Notification->>DB: Store activity, notifications and confirmation e-mail
     RSVP-->>Browser: Confirmation with edit link
-    RSVP->>Notification: ResponseSubmittedEvent (after commit)
-    Notification->>DB: Add notifications and confirmation e-mail to the outbox
 ```
 
 1. The frontend loads the active questions of the current event and evaluates the display rules and conditions
@@ -28,11 +28,12 @@ sequenceDiagram
    usability only → [Code Conventions](../conventions/code-conventions.md#security). Answers to questions that are not
    shown are discarded → WW-RSVP-004.
 3. The backend stores the response, its guests and answers in one transaction and generates the edit token.
-4. After the transaction has been committed, `rsvp` publishes a `ResponseSubmittedEvent` or `ResponseChangedEvent`.
-   As the event is only published after the commit, a notification is never sent for a response that was not stored
-   → WW-RSVP-005.
-5. `notification` handles the event as described in [Notifications](#notifications). If the response has an e-mail
-   address, a confirmation e-mail is added to the outbox as well.
+4. Within the same transaction, `rsvp` publishes a `ResponseSubmittedEvent` or `ResponseChangedEvent`, and
+   `notification` stores its activity record and its messages in the outbox as described in
+   [Notifications](#notifications). If the response has an e-mail address, a confirmation e-mail is added to the
+   outbox as well. Either the response and its messages are stored together, or nothing is stored.
+5. The messages are only sent by a background job after the transaction has been committed, so a notification is
+   never sent for a response that was not stored → WW-RSVP-005.
 
 **Deadline:** Whether the deadline has passed is evaluated by the backend for every request with the end of the
 deadline day in the time zone of the event → WW-RSVP-007. A request after the deadline is rejected with
@@ -96,7 +97,8 @@ sequenceDiagram
     participant DB as Database
     participant Job as Background jobs
     participant Channel as Mail server / Discord
-    Feature->>Notification: Event (after commit)
+    Feature->>Notification: Event (same transaction)
+    Notification->>DB: Store activity record
     Notification->>DB: Add messages to the outbox (alerts and "immediately")
     loop Every minute
         Job->>DB: Read due messages
@@ -108,7 +110,8 @@ sequenceDiagram
         end
     end
     loop Every quarter of an hour
-        Job->>Feature: Ask for figures of due summaries
+        Job->>DB: Count activity records of due summaries
+        Job->>Feature: Ask for current figures, e.g. attending guests
         Job->>DB: Add summaries to the outbox
     end
 ```
@@ -116,18 +119,26 @@ sequenceDiagram
 Notifications are sent via an outbox: every message is stored in `notification_delivery` before it is sent →
 WW-NOTIFY-006.
 
-1. **Event:** A feature publishes an event after its transaction has been committed, e.g. `ResponseSubmittedEvent`,
-   `MediaQuarantinedEvent` or `PrivacyRequestReceivedEvent`.
-2. **Decision:** `notification` handles the event:
+1. **Event:** A feature publishes an event within the transaction of its change, e.g. `ResponseSubmittedEvent`,
+   `MediaQuarantinedEvent` or `PrivacyRequestReceivedEvent`. `notification` handles it in the same transaction, so
+   that the change, its activity record and its messages are stored together or not at all. A crash can therefore
+   not lose a notification.
+2. **Activity:** `notification` stores an activity record without personal data (event, type and time) in
+   `notification_activity`. It is kept when the changed data is deleted later, e.g. a deleted upload or a handled
+   general request.
+3. **Decision:** `notification` handles the event:
    - Alerts → WW-NOTIFY-005 are added to the outbox for every recipient of the alert channel.
    - Other events are added to the outbox for every channel with the frequency "immediately" → WW-NOTIFY-003.
      Channels with a summary pick them up later, channels with "off" ignore them.
-3. **Delivery:** A background job sends all pending messages whose time has come. A sent message is deleted. If
+4. **Delivery:** A background job sends all pending messages whose time has come. A sent message is deleted. If
    sending fails, the number of attempts is increased and the next attempt is scheduled with the interval of this
    retry → WW-SET-002. After the last retry, the message is marked as failed and listed in the host area.
-4. **Summaries:** A background job runs every quarter of an hour. For every channel, type and event whose summary is
-   due in the time zone of the event → WW-NOTIFY-004, it asks the features for their figures since the end of the
-   last summarized period, adds the summary to the outbox and stores the end of the period in `summary_state`.
+5. **Summaries:** A background job runs every quarter of an hour. For every channel, type and event whose summary is
+   due in the time zone of the event → WW-NOTIFY-004, it counts the activity records since the end of the last
+   summarized period, so that the summary shows what happened in the period, even if data was deleted since. Figures
+   of the current state (e.g. the current number of attending guests) are provided by the features. The job adds
+   the summary to the outbox and stores the end of the period in `summary_state`. Activity records that all
+   channels have summarized are deleted.
 
 As the outbox is stored in the database, no message is lost when the application is restarted. Messages that were
 due during a downtime are sent after the start.
