@@ -330,7 +330,7 @@ Migrations are managed with [Flyway](https://documentation.red-gate.com/flyway).
 
 - PostgreSQL specific features (e.g. `jsonb`) are only used where they are needed and kept to a minimum.
 - The database ensures data integrity itself with `NOT NULL`, foreign keys, `UNIQUE` and `CHECK` constraints.
-- `jsonb` is only used for data whose structure varies between entries (e.g. RSVP answers, content blocks).
+- `jsonb` is only used for data whose structure varies between entries (e.g. content blocks of different types).
   All other data is stored in regular columns and tables.
 - Data that is still referenced by other data is deactivated instead of deleted.
 
