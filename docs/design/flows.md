@@ -137,8 +137,8 @@ WW-NOTIFY-006.
    due in the time zone of the event → WW-NOTIFY-004, it counts the activity records since the end of the last
    summarized period, so that the summary shows what happened in the period, even if data was deleted since. Figures
    of the current state (e.g. the current number of attending guests) are provided by the features. The job adds
-   the summary to the outbox and stores the end of the period in `summary_state`. Activity records that are older
-   than the start of every open summary period are deleted.
+   the summary to the outbox and stores the end of the period in `summary_state`. Activity records are kept
+   permanently, as they contain no personal data and can be used for statistics later.
 
 As the outbox is stored in the database, no message is lost when the application is restarted. Messages that were
 due during a downtime are sent after the start.
