@@ -10,7 +10,9 @@ The rules for URLs, methods, status codes and data formats are defined in the
 
 - The current event is addressed as `/events/current`, as the public website always relates to it → WW-HOST-004.
 - Links with tokens (edit, upload and gallery links) are addressed by their token. An invalid token results in
-  `404 Not Found`, also for deactivated links of other kinds → WW-PAGE-005.
+  `404 Not Found`, so that the frontend shows the same error page as for an address that never existed. A deactivated
+  upload or gallery link returns its state without any files, so that the frontend shows the notice of a deactivated
+  link → WW-PAGE-005.
 - The API is cut into information packages, not into pages of the frontend. A page that shows information of several
   packages (e.g. the dashboard of the host area → WW-HOST-006) combines several endpoints in the frontend. The number
   of endpoints is kept as small as possible.

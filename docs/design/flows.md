@@ -189,7 +189,8 @@ sequenceDiagram
 Every response of the API contains its version in the header `X-Api-Version` → [API](api.md#api-version). The
 frontend compares the MAJOR version with the one of its generated API client. If they differ, the open page is no
 longer compatible with the backend, and the frontend shows the notice to reload the page → General Principles (New
-Versions). New versions of the website without incompatible API changes do not show the notice.
+Versions). New versions of the website without incompatible API changes do not show the notice. The API has one
+version for all endpoints, so an incompatible change of the host API also shows the notice on public pages.
 
 Before the page is reloaded, the frontend stores the input of the open form in the session storage of the browser,
 without passwords, webhooks and other secrets, and restores it after the reload as far as the fields still exist.

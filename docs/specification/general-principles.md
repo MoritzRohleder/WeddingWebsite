@@ -49,11 +49,11 @@ host is asked to confirm it first (Shared UI Texts: Unsaved changes).
 **Concurrent Changes:** If several hosts change the same data at the same time, the change saved last applies.
 
 **New Versions:** If the website changes in a way that the page a user or host has opened no longer works with it, a
-notice asks them to reload the page. Updates that do not affect the opened page do not show the notice. The notice does
-not force the reload, so that a form can be completed first. If the page is reloaded, the input of forms is kept in the
-browser and restored afterwards, as far as the fields still exist. Passwords, webhooks and other secrets are never
-stored in the browser and have to be entered again. Files selected for an upload cannot be restored and have to be
-selected again.
+notice asks them to reload the page. Only updates with incompatible changes show the notice. It can also be shown on
+pages that are not affected by the change, which is accepted as such updates are rare. The notice does not force the
+reload, so that a form can be completed first. If the page is reloaded, the input of forms is kept in the browser and
+restored afterwards, as far as the fields still exist. Passwords, webhooks and other secrets are never stored in the
+browser and have to be entered again. Files selected for an upload cannot be restored and have to be selected again.
 
 **System Invariants:** The following statements always hold true:
 
