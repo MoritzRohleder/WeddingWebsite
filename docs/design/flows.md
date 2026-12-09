@@ -122,8 +122,8 @@ without passwords, webhooks and other secrets, and restores it after the reload 
 
 The legal texts of the developers are Markdown files of the frontend →
 [Building Blocks](building-blocks.md#legal-texts). The privacy policy contains placeholders, e.g. `{{controllerName}}`,
-which the frontend fills with the privacy information of the hosts from `GET /api/legal-information`. Markdown is sanitized when it is rendered →
-[Code Conventions](../conventions/code-conventions.md#security).
+which the frontend fills with the privacy information of the hosts from `GET /api/legal-information`. Markdown is
+sanitized when it is rendered → [Code Conventions](../conventions/code-conventions.md#security).
 
 ## Background Jobs
 
