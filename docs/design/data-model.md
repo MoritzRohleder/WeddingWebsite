@@ -62,13 +62,13 @@ erDiagram
 
 | Table | Columns | Notes |
 |-------|---------|-------|
-| `question` | `event_id`, `text`, `type` (`TEXT`, `YES_NO`, `SINGLE_CHOICE`, `MULTIPLE_CHOICE`, `NUMBER`), `scope` (`PER_GUEST`, `PER_RESPONSE`), `asked_for` (`ATTENDING`, `NOT_ATTENDING`, `BOTH`), `required`, `active`, `position`, `max_length` (null), `min_value` (null), `max_value` (null), `condition_question_id` (null), `condition_yes_no` (null) | The limits are only used for the matching types. `condition_yes_no` is used if the condition is a yes/no question |
-| `question_option` | `question_id`, `text`, `position` | Options of choice questions |
-| `question_condition_option` | `question_id`, `question_option_id` | Options of a choice question for which the condition is met |
+| `question` | `event_id`, `text`, `type` (`TEXT`, `YES_NO`, `SINGLE_CHOICE`, `MULTIPLE_CHOICE`, `NUMBER`), `scope` (`PER_GUEST`, `PER_RESPONSE`), `asked_for` (`ATTENDING`, `NOT_ATTENDING`, `BOTH`), `required`, `active`, `position`, `max_length` (null), `min_value` (null), `max_value` (null), `condition_question_id` (null) | The limits are only used for the matching types. If a condition is set, the options for which it is met are stored in `question_condition_option` |
+| `question_option` | `question_id`, `text`, `position` | Options of choice questions. Yes/no questions are stored like single choice questions with the two fixed options "yes" and "no", so that conditions, answers and statistics work the same way for all of them |
+| `question_condition_option` | `question_id`, `question_option_id` | Options of the condition question for which the condition is met |
 | `response` | `event_id`, `edit_token`, `email` (null), `language` | `uq_response_edit_token` |
 | `guest` | `response_id`, `name`, `attending`, `position` | At least one per response, checked by the service |
-| `answer` | `response_id`, `guest_id` (null for questions per response), `question_id`, `question_text`, `value_text` (null), `value_yes_no` (null), `value_number` (null) | `question_text` keeps the text as it was shown → WW-RSVP-005. Exactly one value column is used, depending on the type of the question |
-| `answer_option` | `answer_id`, `question_option_id`, `option_text` | Selected options of choice questions. `option_text` keeps the text as it was shown |
+| `answer` | `response_id`, `guest_id` (null for questions per response), `question_id`, `question_text`, `value_text` (null), `value_number` (null) | `question_text` keeps the text as it was shown → WW-RSVP-005. `value_text` is used for text questions, `value_number` for number questions, `answer_option` for all other types |
+| `answer_option` | `answer_id`, `question_option_id`, `option_text` | Selected options of yes/no and choice questions. `option_text` keeps the text as it was shown |
 
 ### Packages `content` and `asset`
 
