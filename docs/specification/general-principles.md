@@ -48,11 +48,11 @@ host is asked to confirm it first (Shared UI Texts: Unsaved changes).
 
 **Concurrent Changes:** If several hosts change the same data at the same time, the change saved last applies.
 
-**New Versions:** If a new version of the website is released while a user or host is using it, a notice asks them to
-reload the page. The notice does not force the reload, so that a form can be completed first. If the page is reloaded,
-the input of forms is kept in the browser and restored afterwards, as far as the fields still exist. Passwords,
-webhooks and other secrets are never stored in the browser and have to be entered again. Files selected for an upload
-cannot be restored and have to be selected again.
+**New Versions:** If a new version of the website is released that is not compatible with the page a user or host has
+opened, a notice asks them to reload the page. The notice does not force the reload, so that a form can be completed
+first. If the page is reloaded, the input of forms is kept in the browser and restored afterwards, as far as the fields
+still exist. Passwords, webhooks and other secrets are never stored in the browser and have to be entered again. Files
+selected for an upload cannot be restored and have to be selected again.
 
 **System Invariants:** The following statements always hold true:
 
@@ -266,4 +266,5 @@ Ideas that may be specified and implemented later. They are not part of the curr
 | Static map image | When the hosts save the location block, the website generates a static map image of the address once, e.g. from OpenStreetMap with attribution, and delivers it itself, so that no data of users is transferred to third parties. Alternative to "Embedded map with consent", only one of the two is implemented; which one has to be decided (WW-LAND-004). |
 | Operator area | A protected area in which the operator administers the installation, e.g. the host accounts and the operator settings, instead of using commands and environment variables (WW-HOST-001, WW-SET-001). |
 | Backups | The website creates backups of its data (database and files) and can restore them, e.g. as an archive that the operator downloads. |
+| Technical users | The operator creates technical users with which other websites use the API of the website, e.g. to show the key facts or the FAQ of the current event on another website. The operator passes the access data to the operator of the other website. |
 | Contact service of the developers | A central service operated by the developers receives the messages of the contact pages of all installations and transmits them to GitHub, so that operators no longer need their own access to GitHub (WW-CONTACT-002). |

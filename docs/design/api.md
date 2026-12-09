@@ -45,7 +45,6 @@ against automated submissions → WW-RSVP-008.
 | Messages | `POST /api/messages` | Contact form for the hosts | WW-CONTACT-004 |
 | Developer contact | `POST /api/developer-messages` | Contact page of the developers, transmitted to GitHub | WW-CONTACT-001, 002 |
 | Legal information | `GET /api/legal-information` | Legal notice and privacy information of the hosts | WW-LEGAL-001 to 003 |
-| Version | `GET /api/versions/current` | Version of the running application, to detect new versions | General Principles (New Versions) |
 
 ## Host API
 
@@ -77,6 +76,23 @@ the session → WW-HOST-003.
 | Failed notifications | `GET /api/host/failed-notifications`, `POST …/{id}/resend`, `DELETE …/{id}` | Sending failed notifications again or acknowledging them | WW-NOTIFY-006 |
 | Messages | `GET /api/host/messages` (paginated), `PATCH`, `DELETE /api/host/messages/{id}` | General requests and privacy requests, marking them as done | WW-CONTACT-004 |
 | Legal information | `GET`, `PUT /api/host/legal-information` | Legal notice and privacy information of the hosts | WW-LEGAL-001, 003 |
+
+## API Version
+
+The API has its own version in the format `MAJOR.MINOR`, independent of the version of the website. The version of the
+website is not sent by the API; the frontend knows it from its build.
+
+- **Header:** Every response of the API contains the header `X-Api-Version`, e.g. `X-Api-Version: 2.3`.
+- **MAJOR** is increased by an incompatible change, e.g. a removed or renamed endpoint or field, a new required field
+  in a request or a changed meaning of a value.
+- **MINOR** is increased by a compatible change, e.g. a new endpoint or a new optional field.
+- The version is defined in the backend and is the version of the generated OpenAPI specification, so the generated
+  API client of the frontend knows the version it was built for →
+  [ADR-0010](../adr/0010-generate-api-client-from-openapi.md).
+- If the MAJOR version in the header differs from the one of the API client, the frontend asks to reload the page →
+  [Flows](flows.md#new-versions).
+
+The version is changed in the pull request that changes the API. Incompatible changes are kept as rare as possible.
 
 ## Other Endpoints
 

@@ -344,7 +344,8 @@ Migrations are managed with [Flyway](https://documentation.red-gate.com/flyway).
 - Resources are named as nouns in plural and `kebab-case`, e.g. `/api/wishlist-items`. URLs contain no verbs.
 - Actions that do not fit the resource model are modeled as a sub-resource with `POST`, e.g.
   `POST /api/host/upload-links/{id}/regenerate`.
-- The API is not versioned, as frontend and backend are always released together.
+- URLs of the API contain no version. The API has its own version, which is sent in a header with every response and
+  is independent of the version of the website.
 
 ### Methods and Status Codes
 

@@ -176,9 +176,9 @@ sequenceDiagram
 sequenceDiagram
     participant Browser
     participant Backend
-    Browser->>Backend: GET current version (regularly and on route changes)
-    Backend-->>Browser: Version
-    alt Version differs
+    Browser->>Backend: Any API request
+    Backend-->>Browser: Response with header X-Api-Version
+    alt MAJOR version differs from the API client
         Browser->>Browser: Show notice to reload
         Browser->>Browser: Store form input without secrets in the session storage
         Browser->>Backend: Reload page
@@ -186,8 +186,10 @@ sequenceDiagram
     end
 ```
 
-The frontend knows the version it was built with. It requests `GET /api/versions/current` regularly and when the
-route changes. If the versions differ, it shows the notice to reload the page → General Principles (New Versions).
+Every response of the API contains its version in the header `X-Api-Version` → [API](api.md#api-version). The
+frontend compares the MAJOR version with the one of its generated API client. If they differ, the open page is no
+longer compatible with the backend, and the frontend shows the notice to reload the page → General Principles (New
+Versions). New versions of the website without incompatible API changes do not show the notice.
 
 Before the page is reloaded, the frontend stores the input of the open form in the session storage of the browser,
 without passwords, webhooks and other secrets, and restores it after the reload as far as the fields still exist.
