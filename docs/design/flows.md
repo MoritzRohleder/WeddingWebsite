@@ -164,10 +164,14 @@ sequenceDiagram
 2. On success, the backend creates a session with an `HttpOnly`, `Secure` and `SameSite` cookie and resets the failed
    attempts. Requests that change data require a CSRF token →
    [Code Conventions](../conventions/code-conventions.md#security).
-3. Every request to the host API extends the session on the server. The frontend tracks the activity of the host
+3. With every request to the host API, the backend checks that the account still exists and that its password was
+   not changed after the login (`password_changed_at`). Otherwise, it ends the session and answers with
+   `401 Unauthorized` and the reason, and the frontend shows a notice that the access was removed or that the
+   password was changed and the host has to log in again → [Configuration](configuration.md#host-account-commands).
+4. Every request to the host API extends the session on the server. The frontend tracks the activity of the host
    (e.g. typing or clicking) → WW-HOST-003. If there was activity without a request, it sends a request to
    `GET /api/host/sessions/current` at most once per minute, so that typing in a form keeps the session alive.
-4. The frontend knows the timeout from the session and shows the warning two minutes before it expires. "Stay logged
+5. The frontend knows the timeout from the session and shows the warning two minutes before it expires. "Stay logged
    in" sends a request that extends the session.
 
 ## New Versions

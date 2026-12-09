@@ -115,7 +115,7 @@ Unfinished uploads are managed by the tus implementation and only become a `medi
 |-------|---------|-------|
 | `message` | `event_id`, `type` (`GENERAL`, `PRIVACY_ACCESS`, `PRIVACY_CORRECTION`, `PRIVACY_DELETION`), `name` (null), `email` (null), `text` (null), `done_at` (null) | Handled privacy requests are deleted three years after `done_at` → WW-CONTACT-004 |
 | `legal_information` | `legal_notice` (null), `controller_name` (null), `controller_address` (null), `controller_email` (null), `retention` (null), `further_information` (null) | One row. The fields stay empty until the hosts fill them → WW-LEGAL-003 |
-| `host_account` | `username`, `password_hash`, `failed_attempts`, `locked_until` (null) | `uq_host_account_username` |
+| `host_account` | `username`, `password_hash`, `password_changed_at`, `failed_attempts`, `locked_until` (null) | `uq_host_account_username`. `password_changed_at` ends sessions that were started before the password was changed → [Flows](flows.md#login-and-session) |
 
 ## Not Stored in the Database
 

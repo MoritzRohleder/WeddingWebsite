@@ -18,6 +18,10 @@ host area.
 
 **Forgotten Password:** A host who forgot their password contacts the operator, who sets a new password.
 
+**Changes by the Operator:** If the operator removes a host account or sets a new password, an active session of the
+host ends with the next action of the host. A notice explains that the access was removed or that the password was
+changed and the host has to log in again.
+
 ---
 
 ### WW-HOST-002: Login Protection

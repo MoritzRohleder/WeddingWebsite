@@ -75,5 +75,6 @@ the command and exits. This way, the command can run while the website is runnin
 sending notifications twice.
 
 **Effect:** The command writes to the same database as the running website, so a created account can log in
-immediately. Sessions are held in the memory of the running website → [Data Model](data-model.md), so the command
-cannot end them. A new password applies from the next login.
+immediately. The command cannot reach the browsers of the hosts directly. Instead, the running website checks the
+account with every request of a session → [Flows](flows.md#login-and-session): after `host delete` or
+`host set-password`, the session of the affected host ends with its next request, and a notice explains why.
