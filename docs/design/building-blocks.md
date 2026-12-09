@@ -22,7 +22,7 @@ The base package is `io.github.moritzrohleder.weddingwebsite`. Packages are orga
 | `media` | Upload links, resumable uploads, duplicate check, scan status and quarantine, metadata, processing, management of files and storage | WW-MEDIA-001 to 007, 010, 011 |
 | `scan` | Integration of the malware scanner. It scans a file and returns the result, the scan status is stored by `media` | WW-MEDIA-006 |
 | `gallery` | Gallery links, the gallery and downloads for users | WW-MEDIA-008, 009 |
-| `notification` | Notification channels, alert channel, frequencies, summaries, delivery and retries, also of confirmation e-mails | WW-NOTIFY-001 to 006 |
+| `notification` | Notification channels, alert channel, frequencies, summaries, delivery and retries, also of confirmation e-mails, and the recorded activities | WW-NOTIFY-001 to 006, WW-HOST-007 |
 | `message` | Messages of the contact form for the hosts, general requests and privacy requests | WW-CONTACT-004 |
 | `contact` | Transmission of the contact page of the developers to GitHub | WW-CONTACT-001, 002 |
 | `legal` | Legal notice and privacy information of the hosts | WW-LEGAL-001 to 003 |
@@ -87,7 +87,7 @@ Every feature is loaded lazily via its route →
 | `shared/` | Reusable UI components, e.g. the confirmation dialog, the dialog for external links and the rendering of formatted text |
 | `api/` | The API client generated from the OpenAPI specification → [ADR-0010](../adr/0010-generate-api-client-from-openapi.md). It is not changed by hand |
 | `features/public/` | `landing`, `rsvp`, `wishlist`, `faq`, `gallery` (upload page and gallery), `contact` (contact overview, contact page, contact form for the hosts), `legal` (legal notice, privacy policy, accessibility statement), `error` |
-| `features/host/` | `login`, `dashboard` (combines the key figures of several endpoints → WW-HOST-006), `event`, `rsvp`, `content` (landing page, wish list, FAQ), `media` (upload links, gallery links, files, quarantine, storage), `notifications`, `messages`, `legal`, `account` |
+| `features/host/` | `login`, `dashboard` (combines the key figures of several endpoints → WW-HOST-006), `activity`, `event`, `rsvp`, `content` (landing page, wish list, FAQ), `media` (upload links, gallery links, files, quarantine, storage), `notifications`, `messages`, `legal`, `account` |
 
 ### Legal Texts
 

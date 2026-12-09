@@ -70,6 +70,7 @@ the session → WW-HOST-003.
 | Upload links | `GET`, `POST /api/host/upload-links`, `PATCH /api/host/upload-links/{id}`, `POST …/{id}/regenerate` | Managing upload links | WW-MEDIA-001 |
 | Gallery links | `GET`, `POST /api/host/gallery-links`, `PATCH /api/host/gallery-links/{id}`, `POST …/{id}/regenerate` | Managing gallery links | WW-MEDIA-008 |
 | Media files | `GET /api/host/media-files` (paginated), `PATCH`, `DELETE /api/host/media-files/{id}`, `POST …/{id}/release`, `GET …/{id}/content`, `GET /api/host/media-files/archive` | Managing files: hiding, removing the uploader name, deleting, releasing from the quarantine and downloading | WW-MEDIA-006, 007, 010 |
+| Activity | `GET /api/host/events/{id}/activity` | Number of activities per day and type within a period | WW-HOST-007 |
 | Storage | `GET /api/host/storage` | Used storage and storage space | WW-MEDIA-011 |
 | Media settings | `GET`, `PUT /api/host/media-settings` | Settings of the media | WW-SET-002 |
 | Notification settings | `GET`, `PUT /api/host/notification-settings` | Mail server, language, frequencies, summaries and retries | WW-NOTIFY-001, 003, 004, 006 |

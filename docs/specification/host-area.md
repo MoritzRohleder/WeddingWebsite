@@ -100,6 +100,7 @@ marker with the number of affected items, e.g. the number of quarantined files.
 | Menu Item | Content |
 |-----------|---------|
 | Dashboard | Key figures of the current event → [WW-HOST-006](#ww-host-006-dashboard) |
+| Activity | What happened on the website over time → [WW-HOST-007](#ww-host-007-activity-statistics) |
 | Event | Data of the current event, creating a new event, past events → [WW-HOST-004](#ww-host-004-events) |
 | RSVP | Questions, responses and statistics → [RSVP](rsvp.md) |
 | Content | Landing page, wish list and FAQ → [Landing Page](landing-page.md), [Wish List](wishlist.md), [FAQ](faq.md) |
@@ -125,3 +126,27 @@ The dashboard is the start page of the host area and shows the key figures of th
 - **Required Actions:** quarantined files, failed notifications, open messages to the hosts, a missing alert channel
   recipient and missing required privacy information, each with a
   link to the corresponding page.
+
+---
+
+### WW-HOST-007: Activity Statistics
+
+*Dependencies: [WW-HOST-004](#ww-host-004-events), [WW-NOTIFY-004](notifications.md#ww-notify-004-summaries)*
+
+The host area shows what happened on the website over time, based on the activities that are recorded for the
+notifications → [WW-NOTIFY-004](notifications.md#ww-notify-004-summaries).
+
+**Content:** A table shows per day the number of new and changed responses, uploads, files moved to the quarantine,
+files that were pending too long, uploads rejected because the storage was full, storage warnings, general requests
+and privacy requests.
+
+**Filter:** The table can be filtered by event and by period. By default, it shows the current event and the last 30
+days.
+
+**Time Zone:** Days are counted in the time zone of the event → [WW-HOST-004](#ww-host-004-events).
+
+**Retention:** The activities contain no personal data and are kept permanently, also when the data they refer to is
+deleted.
+
+> **Example:** On the day of the wedding, the table shows 2 changed responses, 214 uploads and 1 file moved to the
+> quarantine.
