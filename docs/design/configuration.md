@@ -1,10 +1,48 @@
 # Configuration
 
-This file describes how the operator configures and administers the application. The settings of the hosts are
-described in the [data model](data-model.md).
+This file describes how the operator configures and administers the application. The settings of the hosts are stored
+in the database → [Data Model](data-model.md).
 
-> [!NOTE]
-> This file is not complete yet. The configuration of the operator settings → WW-SET-001 is added later.
+## Configuration of the Operator
+
+The operator configures the application with environment variables. They are bound to `@ConfigurationProperties`
+records and validated when the application starts →
+[Code Conventions](../conventions/code-conventions.md#dependency-injection-and-configuration). An invalid or missing
+required value prevents the start → WW-SET-001.
+
+The repository contains a file `.env.example` with all variables and placeholders instead of real values →
+[AGENTS.md](../../AGENTS.md).
+
+### Settings
+
+The settings of the operator → WW-SET-001 are mapped to the following variables. The default values and allowed
+values are defined in the specification.
+
+| Setting | Environment variable |
+|---------|----------------------|
+| Failed login attempts before the lock | `WEDDINGWEBSITE_LOGIN_MAX_FAILED_ATTEMPTS` |
+| Duration of the login lock in minutes | `WEDDINGWEBSITE_LOGIN_LOCK_MINUTES` |
+| Session timeout in minutes | `WEDDINGWEBSITE_SESSION_TIMEOUT_MINUTES` |
+| Submissions per origin within the spam period | `WEDDINGWEBSITE_SPAM_MAX_SUBMISSIONS` |
+| Spam period in minutes | `WEDDINGWEBSITE_SPAM_PERIOD_MINUTES` |
+| Storage space for media in GB | `WEDDINGWEBSITE_MEDIA_STORAGE_SPACE_GB` |
+| Access to GitHub | `WEDDINGWEBSITE_GITHUB_TOKEN` |
+
+### Connections and Secrets
+
+The application additionally needs the following values, which are not settings in the sense of the specification:
+
+| Value | Environment variable | Required |
+|-------|----------------------|----------|
+| Public address of the website, used for links in notifications and QR codes | `WEDDINGWEBSITE_PUBLIC_URL` | Yes |
+| Key for encrypting secrets in the database (SMTP password, Discord webhooks) | `WEDDINGWEBSITE_ENCRYPTION_KEY` | Yes |
+| Database address, user and password | `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | Yes |
+| Object storage address, bucket and access keys | `WEDDINGWEBSITE_STORAGE_ENDPOINT`, `WEDDINGWEBSITE_STORAGE_BUCKET`, `WEDDINGWEBSITE_STORAGE_ACCESS_KEY`, `WEDDINGWEBSITE_STORAGE_SECRET_KEY` | Yes |
+| Address of the malware scanner | `WEDDINGWEBSITE_SCANNER_HOST`, `WEDDINGWEBSITE_SCANNER_PORT` | Yes |
+| Directory for incomplete uploads | `WEDDINGWEBSITE_UPLOAD_DIRECTORY` | No, defaults to a directory in the container |
+
+The encryption key cannot be changed without losing the encrypted secrets. In that case, the hosts have to enter the
+SMTP password and the Discord webhooks again.
 
 ## Host Account Commands
 
