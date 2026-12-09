@@ -88,8 +88,8 @@ summaries. If the day of the month does not exist in a month, the summary is sen
 **One Event per Summary:** Every summary relates to exactly one event and only contains what happened in this event,
 e.g. the responses of the event or the files uploaded via its upload links. If something happened in several events
 within a period, a separate summary is sent for each of them. The schedule of a summary is evaluated in the time zone of
-its event → [WW-HOST-004](host-area.md#ww-host-004-events). General requests to the hosts belong to the event that was
-current when they were sent.
+its event → [WW-HOST-004](host-area.md#ww-host-004-events). Messages to the hosts and storage warnings belong to the
+event that was current when they occurred.
 
 **Content of a Response Summary:**
 
@@ -100,7 +100,19 @@ current when they were sent.
 **Content of an Upload Summary:**
 
 - the number of uploaded files within the period, and how many of them were moved to the quarantine,
+- the number of files that were pending too long → [WW-MEDIA-006](media.md#ww-media-006-malware-scan-and-quarantine),
+- whether the storage warning threshold was reached, and the number of uploads rejected because the storage was full
+  → [WW-MEDIA-011](media.md#ww-media-011-storage),
 - a link to the media in the host area.
+
+**Content of a Request Summary:**
+
+- the number of general requests and of privacy requests within the period →
+  [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts),
+- a link to the messages in the host area.
+
+Alerts are notified immediately in addition → [WW-NOTIFY-005](#ww-notify-005-alert-channel). The summaries list them
+again, so that they give a complete picture of the period.
 
 **Empty Summaries:** If no event occurred within the period, a summary for the current event is sent anyway, stating
 that nothing new has happened, so that it is clear that the notifications are working.

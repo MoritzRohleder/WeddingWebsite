@@ -48,11 +48,12 @@ host is asked to confirm it first (Shared UI Texts: Unsaved changes).
 
 **Concurrent Changes:** If several hosts change the same data at the same time, the change saved last applies.
 
-**New Versions:** If a new version of the website is released while a user or host is using it, a notice asks them to
-reload the page. The notice does not force the reload, so that a form can be completed first. If the page is reloaded,
-the input of forms is kept in the browser and restored afterwards, as far as the fields still exist. Passwords,
-webhooks and other secrets are never stored in the browser and have to be entered again. Files selected for an upload
-cannot be restored and have to be selected again.
+**New Versions:** If the website changes in a way that the page a user or host has opened no longer works with it, a
+notice asks them to reload the page. Only updates with incompatible changes show the notice. It can also be shown on
+pages that are not affected by the change, which is accepted as such updates are rare. The notice does not force the
+reload, so that a form can be completed first. If the page is reloaded, the input of forms is kept in the browser and
+restored afterwards, as far as the fields still exist. Passwords, webhooks and other secrets are never stored in the
+browser and have to be entered again. Files selected for an upload cannot be restored and have to be selected again.
 
 **System Invariants:** The following statements always hold true:
 
@@ -239,7 +240,7 @@ Open points have to be resolved before the affected requirements are implemented
 
 | Topic | Status |
 |-------|--------|
-| Technical design document describing how the application is built (e.g. data model, components, API overview, technical flows), e.g. structured according to arc42. To be created once code exists. | To be defined |
+| Technical design describing how the application is built (building blocks, data model, API overview, technical flows, configuration, runtime environment) in the [technical design](../design/README.md). | In progress |
 | Move `.well-known/security.txt` into the public folder of the frontend, so that it is delivered by the website, when the frontend skeleton is created (WW-CONTACT-003). | To be done |
 
 ---
@@ -264,4 +265,8 @@ Ideas that may be specified and implemented later. They are not part of the curr
 | Verification of external links | External links are checked for safety by a service when they are saved and regularly afterwards. Links that could not be verified are opened only after a warning (General Principles: External Links). |
 | Embedded map with consent | The location block shows an embedded map of a third party, which is only loaded after the user agreed to it, e.g. via a "Load map" button. The consent is stored in the browser and can be withdrawn. Requires an exception from the principle No Tracking. Alternative to "Static map image", only one of the two is implemented; which one has to be decided (WW-LAND-004). |
 | Static map image | When the hosts save the location block, the website generates a static map image of the address once, e.g. from OpenStreetMap with attribution, and delivers it itself, so that no data of users is transferred to third parties. Alternative to "Embedded map with consent", only one of the two is implemented; which one has to be decided (WW-LAND-004). |
+| Operator area | A protected area in which the operator administers the installation, e.g. the host accounts and the operator settings, instead of using commands and environment variables (WW-HOST-001, WW-SET-001). |
+| Backups | The website creates backups of its data (database and files) and can restore them, e.g. as an archive that the operator downloads. |
+| Technical users | The operator creates technical users with which other websites use the API of the host area, e.g. to show the responses or the statistics in another application. The public API can already be used without login. The operator passes the access data to the operator of the other website. Once implemented, an incompatible change of the API is also a breaking change of the website. |
+| Activity chart | The activity statistics are additionally shown as a chart (WW-HOST-007). |
 | Contact service of the developers | A central service operated by the developers receives the messages of the contact pages of all installations and transmits them to GitHub, so that operators no longer need their own access to GitHub (WW-CONTACT-002). |

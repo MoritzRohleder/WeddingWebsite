@@ -1,0 +1,70 @@
+# Runtime Environment
+
+This file describes which services the application needs at runtime and how they are connected. It does not describe
+the hardware or the hosting: the services can run on any machine that runs containers.
+
+## Services
+
+```mermaid
+flowchart LR
+    User((Browser)) -->|HTTPS| Proxy[Reverse proxy]
+    Proxy --> App[Application]
+    App --> DB[(PostgreSQL)]
+    App --> Storage[(Object storage)]
+    App --> Scanner[Malware scanner]
+    App -.-> SMTP[Mail server]
+    App -.-> Discord[Discord]
+    App -.-> GitHub[GitHub]
+```
+
+| Service | Purpose | Decision |
+|---------|---------|----------|
+| Application | Spring Boot backend with the Angular frontend, one container image | [ADR-0002](../adr/0002-deliver-spring-boot-and-angular-as-single-image.md) |
+| PostgreSQL | Database | [ADR-0003](../adr/0003-use-postgresql-as-database.md) |
+| Object storage | S3-compatible storage for media and assets, e.g. Garage | [ADR-0005](../adr/0005-use-garage-as-object-storage.md) |
+| Malware scanner | ClamAV daemon (`clamd`) | [ADR-0014](../adr/0014-scan-uploaded-media-for-malware.md) |
+| Reverse proxy | Terminates HTTPS and forwards requests to the application, e.g. Caddy | – |
+
+External services are optional and only used if they are configured → [Configuration](configuration.md):
+
+| Service | Purpose |
+|---------|---------|
+| Mail server (SMTP) | E-mail notifications and confirmation e-mails → WW-NOTIFY-001 |
+| Discord | Notifications via webhooks → WW-NOTIFY-001 |
+| GitHub | Transmission of the contact page of the developers → WW-CONTACT-002 |
+
+## Network
+
+- Only the reverse proxy is reachable from outside. The application, the database, the object storage and the
+  malware scanner are only reachable within an internal network.
+- The application only accepts forwarded headers (e.g. the address of the user for the spam protection →
+  WW-RSVP-008) from the reverse proxy.
+
+## Data
+
+| Data | Stored in | Needs a backup |
+|------|-----------|----------------|
+| Database | Volume of PostgreSQL | Yes |
+| Media and assets | Volume of the object storage | Yes |
+| Incomplete uploads | Temporary directory of the application, on a volume | No |
+| Signatures of the malware scanner | Volume of the malware scanner | No, they are downloaded again |
+
+Database and object storage have to be backed up together, as the database references the files in the object
+storage. How backups are made is outside of the scope of the application.
+
+## Requirements of the Application
+
+- The application runs as **one instance**. Sessions → [Data Model](data-model.md), background jobs →
+  [Flows](flows.md#background-jobs) and incomplete uploads rely on it.
+- The containers do not run as root.
+- The database user of the application only has the permissions the application needs.
+- The application provides a health check at `/actuator/health`, which the container runtime uses to restart it if
+  necessary → [API](api.md#other-endpoints).
+- The malware scanner holds its signatures in memory and needs about 1 to 1.5 GB of memory →
+  [ADR-0014](../adr/0014-scan-uploaded-media-for-malware.md).
+
+## Reference Setup
+
+The repository contains a Docker Compose file that starts all services with the network and volumes described above.
+It is the reference for operators and is used for local development. It is created together with the project
+skeleton.

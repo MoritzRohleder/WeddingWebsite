@@ -9,7 +9,8 @@ anywhere on the public website.
 ## Features
 
 The following table gives an overview. The detailed behavior of the website is defined in the
-[functional specification](docs/specification/README.md).
+[functional specification](docs/specification/README.md), its structure in the
+[technical design](docs/design/README.md).
 
 | Area | Description |
 |------|-------------|
