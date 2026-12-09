@@ -27,7 +27,6 @@ The base package is `io.github.moritzrohleder.weddingwebsite`. Packages are orga
 | `contact` | Transmission of the contact page of the developers to GitHub | WW-CONTACT-001, 002 |
 | `legal` | Legal notice and privacy information of the hosts | WW-LEGAL-001 to 003 |
 | `auth` | Host accounts, login, login protection, session timeout and password change | WW-HOST-001 to 003 |
-| `dashboard` | Key figures of the host area, read from the other features | WW-HOST-006 |
 
 ### Supporting Packages
 
@@ -59,11 +58,6 @@ flowchart TD
     gallery --> media
     message --> event
     message --> notification
-    dashboard --> rsvp
-    dashboard --> media
-    dashboard --> message
-    dashboard --> notification
-    dashboard --> legal
 ```
 
 **Notification as a lower-level block:** Many features have to notify the hosts, and summaries contain figures of
@@ -91,7 +85,7 @@ Every feature is loaded lazily via its route →
 | `shared/` | Reusable UI components, e.g. the confirmation dialog, the dialog for external links and the rendering of formatted text |
 | `api/` | The API client generated from the OpenAPI specification → [ADR-0010](../adr/0010-generate-api-client-from-openapi.md). It is not changed by hand |
 | `features/public/` | `landing`, `rsvp`, `wishlist`, `faq`, `gallery` (upload page and gallery), `contact` (contact overview, contact page, contact form for the hosts), `legal` (legal notice, privacy policy, accessibility statement), `error` |
-| `features/host/` | `login`, `dashboard`, `event`, `rsvp`, `content` (landing page, wish list, FAQ), `media` (upload links, gallery links, files, quarantine, storage), `notifications`, `messages`, `legal`, `account` |
+| `features/host/` | `login`, `dashboard` (combines the key figures of several endpoints → WW-HOST-006), `event`, `rsvp`, `content` (landing page, wish list, FAQ), `media` (upload links, gallery links, files, quarantine, storage), `notifications`, `messages`, `legal`, `account` |
 
 ### Legal Texts
 

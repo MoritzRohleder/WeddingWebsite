@@ -490,4 +490,3 @@ are excluded from the coverage.
 - Passwords are only stored as hashes (BCrypt or Argon2). Session cookies are `HttpOnly`, `Secure` and `SameSite`.
   CSRF protection is enabled and the login is rate limited.
 - Error responses never reveal internal details (see [Error Responses](#error-responses)).
-- Containers do not run as root and the database user only has the permissions the application needs.

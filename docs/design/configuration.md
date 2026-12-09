@@ -10,8 +10,9 @@ records and validated when the application starts →
 [Code Conventions](../conventions/code-conventions.md#dependency-injection-and-configuration). An invalid or missing
 required value prevents the start → WW-SET-001.
 
-The repository contains a file `.env.example` with all variables and placeholders instead of real values →
-[AGENTS.md](../../AGENTS.md).
+The repository contains a file `.env.example` with all variables. Variables with a default value contain it and can
+be used unchanged. Secrets and values that depend on the installation, e.g. passwords or the public address, contain
+placeholders → [AGENTS.md](../../AGENTS.md).
 
 ### Settings
 

@@ -11,8 +11,12 @@ The rules for URLs, methods, status codes and data formats are defined in the
 - The current event is addressed as `/events/current`, as the public website always relates to it → WW-HOST-004.
 - Links with tokens (edit, upload and gallery links) are addressed by their token. An invalid token results in
   `404 Not Found`, also for deactivated links of other kinds → WW-PAGE-005.
-- Lists that are edited and saved as a whole (e.g. the content blocks or the FAQ) are replaced with `PUT`, so that
-  changes only become visible when they are saved → WW-LAND-006, WW-WISH-003, WW-FAQ-002.
+- The API is cut into information packages, not into pages of the frontend. A page that shows information of several
+  packages (e.g. the dashboard of the host area → WW-HOST-006) combines several endpoints in the frontend. The number
+  of endpoints is kept as small as possible.
+- Single entries (e.g. a question, a response or an FAQ entry) are addressed by their ID.
+- The content blocks of the landing page are replaced as a whole with `PUT`, as the hosts edit them together with a
+  preview and save them at once → WW-LAND-006.
 
 ## Public API
 
@@ -49,16 +53,16 @@ the session → WW-HOST-003.
 |----------|-----------|---------|--------------|
 | Session | `POST /api/host/sessions`, `GET`, `DELETE /api/host/sessions/current` | Login, state of the session and logout | WW-HOST-001 to 003 |
 | Password | `PUT /api/host/accounts/current/password` | Changing the own password | WW-HOST-001 |
-| Dashboard | `GET /api/host/dashboard` | Key figures and required actions | WW-HOST-006 |
 | Events | `GET`, `POST /api/host/events`, `GET`, `PATCH /api/host/events/{id}`, `POST …/{id}/reactivate` | Events, creating a new event and reactivation | WW-HOST-004 |
-| Questions | `GET`, `POST /api/host/events/{id}/questions`, `PATCH`, `DELETE /api/host/questions/{id}`, `PUT /api/host/events/{id}/question-order` | Managing the questions of an event | WW-RSVP-002 to 004, 009 |
+| Questions | `GET`, `POST /api/host/events/{id}/questions`, `GET`, `PATCH`, `DELETE /api/host/questions/{id}`, `PUT /api/host/events/{id}/question-order` | Managing the questions of an event | WW-RSVP-002 to 004, 009 |
 | Responses | `GET /api/host/events/{id}/responses` (paginated), `GET`, `DELETE /api/host/responses/{id}`, `POST …/{id}/edit-link/regenerate` | Reviewing and deleting responses, retrieving and regenerating edit links | WW-RSVP-010 |
 | Statistics | `GET /api/host/events/{id}/statistics` | Statistics of the responses | WW-RSVP-011 |
 | Export | `GET /api/host/events/{id}/responses/export` | CSV export of the responses | WW-RSVP-010 |
 | Content blocks | `GET`, `PUT /api/host/events/{id}/content-blocks` | Editing the landing page as a whole | WW-LAND-002, 006 |
 | Assets | `POST /api/host/assets` | Uploading an image | WW-LAND-005 |
-| Wish list | `GET`, `PUT /api/host/events/{id}/wishlist` | Activation, introduction text and items | WW-WISH-003 |
-| FAQ | `GET`, `PUT /api/host/events/{id}/faq-entries` | FAQ entries | WW-FAQ-002 |
+| Wish list | `GET`, `PATCH /api/host/events/{id}/wishlist` | Activation and introduction text | WW-WISH-001, 003 |
+| Wish list items | `GET`, `POST /api/host/events/{id}/wishlist-items`, `GET`, `PATCH`, `DELETE /api/host/wishlist-items/{id}`, `PUT /api/host/events/{id}/wishlist-item-order` | Managing the items | WW-WISH-002, 003 |
+| FAQ entries | `GET`, `POST /api/host/events/{id}/faq-entries`, `GET`, `PATCH`, `DELETE /api/host/faq-entries/{id}`, `PUT /api/host/events/{id}/faq-entry-order` | Managing the FAQ entries | WW-FAQ-002 |
 | Upload links | `GET`, `POST /api/host/upload-links`, `PATCH /api/host/upload-links/{id}`, `POST …/{id}/regenerate`, `GET …/{id}/qr-code` | Managing upload links and their QR codes | WW-MEDIA-001 |
 | Gallery links | `GET`, `POST /api/host/gallery-links`, `PATCH /api/host/gallery-links/{id}`, `POST …/{id}/regenerate`, `GET …/{id}/qr-code` | Managing gallery links and their QR codes | WW-MEDIA-008 |
 | Media files | `GET /api/host/media-files` (paginated), `PATCH`, `DELETE /api/host/media-files/{id}`, `POST …/{id}/release`, `GET …/{id}/content`, `GET /api/host/media-files/archive` | Managing files: hiding, removing the uploader name, deleting, releasing from the quarantine and downloading | WW-MEDIA-006, 007, 010 |

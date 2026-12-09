@@ -56,7 +56,8 @@ storage. How backups are made is outside of the scope of the application.
 
 - The application runs as **one instance**. Sessions → [Data Model](data-model.md), background jobs →
   [Flows](flows.md#background-jobs) and incomplete uploads rely on it.
-- The containers do not run as root → [Code Conventions](../conventions/code-conventions.md#security).
+- The containers do not run as root.
+- The database user of the application only has the permissions the application needs.
 - The application provides a health check at `/actuator/health`, which the container runtime uses to restart it if
   necessary → [API](api.md#other-endpoints).
 - The malware scanner holds its signatures in memory and needs about 1 to 1.5 GB of memory →

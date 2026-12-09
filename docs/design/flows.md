@@ -6,6 +6,22 @@ The functional flows are described as reference flows in the
 
 ## Responses
 
+```mermaid
+sequenceDiagram
+    participant Browser
+    participant RSVP as Backend (rsvp)
+    participant DB as Database
+    participant Notification as Backend (notification)
+    Browser->>RSVP: GET active questions
+    Browser->>Browser: Apply display rules and conditions
+    Browser->>RSVP: POST response
+    RSVP->>RSVP: Validate deadline, guests and answers
+    RSVP->>DB: Store response, guests, answers and edit token
+    RSVP-->>Browser: Confirmation with edit link
+    RSVP->>Notification: ResponseSubmittedEvent (after commit)
+    Notification->>DB: Add notifications and confirmation e-mail to the outbox
+```
+
 1. The frontend loads the active questions of the current event and evaluates the display rules and conditions
    locally, so that the form reacts immediately → WW-RSVP-001, WW-RSVP-004.
 2. On submission, the backend validates the response again with the same rules, as validation in the frontend is for
@@ -73,6 +89,30 @@ without temporary files.
 
 ## Notifications
 
+```mermaid
+sequenceDiagram
+    participant Feature as Backend (feature)
+    participant Notification as Backend (notification)
+    participant DB as Database
+    participant Job as Background jobs
+    participant Channel as Mail server / Discord
+    Feature->>Notification: Event (after commit)
+    Notification->>DB: Add messages to the outbox (alerts and "immediately")
+    loop Every minute
+        Job->>DB: Read due messages
+        Job->>Channel: Send message
+        alt Sent
+            Job->>DB: Delete message
+        else Failed
+            Job->>DB: Schedule retry or mark as failed
+        end
+    end
+    loop Every quarter of an hour
+        Job->>Feature: Ask for figures of due summaries
+        Job->>DB: Add summaries to the outbox
+    end
+```
+
 Notifications are sent via an outbox: every message is stored in `notification_delivery` before it is sent →
 WW-NOTIFY-006.
 
@@ -98,6 +138,26 @@ were sent or acknowledged.
 
 ## Login and Session
 
+```mermaid
+sequenceDiagram
+    participant Browser
+    participant Auth as Backend (auth)
+    participant DB as Database
+    Browser->>Auth: POST session (user name, password)
+    Auth->>DB: Check lock and password
+    alt Valid
+        Auth->>DB: Reset failed attempts
+        Auth-->>Browser: Session cookie
+    else Invalid or locked
+        Auth->>DB: Increase failed attempts, lock if necessary
+        Auth-->>Browser: Same error for every failure
+    end
+    loop While the host is active
+        Browser->>Auth: Requests extend the session
+    end
+    Browser->>Browser: Warning two minutes before expiry
+```
+
 1. The host logs in with user name and password. The backend checks the lock and the password. On failure, it
    increases the failed attempts and locks the account after the configured number → WW-HOST-002. Every failure
    returns the same response.
@@ -112,6 +172,20 @@ were sent or acknowledged.
 
 ## New Versions
 
+```mermaid
+sequenceDiagram
+    participant Browser
+    participant Backend
+    Browser->>Backend: GET current version (regularly and on route changes)
+    Backend-->>Browser: Version
+    alt Version differs
+        Browser->>Browser: Show notice to reload
+        Browser->>Browser: Store form input without secrets in the session storage
+        Browser->>Backend: Reload page
+        Browser->>Browser: Restore form input
+    end
+```
+
 The frontend knows the version it was built with. It requests `GET /api/versions/current` regularly and when the
 route changes. If the versions differ, it shows the notice to reload the page → General Principles (New Versions).
 
@@ -119,6 +193,16 @@ Before the page is reloaded, the frontend stores the input of the open form in t
 without passwords, webhooks and other secrets, and restores it after the reload as far as the fields still exist.
 
 ## Legal Texts
+
+```mermaid
+sequenceDiagram
+    participant Browser
+    participant Backend
+    Browser->>Browser: Load Markdown file of the selected language
+    Browser->>Backend: GET legal information of the hosts
+    Backend-->>Browser: Legal notice and privacy information
+    Browser->>Browser: Fill placeholders, sanitize and render
+```
 
 The legal texts of the developers are Markdown files of the frontend →
 [Building Blocks](building-blocks.md#legal-texts). The privacy policy contains placeholders, e.g. `{{controllerName}}`,

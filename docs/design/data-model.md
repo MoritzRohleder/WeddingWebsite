@@ -5,6 +5,10 @@ with Flyway migrations → [ADR-0004](../adr/0004-use-flyway-for-database-migrat
 stored in the S3-compatible object storage → [ADR-0005](../adr/0005-use-garage-as-object-storage.md). The database
 only holds their keys and metadata.
 
+The backend accesses the tables via JPA with Hibernate. Flyway creates and changes the schema, Hibernate only maps the
+entities to the tables and validates at startup that both match →
+[Code Conventions](../conventions/code-conventions.md#entities).
+
 ## Conventions
 
 The naming rules for tables, columns and constraints are defined in the
