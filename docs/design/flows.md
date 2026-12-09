@@ -123,10 +123,9 @@ WW-NOTIFY-006.
    `MediaQuarantinedEvent` or `PrivacyRequestReceivedEvent`. `notification` handles it in the same transaction, so
    that the change, its activity record and its messages are stored together or not at all. A crash can therefore
    not lose a notification.
-2. **Activity:** For the events that summaries count (new and changed responses, uploads, quarantined files and
-   general requests → WW-NOTIFY-004), `notification` stores an activity record without personal data (event, type
-   and time) in `notification_activity`. It is kept when the changed data is deleted later, e.g. a deleted upload or
-   a handled general request. Other events, e.g. privacy requests, are not recorded and only notified.
+2. **Activity:** For every event, `notification` stores an activity record without personal data (event, type and
+   time) in `notification_activity`, including alerts such as privacy requests or storage warnings. It is kept when
+   the changed data is deleted later, e.g. a deleted upload or a handled general request.
 3. **Decision:** `notification` handles the event:
    - Alerts → WW-NOTIFY-005 are added to the outbox for every recipient of the alert channel.
    - Other events are added to the outbox for every channel with the frequency "immediately" → WW-NOTIFY-003.
@@ -138,8 +137,8 @@ WW-NOTIFY-006.
    due in the time zone of the event → WW-NOTIFY-004, it counts the activity records since the end of the last
    summarized period, so that the summary shows what happened in the period, even if data was deleted since. Figures
    of the current state (e.g. the current number of attending guests) are provided by the features. The job adds
-   the summary to the outbox and stores the end of the period in `summary_state`. Activity records that all
-   channels have summarized are deleted.
+   the summary to the outbox and stores the end of the period in `summary_state`. Activity records that are older
+   than the start of every open summary period are deleted.
 
 As the outbox is stored in the database, no message is lost when the application is restarted. Messages that were
 due during a downtime are sent after the start.
