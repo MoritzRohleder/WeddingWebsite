@@ -123,9 +123,10 @@ WW-NOTIFY-006.
    `MediaQuarantinedEvent` or `PrivacyRequestReceivedEvent`. `notification` handles it in the same transaction, so
    that the change, its activity record and its messages are stored together or not at all. A crash can therefore
    not lose a notification.
-2. **Activity:** `notification` stores an activity record without personal data (event, type and time) in
-   `notification_activity`. It is kept when the changed data is deleted later, e.g. a deleted upload or a handled
-   general request.
+2. **Activity:** For the events that summaries count (new and changed responses, uploads, quarantined files and
+   general requests → WW-NOTIFY-004), `notification` stores an activity record without personal data (event, type
+   and time) in `notification_activity`. It is kept when the changed data is deleted later, e.g. a deleted upload or
+   a handled general request. Other events, e.g. privacy requests, are not recorded and only notified.
 3. **Decision:** `notification` handles the event:
    - Alerts → WW-NOTIFY-005 are added to the outbox for every recipient of the alert channel.
    - Other events are added to the outbox for every channel with the frequency "immediately" → WW-NOTIFY-003.
