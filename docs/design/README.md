@@ -24,6 +24,7 @@ their ADR number, instead of repeating them. It has no requirement IDs of its ow
 | File | Content |
 |------|---------|
 | [Building Blocks](building-blocks.md) | Packages of the backend and folders of the frontend, their responsibilities and dependencies |
+| [Data Model](data-model.md) | Tables of the database, their columns and relations |
 
 ## Changing the Technical Design
 

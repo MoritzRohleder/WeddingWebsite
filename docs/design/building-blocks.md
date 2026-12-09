@@ -19,8 +19,8 @@ The base package is `io.github.moritzrohleder.weddingwebsite`. Packages are orga
 | `asset` | Images uploaded by the hosts for other features, e.g. the landing page or the wish list | WW-LAND-005 |
 | `wishlist` | Wish list and its items | WW-WISH-001 to 003 |
 | `faq` | FAQ entries | WW-FAQ-001 to 002 |
-| `media` | Upload links, resumable uploads, duplicate check, metadata, processing, management of files and storage | WW-MEDIA-001 to 005, 007, 010, 011 |
-| `scan` | Integration of the malware scanner, scan status and quarantine | WW-MEDIA-006 |
+| `media` | Upload links, resumable uploads, duplicate check, scan status and quarantine, metadata, processing, management of files and storage | WW-MEDIA-001 to 007, 010, 011 |
+| `scan` | Integration of the malware scanner. It scans a file and returns the result, the scan status is stored by `media` | WW-MEDIA-006 |
 | `gallery` | Gallery links, the gallery and downloads for users | WW-MEDIA-008, 009 |
 | `notification` | Notification channels, alert channel, frequencies, summaries, delivery and retries, also of confirmation e-mails | WW-NOTIFY-001 to 006 |
 | `message` | Messages of the contact form for the hosts, general requests and privacy requests | WW-CONTACT-004 |
@@ -56,7 +56,6 @@ flowchart TD
     media --> scan
     media --> legal
     media --> notification
-    scan --> notification
     gallery --> media
     message --> event
     message --> notification
@@ -79,7 +78,7 @@ several features. To avoid cycles, `notification` never depends on a feature:
 and `notification` stores the retry intervals. The specification bundles all settings only for the overview.
 
 **Background jobs:** Scheduled work is located in the feature it belongs to, e.g. summaries and retries in
-`notification`, the rescan of pending files in `scan` and the deletion of handled privacy requests in `message`.
+`notification`, the rescan of pending files in `media` and the deletion of handled privacy requests in `message`.
 
 ## Frontend
 
