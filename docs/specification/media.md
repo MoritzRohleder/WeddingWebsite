@@ -32,7 +32,7 @@ deactivated.
 **Regeneration:** The hosts can regenerate the address of an upload link. The previous address becomes invalid
 immediately. The name and the assigned files of the upload link remain unchanged.
 
-**QR Code:** For every upload link, a QR code can be downloaded for printing as an image and as a PDF.
+**QR Code:** For every upload link, a QR code can be downloaded for printing as a PNG image.
 
 ---
 
@@ -168,7 +168,7 @@ deactivated.
 **Regeneration:** The hosts can regenerate the address of a gallery link. The previous address becomes invalid
 immediately.
 
-**QR Code:** For every gallery link, a QR code can be downloaded for printing as an image and as a PDF.
+**QR Code:** For every gallery link, a QR code can be downloaded for printing as a PNG image.
 
 > **Example:** The gallery link "Family" contains the upload links "Ceremony" and "Party", while the gallery link
 > "Friends" only contains "Party".
